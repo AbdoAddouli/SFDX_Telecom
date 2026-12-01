@@ -14,7 +14,7 @@ A presentation-ready UI for the whole SFDX Telecom project. It is a static, depe
 | 01 Executive overview | Clickable metrics with evidence details |
 | 02 Architecture | Clickable five-layer diagram + request-path tracer |
 | 03 Business process | Interactive seven-stage value chain with actors, rules and records |
-| 04 Data model | Clickable object map across commercial spine, telecom domain and config |
+| 04 Data model | Relationship diagram with clickable nodes + object map across commercial spine, telecom domain and config |
 | 05 Catalogue & pricing | Illustrative rule simulator (`NOCOMMIT`, bundles, commitments) |
 | 06 Quote → activation | Success / BSS failure / double-click retry player |
 | 07 Lifecycle | Request-type explorer with fees, approvals and status timelines |

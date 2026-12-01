@@ -107,7 +107,134 @@
         <div class="slide-head">
           <div class="eyebrow">04 · DATA MODEL</div>
           <h1>Commercial spine + telecom domain + config</h1>
-          <p class="lede">Six custom objects, fourteen extended standard objects and two custom metadata types. Click an object to see its purpose, key fields and relationships.</p>
+          <p class="lede">Six custom objects, fourteen extended standard objects and two custom metadata types. Use the relationship diagram to see how objects link, or click any object for its fields and relationships.</p>
+        </div>
+        <div class="erd-toolbar">
+          <span>Click a node to isolate its relationships</span>
+          <button class="chip" id="erdShowAll" type="button">Show all links</button>
+        </div>
+        <div class="erd-wrap">
+          <svg class="erd" id="erd" viewBox="0 0 1000 540" role="img" aria-label="Entity relationship diagram of the ATS Telecom data model">
+            <g class="erd-node" data-model="account" tabindex="0" role="button" aria-label="Account">
+              <rect x="30" y="25" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="120" y="50">Account</text>
+              <text class="erd-sub" x="120" y="69">Person Account · customer root</text>
+            </g>
+            <g class="erd-node" data-model="asset" tabindex="0" role="button" aria-label="Asset">
+              <rect x="410" y="25" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="500" y="50">Asset</text>
+              <text class="erd-sub" x="500" y="69">parent of truth for service</text>
+            </g>
+            <g class="erd-node" data-model="order" tabindex="0" role="button" aria-label="Order">
+              <rect x="790" y="25" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="880" y="50">Order / OrderItem</text>
+              <text class="erd-sub" x="880" y="69">activation state machine</text>
+            </g>
+
+            <g class="erd-node" data-model="contact" tabindex="0" role="button" aria-label="Contact">
+              <rect x="30" y="120" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="120" y="145">Contact</text>
+              <text class="erd-sub" x="120" y="164">portal identity source</text>
+            </g>
+            <g class="erd-node" data-model="integrationlog" tabindex="0" role="button" aria-label="Integration Log">
+              <rect x="410" y="120" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="500" y="145">Integration_Log__c</text>
+              <text class="erd-sub" x="500" y="164">audit + correlation id</text>
+            </g>
+            <g class="erd-node" data-model="contract" tabindex="0" role="button" aria-label="Contract">
+              <rect x="790" y="120" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="880" y="145">Contract</text>
+              <text class="erd-sub" x="880" y="164">term of record · amend</text>
+            </g>
+
+            <g class="erd-node" data-model="product2" tabindex="0" role="button" aria-label="Product2">
+              <rect x="30" y="225" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="120" y="250">Product2</text>
+              <text class="erd-sub" x="120" y="269">plan + commitment variant</text>
+            </g>
+            <g class="erd-node erd-center" data-model="subscription" tabindex="0" role="button" aria-label="Subscription">
+              <rect x="410" y="215" width="220" height="88" rx="12"/>
+              <text class="erd-title" x="520" y="249">Subscription__c</text>
+              <text class="erd-sub" x="520" y="271">one record per active line</text>
+              <text class="erd-sub" x="520" y="289">high-volume hub</text>
+            </g>
+            <g class="erd-node" data-model="request" tabindex="0" role="button" aria-label="Customer Request">
+              <rect x="790" y="225" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="880" y="250">Customer_Request__c</text>
+              <text class="erd-sub" x="880" y="269">controlled write surface</text>
+            </g>
+
+            <g class="erd-node" data-model="eligibility" tabindex="0" role="button" aria-label="Eligibility">
+              <rect x="30" y="330" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="120" y="355">Eligibility__c</text>
+              <text class="erd-sub" x="120" y="374">one row per postcode</text>
+            </g>
+            <g class="erd-node" data-model="engagement" tabindex="0" role="button" aria-label="Engagement">
+              <rect x="410" y="335" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="500" y="360">Engagement__c</text>
+              <text class="erd-sub" x="500" y="379">commitment + snapshots</text>
+            </g>
+            <g class="erd-node" data-model="case" tabindex="0" role="button" aria-label="Case">
+              <rect x="790" y="330" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="880" y="355">Case</text>
+              <text class="erd-sub" x="880" y="374">traceability guarantee</text>
+            </g>
+
+            <g class="erd-node" data-model="wizardstate" tabindex="0" role="button" aria-label="Wizard State">
+              <rect x="30" y="435" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="120" y="460">Wizard_State__c</text>
+              <text class="erd-sub" x="120" y="479">resumable journey</text>
+            </g>
+            <g class="erd-node" data-model="externalapi" tabindex="0" role="button" aria-label="External API config">
+              <rect x="410" y="440" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="500" y="465">External_Api__mdc</text>
+              <text class="erd-sub" x="500" y="484">endpoint config</text>
+            </g>
+            <g class="erd-node" data-model="penalty" tabindex="0" role="button" aria-label="Penalty metadata">
+              <rect x="790" y="435" width="180" height="58" rx="10"/>
+              <text class="erd-title" x="880" y="460">Engagement_Penalty__mdt</text>
+              <text class="erd-sub" x="880" y="479">fee matrix · lowest wins</text>
+            </g>
+
+            <path class="erd-link" data-from="account" data-to="subscription" d="M210 54 C290 54 320 220 410 250"/>
+            <text class="erd-link-label" data-from="account" data-to="subscription" x="285" y="118">1:N lookup</text>
+
+            <path class="erd-link" data-from="contact" data-to="subscription" d="M210 149 C290 149 330 260 410 270"/>
+            <text class="erd-link-label" data-from="contact" data-to="subscription" x="296" y="205">primary contact</text>
+
+            <path class="erd-link" data-from="product2" data-to="subscription" d="M210 254 H410"/>
+            <text class="erd-link-label" data-from="product2" data-to="subscription" x="310" y="245">plan</text>
+
+            <path class="erd-link" data-from="asset" data-to="subscription" d="M500 83 V215"/>
+            <text class="erd-link-label" data-from="asset" data-to="subscription" x="512" y="152">1:1 parent of truth</text>
+
+            <path class="erd-link" data-from="order" data-to="subscription" d="M880 83 C880 170 700 200 630 230"/>
+            <text class="erd-link-label" data-from="order" data-to="subscription" x="755" y="152">creates via OrderItem</text>
+
+            <path class="erd-link" data-from="contract" data-to="subscription" d="M880 178 C860 210 720 220 630 250"/>
+            <text class="erd-link-label" data-from="contract" data-to="subscription" x="770" y="205">term of record</text>
+
+            <path class="erd-link" data-from="subscription" data-to="engagement" d="M520 303 V335"/>
+            <text class="erd-link-label" data-from="subscription" data-to="engagement" x="532" y="325">current + history</text>
+
+            <path class="erd-link" data-from="subscription" data-to="request" d="M630 259 H790"/>
+            <text class="erd-link-label" data-from="subscription" data-to="request" x="710" y="250">targets</text>
+
+            <path class="erd-link" data-from="subscription" data-to="integrationlog" d="M520 215 C520 195 500 190 500 178"/>
+            <text class="erd-link-label" data-from="subscription" data-to="integrationlog" x="535" y="193">correlated</text>
+
+            <path class="erd-link" data-from="request" data-to="case" d="M880 283 V330"/>
+            <text class="erd-link-label" data-from="request" data-to="case" x="892" y="308">raises</text>
+
+            <path class="erd-link" data-from="request" data-to="engagement" d="M880 254 C820 280 680 320 590 350"/>
+            <text class="erd-link-label" data-from="request" data-to="engagement" x="735" y="312">impacted engagement</text>
+
+            <path class="erd-link" data-from="request" data-to="eligibility" d="M790 254 C680 254 500 350 210 359"/>
+            <text class="erd-link-label" data-from="request" data-to="eligibility" x="480" y="296">validated by</text>
+
+            <path class="erd-link" data-from="penalty" data-to="engagement" d="M880 435 C880 400 620 400 590 370"/>
+            <text class="erd-link-label" data-from="penalty" data-to="engagement" x="735" y="402">fee rule</text>
+          </svg>
         </div>
         <div class="model-layout">
           <div class="model-map" id="modelMap"></div>

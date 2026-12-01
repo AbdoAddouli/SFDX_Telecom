@@ -35,7 +35,7 @@
       'Portal requests are not a separate process — only Channel__c = Portal differs.'
     ],
     'data-model': [
-      'Start with the three groups: commercial spine, telecom domain and configuration.',
+      'Start with the relationship diagram: Subscription__c is the hub. Click a node to isolate its links, then use Show all links to reset.',
       'Call out the deliberate design decisions: Account uses lookup not master-detail, Asset is the parent of truth for Subscription__c, and Is_Committed__c is a formula never a stored checkbox.',
       'Customer_Request__c is the controlled write surface: Account__c and Contact__c are derived server-side, and Calculated_Fee__c is server-computed only.',
       'Configuration is small on purpose: two custom metadata types plus the ATS_Feature_Flags__c hierarchy setting.'
@@ -421,6 +421,31 @@
     selectModel('subscription');
   }
 
+  function highlightErd(id) {
+    const allLinks = $$('#erd .erd-link');
+    const hasLinks = Boolean(id) && allLinks.some((link) => link.dataset.from === id || link.dataset.to === id);
+    const connected = new Set();
+    if (id) connected.add(id);
+    allLinks.forEach((link) => {
+      const active = hasLinks && (link.dataset.from === id || link.dataset.to === id);
+      link.classList.toggle('active', active);
+      link.classList.toggle('related', Boolean(id) && !active && hasLinks);
+      link.classList.toggle('dim', hasLinks && !active);
+      if (active) { connected.add(link.dataset.from); connected.add(link.dataset.to); }
+    });
+    $$('#erd .erd-link-label').forEach((label) => {
+      const active = hasLinks && (label.dataset.from === id || label.dataset.to === id);
+      label.classList.toggle('active', active);
+      label.classList.toggle('dim', hasLinks && !active);
+    });
+    $$('#erd .erd-node').forEach((node) => {
+      const nodeId = node.dataset.model;
+      node.classList.toggle('active', hasLinks && nodeId === id);
+      node.classList.toggle('related', hasLinks && nodeId !== id && connected.has(nodeId));
+      node.classList.toggle('dim', hasLinks && !connected.has(nodeId));
+    });
+  }
+
   function selectModel(id) {
     const item = modelObjects.find((entry) => entry.id === id) || modelObjects[0];
     $$('#modelMap .model-node').forEach((node) => node.classList.toggle('active', node.dataset.model === id));
@@ -430,6 +455,7 @@
       <p>${item.purpose}</p>
       <h5>Key fields</h5><ul>${item.fields.map((field) => `<li><code>${field}</code></li>`).join('')}</ul>
       <h5>Relationships</h5><ul>${item.rel.map((rel) => `<li>${rel}</li>`).join('')}</ul>`;
+    highlightErd(id);
   }
 
   /* ---------- Pricing lab ---------- */
@@ -776,6 +802,16 @@
       const node = event.target.closest('.model-node');
       if (node) selectModel(node.dataset.model);
     });
+    $('#erd').addEventListener('click', (event) => {
+      const node = event.target.closest('.erd-node');
+      if (node) selectModel(node.dataset.model);
+    });
+    $('#erd').addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const node = event.target.closest('.erd-node');
+      if (node) { event.preventDefault(); selectModel(node.dataset.model); }
+    });
+    $('#erdShowAll').addEventListener('click', () => highlightErd(null));
     renderModelMap();
 
     $('#priceCommit').addEventListener('click', (event) => {

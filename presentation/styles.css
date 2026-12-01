@@ -249,6 +249,30 @@ th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5p
 .model-legend span{font-size:11.5px;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .model-legend b{color:var(--text)}
 
+/* Data model relationship diagram */
+.erd-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.erd-toolbar span{font-size:12px;color:var(--muted);font-weight:600}
+.erd-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;overflow:auto;margin-bottom:14px}
+.erd{display:block;width:100%;min-width:760px;height:auto}
+.erd-node{cursor:pointer;outline:none;transition:opacity .2s}
+.erd-node rect{fill:var(--panel-2);stroke:var(--line);stroke-width:1.5;transition:.2s}
+.erd-node text{text-anchor:middle;pointer-events:none}
+.erd-title{fill:var(--text);font-size:13px;font-weight:800}
+.erd-sub{fill:var(--muted);font-size:10.5px}
+.erd-center rect{fill:var(--navy);stroke:var(--orange);stroke-width:2.5}
+.erd-center .erd-title,.erd-center .erd-sub{fill:#fff}
+.erd-node.active rect{stroke:var(--orange);stroke-width:3;fill:var(--orange-soft)}
+.erd-center.active rect{fill:#0a3f78}
+.erd-node.related rect{stroke:var(--blue);stroke-width:2.5}
+.erd-node.dim{opacity:.22}
+.erd-link{fill:none;stroke:var(--blue);stroke-width:1.6;opacity:.42;transition:.2s}
+.erd-link.related{stroke:var(--blue);stroke-width:2;opacity:.75}
+.erd-link.active{stroke:var(--orange);stroke-width:3;opacity:1}
+.erd-link.dim{opacity:.07}
+.erd-link-label{fill:var(--muted);font-size:10.5px;text-anchor:middle;pointer-events:none;transition:.2s}
+.erd-link-label.active{fill:var(--orange);font-weight:800}
+.erd-link-label.dim{opacity:.12}
+
 /* Notes + controls */
 .notes-panel{position:absolute;top:0;right:0;bottom:0;width:330px;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:18px;transform:translateX(102%);transition:transform .25s ease;z-index:20;overflow:auto}
 .notes-panel.open{transform:none}
