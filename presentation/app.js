@@ -13,6 +13,8 @@
   let current = 0;
   let actRunId = 0;
   let eventRunId = 0;
+  let archTraceRunId = 0;
+  let processRunId = 0;
 
   const notes = {
     overview: [
@@ -23,7 +25,20 @@
     architecture: [
       'The key boundary is the service facade: clients never talk directly to data or gateways.',
       'CatalogQueryService is the only catalogue/pricing read path. LifecycleRequestService is the only request intake path.',
+      'Use the Trace a call buttons: catalogue read, activation and lifecycle intake each cross the same five layers but stop at different boundaries.',
       'No Revenue Cloud Advanced licence in the target org — pricing lives in custom metadata evaluated by Apex.'
+    ],
+    'business-process': [
+      'The governing principle is on the slide: no service state changes except through a controlled process.',
+      'Walk the value chain: Acquire → Qualify → Quote → Order → Activate → Serve → Retain/Offboard.',
+      'Stress the traceability guarantee: every actionable lifecycle change creates Customer_Request__c and a linked Case. Info is the documented exception.',
+      'Portal requests are not a separate process — only Channel__c = Portal differs.'
+    ],
+    'data-model': [
+      'Start with the three groups: commercial spine, telecom domain and configuration.',
+      'Call out the deliberate design decisions: Account uses lookup not master-detail, Asset is the parent of truth for Subscription__c, and Is_Committed__c is a formula never a stored checkbox.',
+      'Customer_Request__c is the controlled write surface: Account__c and Contact__c are derived server-side, and Calculated_Fee__c is server-computed only.',
+      'Configuration is small on purpose: two custom metadata types plus the ATS_Feature_Flags__c hierarchy setting.'
     ],
     pricing: [
       'Say explicitly that the on-screen numbers are illustrative; production values come from Pricing_Rule__mdt and Config_Rule__mdt.',
@@ -143,6 +158,279 @@
       items: ['BssProvisioningGateway → simulated by default', 'Real gateways behind feature flags', 'Integration_Log_Event__e with PublishImmediately', 'No Named Credential or secret deployed for live paths']
     }
   };
+
+  const archTraces = {
+    catalog: {
+      path: ['experience', 'services', 'domain', 'data'],
+      text: 'The advisor or portal LWC asks <code>CatalogQueryService</code> for offers. The service validates input, evaluates metadata rules in the domain layer and reads Product2/Eligibility__c — it stops before the integration boundary. No LWC calculates a price.'
+    },
+    activation: {
+      path: ['experience', 'services', 'domain', 'data', 'integration'],
+      text: 'Finish &amp; Activate enters <code>ActivationService</code>. Local Asset/Subscription/Engagement writes are wrapped in a savepoint, the BSS gateway is called through the integration boundary, and a failure rolls the whole transaction back.'
+    },
+    lifecycle: {
+      path: ['experience', 'services', 'domain', 'data', 'integration'],
+      text: 'A portal request enters <code>LifecycleRequestService</code>, which derives Account/Contact from <code>$User.ContactId</code>, creates <code>Customer_Request__c</code> + <code>Case</code>, computes fees server-side, then hands fulfilment to the domain and gateway layers.'
+    }
+  };
+
+  async function runArchTrace(name) {
+    const runId = ++archTraceRunId;
+    const trace = archTraces[name];
+    $$('.arch-layer').forEach((layer) => layer.classList.remove('trace-on'));
+    $('#archTraceResult').innerHTML = '<b>Path:</b> tracing request through the layers…';
+    for (const layerId of trace.path) {
+      $(`.arch-layer[data-layer="${layerId}"]`)?.classList.add('trace-on');
+      await delay(260);
+      if (runId !== archTraceRunId) return;
+    }
+    $('#archTraceResult').innerHTML = `<b>${name === 'catalog' ? 'Catalogue read' : name === 'activation' ? 'Activation' : 'Lifecycle intake'}:</b> ${trace.text}`;
+  }
+
+  /* ---------- Business process ---------- */
+  const processStages = [
+    {
+      id: 'acquire', num: '01', title: 'Acquire', actor: 'Prospect → Advisor',
+      trigger: 'Inbound signal from portal form, bulk import or marketing',
+      system: 'Lead form · LeadImportService',
+      records: 'Lead → Account · Contact · Opportunity',
+      steps: ['Capture consent, source and dedupe stamp', 'Score and route to the Lead queue', 'Convert idempotently into a Person Account, Contact and Opportunity'],
+      rule: 'BR-01.1 consent before marketing · BR-01.4 idempotent conversion'
+    },
+    {
+      id: 'qualify', num: '02', title: 'Qualify', actor: 'Advisor · Service Agent',
+      trigger: 'Lead marked Ready or fibre address entered',
+      system: 'Eligibility check · Account 360°',
+      records: 'Eligibility__c · Opportunity',
+      steps: ['Check postcode coverage and max downstream speed', 'Record the eligibility decision on the Opportunity', 'Offer an alternative where fibre is not serviceable'],
+      rule: 'One Eligibility__c row per postcode · no eligibility, no fibre quote'
+    },
+    {
+      id: 'quote', num: '03', title: 'Quote', actor: 'Advisor · Customer',
+      trigger: 'Subscribe on the 360° view or portal request',
+      system: 'subscriptionWizard · CatalogQueryService',
+      records: 'Quote · QuoteLineItem · Subscription_Wizard_State__c',
+      steps: ['1 Confirm information → 2 Choose offer type → 3 Select plan + commitment', '4 Add an eligible device → 5 Confirm authoritative server price', 'Persist wizard state so a dropped session can resume'],
+      rule: 'BR-03.2 commitment binds the engagement · BR-03.5 price never computed client-side'
+    },
+    {
+      id: 'order', num: '04', title: 'Order', actor: 'Advisor · Customer',
+      trigger: 'Accepted quote / Finish &amp; Activate',
+      system: 'OfferBuilderService (Flow-invoked Apex)',
+      records: 'Contract · ContractLineItem · Order · OrderItem',
+      steps: ['Validate priced lines, commitment option and eligibility', 'Create or amend the Contract — the term of record', 'Create Order with Activation_State__c = Ready and pre-allocated subscription numbers'],
+      rule: 'BR-04.3 an Order cannot be activated twice · default plan-change semantics are amend'
+    },
+    {
+      id: 'activate', num: '05', title: 'Activate', actor: 'ActivationService · BSS',
+      trigger: 'Finish &amp; Activate or BSS batch',
+      system: 'Savepoint transaction · simulated BSS gateway',
+      records: 'Asset · Subscription__c · Engagement__c · Integration_Log__c',
+      steps: ['Upsert Asset, create Subscription__c and conditional Engagement__c', 'Call BSS with idempotency key = Subscription_Number__c', 'On success publish ats.service.activated.v1; on failure roll back to Ready'],
+      rule: 'BR-05.1 all or nothing · BR-05.2 double-click safe · BR-05.8 flag off holds in Ready'
+    },
+    {
+      id: 'serve', num: '06', title: 'Serve', actor: 'Customer · Advisor · Manager',
+      trigger: 'Plan change, suspension, equipment swap, portability or Info',
+      system: 'LifecycleRequestService · approvals',
+      records: 'Customer_Request__c · Case · Quote · Order',
+      steps: ['Create request and linked Case with Channel__c stamped', 'Resolve subscription and impacted engagement; re-check eligibility if needed', 'Re-quote, apply conditional approval, then reuse activation for fulfilment'],
+      rule: 'No direct field edits · fees server-computed · Info creates no Case'
+    },
+    {
+      id: 'retain', num: '07', title: 'Retain / Offboard', actor: 'Customer · Manager · Scheduled batch',
+      trigger: 'Cancellation intent or renewal scan at T−60/30/7',
+      system: 'EngagementPenaltyService · cancellation batch',
+      records: 'Customer_Request__c · Engagement__c · Asset · Contract',
+      steps: ['Cancellation: mandatory reason, 30-day notice, penalty matrix and approval gate', 'On effective date: Subscription → Cancelled, Asset retired, Contract terminated', 'Renewal: outreach tasks, same-terms renewal or new-plan re-quote'],
+      rule: 'BR-08.8 PendingCancellation keeps service live · BR-08.11 BSS failure rolls back'
+    }
+  ];
+
+  function renderProcessMap() {
+    $('#processMap').innerHTML = processStages.map((stage) => `
+      <button class="chain-step" type="button" data-process="${stage.id}">
+        <span class="num">${stage.num}</span><b>${stage.title}</b><small>${stage.actor}</small>
+      </button>`).join('');
+    selectProcess('activate');
+  }
+
+  function selectProcess(id) {
+    const stage = processStages.find((item) => item.id === id) || processStages[0];
+    $$('#processMap .chain-step').forEach((button) => button.classList.toggle('active', button.dataset.process === id));
+    $('#processDetail').innerHTML = `
+      <h3>${stage.num} · ${stage.title}</h3>
+      <p class="actor"><b>Trigger:</b> ${stage.trigger} · <b>Actor:</b> ${stage.actor}</p>
+      <div class="proc-grid">
+        <div><small>System surface</small><b>${stage.system}</b></div>
+        <div><small>Records touched</small><b>${stage.records}</b></div>
+        <div><small>Governing rule</small><b>${stage.rule}</b></div>
+      </div>
+      <ol class="proc-steps">${stage.steps.map((step) => `<li>${step}</li>`).join('')}</ol>`;
+  }
+
+  async function playProcess() {
+    const runId = ++processRunId;
+    const button = $('#playProcess');
+    button.disabled = true;
+    button.textContent = 'Playing…';
+    $$('#processMap .chain-step').forEach((step) => step.classList.remove('playing'));
+    for (const stage of processStages) {
+      const node = $(`#processMap .chain-step[data-process="${stage.id}"]`);
+      node?.classList.add('playing');
+      selectProcess(stage.id);
+      await delay(560);
+      if (runId !== processRunId) return;
+    }
+    $$('#processMap .chain-step').forEach((step) => step.classList.remove('playing'));
+    button.disabled = false;
+    button.textContent = '▶ Play value chain';
+  }
+
+  /* ---------- Data model ---------- */
+  const modelGroups = [
+    { id: 'commercial', title: 'Identity & commercial spine' },
+    { id: 'domain', title: 'Telecom domain' },
+    { id: 'config', title: 'Configuration & control' }
+  ];
+
+  const modelObjects = [
+    {
+      id: 'account', group: 'commercial', name: 'Account', kind: 'Standard · extended',
+      purpose: 'Person Account is the customer root. Segment and status drive pricing and penalty policy.',
+      fields: ['Segment__c — Consumer / Business', 'Customer_Status__c — derived, not a drifting flag', 'Legacy_Customer_Id__c — idempotent conversion key'],
+      rel: ['1 → N Subscription__c (Lookup, never master-detail)', '1 → N Customer_Request__c', '1 → N Opportunity · Asset · Order']
+    },
+    {
+      id: 'contact', group: 'commercial', name: 'Contact', kind: 'Standard · extended',
+      purpose: 'Primary requester and portal identity source through User.ContactId.',
+      fields: ['Do_Not_Call__c — global outbound suppression', 'Preferred_Method__c', 'Primary flag'],
+      rel: ['Referenced by Subscription__c.Contact__c', 'Referenced by Customer_Request__c.Contact__c (server-derived)']
+    },
+    {
+      id: 'lead', group: 'commercial', name: 'Lead', kind: 'Standard · extended',
+      purpose: 'Unqualified prospect from public Start Service, bulk import or marketing.',
+      fields: ['Lead_Source_Detail__c', 'Consent_Given__c', 'Duplicate_Checked__c', 'Convert_Score__c'],
+      rel: ['Public intake routes to the New Service Requests queue', 'Converts to Account + Contact + Opportunity']
+    },
+    {
+      id: 'opportunity', group: 'commercial', name: 'Opportunity', kind: 'Standard · extended',
+      purpose: 'Carries the guided journey step from capture through activation.',
+      fields: ['Journey_Step__c', 'Eligibility_Checked__c', 'Primary_Contact__c'],
+      rel: ['1 → N Quote', 'Owns Subscription_Wizard_State__c']
+    },
+    {
+      id: 'product2', group: 'commercial', name: 'Product2', kind: 'Standard · extended',
+      purpose: 'One product per plan; commitment options are variants, not separate products.',
+      fields: ['Plan_Type__c', 'Requires_Commitment__c', 'Speed_Mbps__c', 'Device_Image_URL__c'],
+      rel: ['Referenced by QuoteLineItem and Subscription__c', 'Matched to Eligibility__c for fibre']
+    },
+    {
+      id: 'quote', group: 'commercial', name: 'Quote / QuoteLineItem', kind: 'Revenue Cloud · referenced',
+      purpose: 'Authoritative priced offer produced by OfferBuilderService.',
+      fields: ['Wizard_Session__c', 'Portal_Source__c', 'Commitment_Option_Code__c (snapshot)'],
+      rel: ['Quote → QuoteLineItem → Product2', 'Linked to Customer_Request__c for plan changes']
+    },
+    {
+      id: 'order', group: 'commercial', name: 'Order / OrderItem', kind: 'Revenue Cloud · referenced',
+      purpose: 'Executable commercial container with a strict activation state machine.',
+      fields: ['Activation_State__c — Ready → Activating → Activated', 'Subscription_Number__c', 'BSS idempotency key'],
+      rel: ['OrderItem creates Asset on activation', 'Correlated with Integration_Log__c']
+    },
+    {
+      id: 'asset', group: 'commercial', name: 'Asset', kind: 'Standard · extended',
+      purpose: 'Parent of truth for the live service. Portal equipment section reads this via LDS.',
+      fields: ['Service_Line_Type__c', 'Provisioned_Status__c', 'Primary_Line__c', 'Serial / IMEI'],
+      rel: ['1 ↔ 1 Subscription__c', 'Linked to Contract via AssetContractRelationship']
+    },
+    {
+      id: 'contract', group: 'commercial', name: 'Contract / ContractLineItem', kind: 'Revenue Cloud · referenced',
+      purpose: 'Term of record. ATS references it; RCA owns it. Plan changes amend by default.',
+      fields: ['ATS_Contract_Type__c — Mobile / Fiber / Bundle', 'Signature date', 'Auto_Renew'],
+      rel: ['ContractLineItem → Engagement__c back-link', 'Subscription__c → Contract lookup']
+    },
+    {
+      id: 'case', group: 'commercial', name: 'Case', kind: 'Standard · extended',
+      purpose: 'Traceability guarantee for every actionable request.',
+      fields: ['Request_Link__c', 'Subscription__c', 'Channel__c'],
+      rel: ['Required lookup on Customer_Request__c except Info', 'Feeds interactions timeline in the 360° cockpit']
+    },
+    {
+      id: 'subscription', group: 'domain', name: 'Subscription__c', kind: 'Custom · high volume',
+      purpose: 'One telecom service instance per line. Designed for millions of records.',
+      fields: ['Account__c — indexed query root', 'Asset__c — 1:1 parent of truth', 'Engagement__c — active commitment', 'Root_Engagement__c — bundle penalty once', 'Parent_Subscription__c — plan + device display', 'Status__c · MSISDN__c · External_Reference__c', 'Is_Committed__c — formula, never stored'],
+      rel: ['Account 1 → N Subscription__c', 'Subscription__c 1 → N Engagement__c history', 'Targeted by Customer_Request__c']
+    },
+    {
+      id: 'engagement', group: 'domain', name: 'Engagement__c', kind: 'Custom · high volume',
+      purpose: 'Commitment period and immutable financial snapshots used for penalties.',
+      fields: ['Duration_Months__c — 12 / 24', 'Start_Date__c · End_Date__c', 'Monthly_Amount__c — snapshot', 'Penalty_Rate__c — snapshot', 'Status__c'],
+      rel: ['Current on Subscription__c + child history', 'Resolved as Impacted_Engagement__c at intake', 'Penalty rules from Engagement_Penalty__mdt']
+    },
+    {
+      id: 'request', group: 'domain', name: 'Customer_Request__c', kind: 'Custom · controlled write',
+      purpose: 'The only supported entry point for lifecycle changes.',
+      fields: ['Request_Type__c · Channel__c · Status__c', 'Account__c / Contact__c — server-derived', 'Subscription__c — except NewSubscription', 'Case__c — required except Info', 'Calculated_Fee__c — server-computed only', 'Is_Compliant_Request__c — formula hint'],
+      rel: ['N → 1 Subscription__c · Case · Engagement__c', 'N → 0..1 Quote · Order · Eligibility__c', 'Submitted by User, approved by User']
+    },
+    {
+      id: 'eligibility', group: 'domain', name: 'Eligibility__c', kind: 'Custom · configuration data',
+      purpose: 'One fibre serviceability row per geography unit.',
+      fields: ['Postcode / geography key', 'Max_Downstream_Mbps__c', 'Is_Serviceable__c'],
+      rel: ['Validates Opportunity and fibre requests', 'Linked from Customer_Request__c']
+    },
+    {
+      id: 'integrationlog', group: 'domain', name: 'Integration_Log__c', kind: 'Custom · technical',
+      purpose: 'Callout audit trail with a shared correlation id. Retires after 13 months.',
+      fields: ['Correlation_Id__c', 'Method__c · Operation__c', 'Byte_Count__c', 'Status__c'],
+      rel: ['Correlated to Subscription__c and Order', 'Written by bulk platform-event subscriber', 'No raw payload, no customer PII']
+    },
+    {
+      id: 'wizardstate', group: 'domain', name: 'Subscription_Wizard_State__c', kind: 'Custom · UI state',
+      purpose: 'Resumable five-step journey state; one active row per advisor.',
+      fields: ['Current_Step__c', 'Opportunity__c', 'Expires_On__c — 7 days'],
+      rel: ['Belongs to Opportunity', 'Hard-deleted by cleanup batch — not a financial record']
+    },
+    {
+      id: 'penalty', group: 'config', name: 'Engagement_Penalty__mdt', kind: 'Custom Metadata',
+      purpose: 'Penalty matrix. Configuration, not transactional data.',
+      fields: ['Customer_Segment__c · Product_Category__c', 'Commitment_Months__c', 'Penalty_Applicable_After_Months__c', 'Penalty_Rate__c · Max_Penalty_Cap__c', 'Priority__c — lowest wins'],
+      rel: ['Resolved by EngagementPenaltyService during intake', 'Snapshots stamped onto Engagement__c and the request']
+    },
+    {
+      id: 'externalapi', group: 'config', name: 'External_Api__mdc', kind: 'Custom Metadata',
+      purpose: 'Endpoint registry for the integration facade. Secrets stay in Named Credentials.',
+      fields: ['Base_Url__c · AuthType__c', 'NamedCredential__c — reference by name only', 'Cache_Ttl_Seconds__c — 0 for BSS', 'Is_Active__c'],
+      rel: ['Read by ExternalApiService', 'No live BSS endpoint configured in this build']
+    },
+    {
+      id: 'flags', group: 'config', name: 'ATS_Feature_Flags__c', kind: 'Hierarchy Custom Setting',
+      purpose: 'Kill switches queried by Flow without SOQL.',
+      fields: ['BSS_Provisioning_Enabled__c', 'Portal_Requests_Enabled__c', 'Wizard_Enabled__c', 'Cancellation_Approval_Threshold__c'],
+      rel: ['Gate activation, portal intake, wizard and approvals', 'All live integration flags currently false']
+    }
+  ];
+
+  function renderModelMap() {
+    $('#modelMap').innerHTML = modelGroups.map((group) => `
+      <div class="model-group">
+        <h4>${group.title}</h4>
+        ${modelObjects.filter((item) => item.group === group.id).map((item) => `
+          <button class="model-node" type="button" data-model="${item.id}">${item.name}<small>${item.kind}</small></button>`).join('')}
+      </div>`).join('');
+    selectModel('subscription');
+  }
+
+  function selectModel(id) {
+    const item = modelObjects.find((entry) => entry.id === id) || modelObjects[0];
+    $$('#modelMap .model-node').forEach((node) => node.classList.toggle('active', node.dataset.model === id));
+    $('#modelDetail').innerHTML = `
+      <span class="kind">${item.kind}</span>
+      <h3>${item.name}</h3>
+      <p>${item.purpose}</p>
+      <h5>Key fields</h5><ul>${item.fields.map((field) => `<li><code>${field}</code></li>`).join('')}</ul>
+      <h5>Relationships</h5><ul>${item.rel.map((rel) => `<li>${rel}</li>`).join('')}</ul>`;
+  }
 
   /* ---------- Pricing lab ---------- */
   const plans = {
@@ -469,6 +757,27 @@
     });
     $('#archStack .arch-layer.active').click();
 
+    $('#archTrace').addEventListener('click', (event) => {
+      const chip = event.target.closest('.chip');
+      if (!chip) return;
+      $$('#archTrace .chip').forEach((item) => item.classList.toggle('on', item === chip));
+      runArchTrace(chip.dataset.trace);
+    });
+    runArchTrace('catalog');
+
+    $('#processMap').addEventListener('click', (event) => {
+      const button = event.target.closest('.chain-step');
+      if (button) selectProcess(button.dataset.process);
+    });
+    $('#playProcess').addEventListener('click', playProcess);
+    renderProcessMap();
+
+    $('#modelMap').addEventListener('click', (event) => {
+      const node = event.target.closest('.model-node');
+      if (node) selectModel(node.dataset.model);
+    });
+    renderModelMap();
+
     $('#priceCommit').addEventListener('click', (event) => {
       const chip = event.target.closest('.chip');
       if (!chip) return;
@@ -545,7 +854,7 @@
     $('#copySummary').addEventListener('click', async () => {
       const summary = [
         'ATS Telecom — Solution Walkthrough',
-        'Server-authoritative Salesforce platform: catalogue/pricing, activation, lifecycle, Allos portal, integration boundary.',
+        'Server-authoritative Salesforce platform: five-layer architecture, seven-stage business value chain, commercial + telecom data model, catalogue/pricing, activation, lifecycle, Allos portal and integration boundary.',
         'Key guards: CatalogQueryService sole read path; no client-side pricing; atomic/idempotent activation; server-derived portal identity.',
         'Evidence: 257/257 last recorded Apex suite; portal submit fixed and deployed; all live integration flags off.',
         'Next: real BSS Named Credential, guest Lead permissions, IDOR/FLS regressions.'

@@ -64,7 +64,7 @@
         <div class="slide-head">
           <div class="eyebrow">02 · ARCHITECTURE</div>
           <h1>Five layers, one governed boundary</h1>
-          <p class="lede">Click a layer to see what lives there. The important design choice: every client goes through the same server-side services; nothing computes money or identity in the browser.</p>
+          <p class="lede">Click a layer to see what lives there, then trace a real request through the stack. Every client passes through the same service facade; nothing computes money or identity in the browser.</p>
         </div>
         <div class="arch-layout">
           <div class="arch-stack" id="archStack">
@@ -76,13 +76,54 @@
           </div>
           <aside class="arch-detail" id="archDetail" aria-live="polite"></aside>
         </div>
+        <div class="trace-bar" id="archTrace">
+          <span>Trace a call:</span>
+          <button class="chip on" data-trace="catalog" type="button">Catalogue read</button>
+          <button class="chip" data-trace="activation" type="button">Activation</button>
+          <button class="chip" data-trace="lifecycle" type="button">Lifecycle intake</button>
+        </div>
+        <div class="trace-result" id="archTraceResult" aria-live="polite"></div>
         <p class="footnote">Constraint: no Revenue Cloud Advanced licence in the target org — commercial rules are custom metadata evaluated by Apex.</p>
       </section>
 
-      <!-- 03 PRICING -->
+      <!-- 03 BUSINESS PROCESS -->
+      <section class="slide" data-id="business-process" data-title="Business process">
+        <div class="slide-head">
+          <div class="eyebrow">03 · BUSINESS PROCESS</div>
+          <h1>One value chain, seven controlled hand-offs</h1>
+          <p class="lede">Acquire → Qualify → Quote → Order → Activate → Serve → Retain/Offboard. Click a stage to see its actors, rules and records, or play the chain end to end.</p>
+        </div>
+        <div class="process-toolbar">
+          <button class="action-btn" id="playProcess" type="button">▶ Play value chain</button>
+          <span class="small">Governing rule: no service state changes except through a controlled process.</span>
+        </div>
+        <div class="value-chain" id="processMap"></div>
+        <div class="process-detail" id="processDetail" aria-live="polite"></div>
+        <p class="footnote">Portal requests enter the same Serve and Offboard processes as advisor requests — only <code>Channel__c</code> differs. The <code>Info</code> request is the documented exception: it creates no Case.</p>
+      </section>
+
+      <!-- 04 DATA MODEL -->
+      <section class="slide" data-id="data-model" data-title="Data model">
+        <div class="slide-head">
+          <div class="eyebrow">04 · DATA MODEL</div>
+          <h1>Commercial spine + telecom domain + config</h1>
+          <p class="lede">Six custom objects, fourteen extended standard objects and two custom metadata types. Click an object to see its purpose, key fields and relationships.</p>
+        </div>
+        <div class="model-layout">
+          <div class="model-map" id="modelMap"></div>
+          <aside class="model-detail" id="modelDetail" aria-live="polite"></aside>
+        </div>
+        <div class="model-legend">
+          <span><b>Lookup, not master-detail</b> — Account deletion never cascades to financial records</span>
+          <span><b>Asset ↔ Subscription__c 1:1</b> — Asset is the parent of truth</span>
+          <span><b>Customer_Request__c → Case</b> — required for every actionable request</span>
+        </div>
+      </section>
+
+      <!-- 05 PRICING -->
       <section class="slide" data-id="pricing" data-title="Catalogue and server-side pricing">
         <div class="slide-head">
-          <div class="eyebrow">03 · CATALOGUE &amp; PRICING</div>
+          <div class="eyebrow">05 · CATALOGUE &amp; PRICING</div>
           <h1>Metadata-driven rules, server-computed price</h1>
           <p class="lede"><code>CatalogQueryService</code> is the only read path for advisor and portal callers. Change the inputs and watch which rules fire. Values below are an illustrative preview; production values come from <code>Pricing_Rule__mdt</code>.</p>
         </div>
@@ -115,10 +156,10 @@
         <p class="footnote">Governor limits: <code>priceBulk()</code> caps at 200 requests per call; callers chunk larger workloads. Eligibility runs at most one query per relevant list.</p>
       </section>
 
-      <!-- 04 ACTIVATION -->
+      <!-- 06 ACTIVATION -->
       <section class="slide" data-id="activation" data-title="Quote to activation">
         <div class="slide-head">
-          <div class="eyebrow">04 · COMMERCE &amp; ACTIVATION</div>
+          <div class="eyebrow">06 · COMMERCE &amp; ACTIVATION</div>
           <h1>Atomic order activation with a replaceable BSS boundary</h1>
           <p class="lede">The wizard hands off to a server-side transaction. Run the three scenarios to see savepoints, idempotency and the simulated gateway behaviour.</p>
         </div>
@@ -140,10 +181,10 @@
         </div>
       </section>
 
-      <!-- 05 LIFECYCLE -->
+      <!-- 07 LIFECYCLE -->
       <section class="slide" data-id="lifecycle" data-title="Subscription lifecycle">
         <div class="slide-head">
-          <div class="eyebrow">05 · LIFECYCLE</div>
+          <div class="eyebrow">07 · LIFECYCLE</div>
           <h1>Every change is a request, not a direct write</h1>
           <p class="lede">One intake path creates <code>Customer_Request__c</code> and a linked <code>Case</code>, computes fees server-side, applies approval thresholds and routes fulfilment. Pick a scenario.</p>
         </div>
@@ -154,10 +195,10 @@
         <p class="footnote">Cancellation uses a scheduled fulfilment batch. Suspension is reversible and does not pause the commitment clock. Fees and breakdowns are stored on the request — never calculated in the UI.</p>
       </section>
 
-      <!-- 06 PORTAL -->
+      <!-- 08 PORTAL -->
       <section class="slide" data-id="portal" data-title="Allos customer portal">
         <div class="slide-head">
-          <div class="eyebrow">06 · EXPERIENCE CLOUD PORTAL</div>
+          <div class="eyebrow">08 · EXPERIENCE CLOUD PORTAL</div>
           <h1>Allos portal: self-service with server-derived identity</h1>
           <p class="lede">Home, My Subscriptions, Track My Requests and Submit a Request are Flow + LWC builds. Contact/Account come from <code>$User.ContactId</code>; the browser never sends them.</p>
         </div>
@@ -178,10 +219,10 @@
         </div>
       </section>
 
-      <!-- 07 INTEGRATION -->
+      <!-- 09 INTEGRATION -->
       <section class="slide" data-id="integration" data-title="Integration and reliability">
         <div class="slide-head">
-          <div class="eyebrow">07 · INTEGRATION</div>
+          <div class="eyebrow">09 · INTEGRATION</div>
           <h1>Flag-off scaffolds, rollback-safe audit</h1>
           <p class="lede">Real endpoints are not cut over. Toggle a flag to see which gateway is selected. Then publish an audit event to see the outbox path that survives transaction rollback.</p>
         </div>
@@ -201,10 +242,10 @@
         </div>
       </section>
 
-      <!-- 08 PROOF -->
+      <!-- 10 PROOF -->
       <section class="slide" data-id="proof" data-title="Proof and roadmap">
         <div class="slide-head">
-          <div class="eyebrow">08 · PROOF &amp; NEXT</div>
+          <div class="eyebrow">10 · PROOF &amp; NEXT</div>
           <h1>What is proven, what is still gated</h1>
           <p class="lede">Evidence from the org and CI. Be transparent about what is simulated or pending — that is part of the design, not an omission.</p>
         </div>
