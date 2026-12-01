@@ -1,0 +1,82 @@
+﻿sf :  ┬╗   Warning: @salesforce/cli update available from [92m2.150.6[39m to [92m2.158.7[39m.
+At line:1 char:1
++ sf project deploy start --target-org abdo@telecom.com --wait 20 --met ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ┬╗   Warning: ...2m2.158.7[39m.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "status": 0,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-11-17T13:50:00.000Z",
+    "createdBy": "005bm00000Zfocc",
+    "createdByName": "Abdelmoumen Addouli",
+    "createdDate": "2026-11-17T13:49:59.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-17T13:50:00.000Z",
+          "deleted": false,
+          "fileName": "objects/Customer_Request__c.object",
+          "fullName": "Customer_Request__c.Quoted_Monthly_Amount__c",
+          "id": "00Nbm000045AVDjEAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-11-17T13:50:00.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Afbm00000oYG2LCAW",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-11-17T13:50:00.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 1,
+    "numberComponentsTotal": 1,
+    "numberFiles": "3",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": false,
+    "startDate": "2026-11-17T13:49:59.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": 1065,
+    "files": [
+      {
+        "fullName": "Customer_Request__c.Quoted_Monthly_Amount__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\Users\\addou\\OneDrive\\Bureau\\SalesForce_projects\\SFDX-Telecom\\force-app\\main\\default\\objects\\Customer_Request__c\\fields\\Quoted_Monthly_Amount__c.field-meta.xml"
+      }
+    ],
+    "zipFileCount": 2,
+    "deployUrl": "https://orgfarm-b39f661169-dev-ed.develop.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afbm00000oYG2LCAW%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

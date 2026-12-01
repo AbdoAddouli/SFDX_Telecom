@@ -1,0 +1,81 @@
+﻿sf :  ┬╗   Warning: @salesforce/cli update available from [92m2.150.6[39m to [92m2.158.7[39m.
+At line:1 char:347
++ ... t.status)"; sf apex run test --target-org abdo@telecom.com --tests Pl ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ┬╗   Warning: ...2m2.158.7[39m.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "status": 100,
+  "result": {
+    "summary": {
+      "failRate": "100%",
+      "failing": 3,
+      "hostname": "https://orgfarm-b39f661169-dev-ed.develop.my.salesforce.com",
+      "orgId": "00Dbm000014hQqrEAE",
+      "outcome": "Failed",
+      "passRate": "0%",
+      "passing": 0,
+      "skipped": 0,
+      "testRunId": "707bm00001X2XUY",
+      "testStartTime": "2026-11-17T13:51:52.000Z",
+      "testsRan": 3,
+      "userId": "005bm00000ZfoccAAB",
+      "username": "abdo@telecom.com",
+      "commandTime": "239 ms",
+      "testExecutionTime": "5047 ms",
+      "testTotalTime": "5047 ms"
+    },
+    "tests": [
+      {
+        "Id": "07Mbm000009HIHtEAO",
+        "QueueItemId": "709bm00000mpbOUAAY",
+        "StackTrace": "Class.PlanChangeServiceTest.applyApprovedIsIdempotent: line 113, column 1",
+        "Message": "System.QueryException: No such column 'Quoted_Monthly_Amount__c' on entity 'Customer_Request__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+        "AsyncApexJobId": "707bm00001X2XUYAA3",
+        "MethodName": "applyApprovedIsIdempotent",
+        "Outcome": "Fail",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 2845,
+        "FullName": "PlanChangeServiceTest.applyApprovedIsIdempotent"
+      },
+      {
+        "Id": "07Mbm000009HIHuEAO",
+        "QueueItemId": "709bm00000mpbOUAAY",
+        "StackTrace": "Class.PlanChangeService.apply: line 268, column 1\nClass.PlanChangeServiceTest.compliantPlanChangeSupersedesOldLineAndKeepsEngagement: line 18, column 1",
+        "Message": "System.DmlException: Operation failed due to fields being inaccessible on Sobject Customer_Request__c, check errors on Exception or Result!",
+        "AsyncApexJobId": "707bm00001X2XUYAA3",
+        "MethodName": "compliantPlanChangeSupersedesOldLineAndKeepsEngagement",
+        "Outcome": "Fail",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1214,
+        "FullName": "PlanChangeServiceTest.compliantPlanChangeSupersedesOldLineAndKeepsEngagement"
+      },
+      {
+        "Id": "07Mbm000009HIHvEAO",
+        "QueueItemId": "709bm00000mpbOUAAY",
+        "StackTrace": "Class.PlanChangeService.apply: line 268, column 1\nClass.PlanChangeServiceTest.ineligibleEngagementIsRejectedWithoutSuperseding: line 69, column 1",
+        "Message": "System.DmlException: Operation failed due to fields being inaccessible on Sobject Customer_Request__c, check errors on Exception or Result!",
+        "AsyncApexJobId": "707bm00001X2XUYAA3",
+        "MethodName": "ineligibleEngagementIsRejectedWithoutSuperseding",
+        "Outcome": "Fail",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 988,
+        "FullName": "PlanChangeServiceTest.ineligibleEngagementIsRejectedWithoutSuperseding"
+      }
+    ]
+  },
+  "warnings": []
+}

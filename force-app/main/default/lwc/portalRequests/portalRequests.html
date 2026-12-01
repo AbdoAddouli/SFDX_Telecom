@@ -1,0 +1,73 @@
+<template>
+    <div class="portal">
+        <header class="top">
+            <a class="brand" href={homeUrl} aria-label="ALLO home">
+                <template lwc:if={showLogo}>
+                    <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                </template>
+                <template lwc:else>ALLO</template>
+            </a>
+            <nav class="nav" aria-label="Portal">
+                <a class="nav-link" href={homeUrl}>Home</a>
+                <a class="nav-link" href={subscriptionsUrl}>My Subscriptions</a>
+                <a class="nav-link on" href={requestsUrl}>Track My Requests</a>
+            </nav>
+            <div class="top-actions">
+                <span class="avatar" title={contactName}>{initials}</span>
+                <a class="logout-link" href={logoutUrl}>Log out</a>
+                <span class="account">{contactName}</span>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <div class="row heading">
+                <div>
+                    <h1>Track My Requests</h1>
+                    <p class="sub">Quotes, orders and requests on your account, updated as our team works on them.</p>
+                </div>
+                <a class="btn btn-primary" href={submitUrl}>Submit a new request</a>
+            </div>
+
+            <section class="card">
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr><th>Request</th><th>Type</th><th>Submitted</th><th>Status</th><th>Fee</th></tr>
+                        </thead>
+                        <tbody>
+                            <template lwc:if={hasRows}>
+                                <tr for:each={rows} for:item="row" key={row.id} class="clickable" onclick={handleSelect} data-id={row.id}>
+                                    <td>{row.number}</td>
+                                    <td>{row.typeLabel}</td>
+                                    <td>{row.submitted}</td>
+                                    <td><span class={row.chipClass}>{row.statusLabel}</span></td>
+                                    <td><span class="muted">{row.feeLabel}</span></td>
+                                </tr>
+                            </template>
+                            <template lwc:else>
+                                <tr><td colspan="5" class="muted">No requests have been submitted yet.</td></tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <template lwc:if={selected}>
+                <section class="card detail">
+                    <div class="row">
+                        <h2>{selected.title}</h2>
+                        <span class={selected.chipClass}>{selected.statusLabel}</span>
+                    </div>
+                    <ol class="timeline">
+                        <li for:each={selected.steps} for:item="step" key={step.id} class={step.chipClass}>{step.label}</li>
+                    </ol>
+                    <div class="fee">
+                        <label for="fee">Early termination fee</label>
+                        <input id="fee" class="readonly" type="text" value={selected.feeLabel} readonly aria-readonly="true" />
+                        <p class="muted">Fees are set by ATS and cannot be edited.</p>
+                    </div>
+                </section>
+            </template>
+        </main>
+    </div>
+</template>

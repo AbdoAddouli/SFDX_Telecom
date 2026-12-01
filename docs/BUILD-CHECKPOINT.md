@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-23
 **Org:** `abdo@telecom.com` (`00Dbm000014hQqrEAE`)
-**Current step:** E4, E6, E9, and E10 are complete. E8 slices 1–8 are deployed: a short `ExternalApiService` façade + collaborators, a rollback-safe `Integration_Log_Event__e` outbox, a runtime proof against a deliberately failing endpoint, a post-commit `Service_Activated__e` domain event, flag-off real BSS provisioning/status scaffolds, a flag-off product image sync, and a flag-off CDC reporting scaffold. No live gateway is switched over and no outbound BI feed is configured. E7 portal remains deferred. Full local Apex suite passes 257/257 (run `707bm00001Yovlk`). Next: supply the real BSS endpoint/auth before enabling any live flag; continue E8 slices only on explicit instruction; commit/push only on explicit instruction.
+**Current step:** E4, E6, E9, and E10 are complete. E8 slices 1–8 are deployed: a short `ExternalApiService` façade + collaborators, a rollback-safe `Integration_Log_Event__e` outbox, a runtime proof against a deliberately failing endpoint, a post-commit `Service_Activated__e` domain event, flag-off real BSS provisioning/status scaffolds, a flag-off product image sync, and a flag-off CDC reporting scaffold. No live gateway is switched over and no outbound BI feed is configured. E7 portal: site `Allo` is active; four LWC/Flow page builds are deployed and active (`0Afbm00000pNY5HCAW`), with page assembly and portal users still pending. Full local Apex suite passes 257/257 (run `707bm00001Yovlk`). Next: supply the real BSS endpoint/auth before enabling any live flag; continue E8 slices only on explicit instruction; commit/push only on explicit instruction.
 
 ---
 
@@ -168,6 +168,16 @@
 - Added `CDC` to `IntegrationLogService.SYSTEMS` and to the restricted `Integration_Log__c.System__c` picklist. Without the picklist value the best-effort event handler silently dropped the audit row.
 - Correct Apex change-event types are `Subscription__ChangeEvent`, `Engagement__ChangeEvent`, `Customer_Request__ChangeEvent`, `Eligibility__ChangeEvent`, and `AssetChangeEvent` (the trailing `c` from `__c` is dropped).
 - Deploy `0Afbm00000pG0GPCA0` completed the service/trigger scaffold; a final metadata deploy added the `CDC` picklist value. Targeted tests pass (`707bm00001YalHQ`); full local Apex suite passes 257/257 (run `707bm00001Yovlk`). CDC is enabled in the org but the flag is off and no Data Cloud/Power BI feed is configured.
+
+### E7 portal restart (2026-11-23)
+
+- Confirmed Experience Cloud site `Allo` active (`0DBbm0000000001EAA`, `/allo`) with guest user `Allo Guest User`; no customer/portal users and no `ats_PortalUser` assignments.
+- Added static wireframes `home.html`, `login.html`, `sign-up.html`, `index.html`, `track-requests.html`, `submit-request.html`, and `assets/allo-logo.svg`; all internal links now resolve.
+- Deployed `Portal_Request_Intake` Screen Flow (`0Afbm00000pNVXBCA4`, active FlowDefinition `300bm00003Sj113AAB`). It gates on `Portal_Requests_Enabled__c`, derives Account/Contact from the logged-in user, sets `Channel = Portal`, and calls `LifecycleRequestService`. No Apex controller is exposed to the portal UI.
+- Updated `ats_PortalUser` (`0Afbm00000pNSFFCA4`) with Apex access to `LifecycleRequestService` and Flow access to `Portal_Request_Intake`; verified via `SetupEntityAccess`. Required fields were not added as permission-set FLS because the platform rejects FLS on required fields.
+- Built four LWC bundles (`portalHome`, `portalSubscriptions`, `portalRequests`, `portalRequestForm`) plus three data-provider Flows (`Portal_Home`, `Portal_My_Subscriptions`, `Portal_Track_Requests`) and converted `Portal_Request_Intake` to the Flow-screen form LWC. All records are filtered server-side by `$User.ContactId`; no portal Apex controller was added; asset details use the LDS `getRecords` wire adapter.
+- Deploy `0Afbm00000pNY5HCAW` succeeded. All four portal flows are active; `ats_PortalUser` now has Flow access to all four. Details and page-assembly steps are in `docs/E7-PORTAL-BUILD.md`.
+- Remaining: assemble/publish the Experience Cloud pages, create portal users, assign `ats_PortalUser`, add IDOR/FLS tests, and prove the exit gate. HTML/SVG wireframes were treated as the design reference and were not modified.
 
 ### Data model (earlier work)
 

@@ -44,8 +44,12 @@ public with sharing class LifecycleRequestBuilder {
             Request_Type__c = input.requestType,
             Channel__c = input.channel,
             Requested_Product__c = input.requestedProduct,
-            Cancellation_Reason__c = input.cancellationReason,
-            Cancellation_Effective_Date__c = input.cancellationEffectiveDate,
+            Cancellation_Reason__c = input.requestType == 'Cancellation'
+                ? input.cancellationReason
+                : null,
+            Cancellation_Effective_Date__c = input.requestType == 'Cancellation'
+                ? input.cancellationEffectiveDate
+                : null,
             Customer_Comment__c = input.customerComment,
             Calculated_Fee__c = fee,
             Fee_Breakdown__c = breakdown.left(1000),
@@ -60,7 +64,6 @@ public with sharing class LifecycleRequestBuilder {
 
         if (input.requestType != LifecycleRequestPolicy.TYPE_INFO) {
             item.caseRecord = new Case(
-                AccountId = item.resolvedAccountId,
                 ContactId = input.contactId,
                 Subject = input.requestType + ' request',
                 Description = buildDescription(input),
@@ -93,11 +96,13 @@ public with sharing class LifecycleRequestBuilder {
         LifecycleRequestService.RequestInput input
     ) {
         List<String> parts = new List<String>();
-        if (String.isNotBlank(input.cancellationReason)) {
-            parts.add('Reason: ' + input.cancellationReason);
-        }
-        if (input.cancellationEffectiveDate != null) {
-            parts.add('Effective: ' + input.cancellationEffectiveDate.format());
+        if (input.requestType == 'Cancellation') {
+            if (String.isNotBlank(input.cancellationReason)) {
+                parts.add('Reason: ' + input.cancellationReason);
+            }
+            if (input.cancellationEffectiveDate != null) {
+                parts.add('Effective: ' + input.cancellationEffectiveDate.format());
+            }
         }
         if (String.isNotBlank(input.customerComment)) {
             parts.add(input.customerComment);

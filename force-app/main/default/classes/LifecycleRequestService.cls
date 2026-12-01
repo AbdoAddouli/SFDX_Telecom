@@ -10,6 +10,7 @@ public with sharing class LifecycleRequestService {
         @InvocableVariable(label='Account Id' required=true) public Id accountId;
         @InvocableVariable(label='Contact Id' required=true) public Id contactId;
         @InvocableVariable(label='Subscription Id') public Id subscriptionId;
+        @InvocableVariable(label='Subscription Id Text') public String subscriptionIdText;
         @InvocableVariable(label='Channel' required=true) public String channel;
         @InvocableVariable(label='Requested Product') public String requestedProduct;
         @InvocableVariable(label='Cancellation Reason') public String cancellationReason;
@@ -50,6 +51,23 @@ public with sharing class LifecycleRequestService {
 
     @InvocableMethod(label='Create Lifecycle Request' description='Creates a customer request with Case traceability, server-computed fees and approval routing.')
     public static List<RequestOutput> createRequests(List<RequestInput> inputs) {
+        normalizeSubscriptionIds(inputs);
         return LifecycleRequestIntake.execute(inputs);
+    }
+
+    private static void normalizeSubscriptionIds(List<RequestInput> inputs) {
+        if (inputs == null) {
+            return;
+        }
+        for (RequestInput input : inputs) {
+            if (input == null || String.isBlank(input.subscriptionIdText)) {
+                continue;
+            }
+            try {
+                input.subscriptionId = (Id) input.subscriptionIdText.trim();
+            } catch (Exception exceptionRecord) {
+                input.subscriptionId = null;
+            }
+        }
     }
 }

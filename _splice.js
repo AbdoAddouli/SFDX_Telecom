@@ -1,0 +1,10 @@
+const fs = require("fs");
+const ROOT = "C:/Users/addou/OneDrive/Bureau/SalesForce_projects/SFDX-Telecom";
+const OUT = ROOT + "/docs/team.html";
+const ui = fs.readFileSync(ROOT + "/_ui.js", "utf8");
+let out = fs.readFileSync(OUT, "utf8");
+const re = /\/\*UI-INJECT-START\*\/([\s\S]*?)\/\*UI-INJECT-END\*\//;
+if (!re.test(out)) throw new Error("UI markers not found");
+out = out.replace(re, function () { return "/*UI-INJECT-START*/\n" + ui + "/*UI-INJECT-END*/"; });
+fs.writeFileSync(OUT, out);
+console.log("spliced _ui.js (" + ui.split("\n").length + " lines) -> docs/team.html (" + out.length + " chars)");

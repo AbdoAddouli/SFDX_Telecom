@@ -1,0 +1,59 @@
+<template>
+    <div class="wrap">
+        <header class="top">
+            <a class="brand" href={homeUrl} aria-label="ALLO home">
+                <template lwc:if={showLogo}>
+                    <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                </template>
+                <template lwc:else>ALLO</template>
+            </a>
+            <nav class="nav" aria-label="Site">
+                <a class="nav-link" href={homeUrl}>Home</a>
+            </nav>
+            <div class="top-actions">
+                <a class="logout-link" href={logoutUrl}>Log out</a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <span class="eyebrow">New customer</span>
+            <h1>Request to start service</h1>
+            <p class="sub">Tell us what you need. Our team will contact you to confirm eligibility and next steps.</p>
+        </section>
+
+        <section class="card" aria-labelledby="form-title">
+            <h2 id="form-title" class="section-title">Your details</h2>
+
+            <template lwc:if={success}>
+                <div class="success-box">
+                    <h3>Request received</h3>
+                    <p>Thanks — we’ll contact you shortly to confirm eligibility and next steps.</p>
+                </div>
+            </template>
+            <template lwc:else>
+                <template lwc:if={errorMessage}>
+                    <div class="error-box">{errorMessage}</div>
+                </template>
+
+                <div class="form-grid">
+                    <lightning-input label="Full name" value={fullName} onchange={handleFullName} required></lightning-input>
+                    <lightning-input type="tel" label="Mobile phone" value={mobile} onchange={handleMobile} required></lightning-input>
+                    <lightning-input type="email" label="Email" value={email} onchange={handleEmail} required></lightning-input>
+                    <lightning-input label="City / Region" value={cityRegion} onchange={handleCityRegion} required></lightning-input>
+                    <lightning-combobox label="Desired plan / offer" value={desiredPlan} placeholder="Select an offer" options={planOptions} onchange={handleDesiredPlan} required></lightning-combobox>
+                    <lightning-input type="date" label="Preferred start date" value={preferredStartDate} onchange={handlePreferredStartDate}></lightning-input>
+                </div>
+                <div class="notes">
+                    <lightning-textarea label="Notes" value={notes} onchange={handleNotes}></lightning-textarea>
+                </div>
+
+                <div class="actions">
+                    <button class="btn primary" type="button" onclick={handleSubmit} disabled={isSubmitting}>
+                        <template lwc:if={isSubmitting}>Submitting…</template>
+                        <template lwc:else>Submit request</template>
+                    </button>
+                </div>
+            </template>
+        </section>
+    </div>
+</template>

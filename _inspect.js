@@ -1,0 +1,10 @@
+const fs = require("fs");
+const d = fs.readFileSync("C:/Users/addou/OneDrive/Bureau/SalesForce_projects/SFDX-Telecom/_dom.txt", "utf8");
+const i = d.indexOf('id="raciTable"');
+console.log("--- raciTable head ---");
+console.log(d.slice(i, i + 420));
+const j = d.indexOf("<thead>", i);
+console.log("\n--- thead blocks after raciTable ---");
+const head = d.slice(i, d.indexOf("</thead>", i) + 8);
+console.log("th count: " + (head.match(/<th/g) || []).length);
+console.log(head);

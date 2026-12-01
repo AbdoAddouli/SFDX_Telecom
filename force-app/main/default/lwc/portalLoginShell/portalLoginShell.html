@@ -1,0 +1,58 @@
+<template>
+    <div class="login-shell">
+        <header class="top">
+            <a class="brand" href={homeUrl} aria-label="ALLO home">
+                <template lwc:if={showLogo}>
+                    <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                </template>
+                <template lwc:else>ALLO</template>
+            </a>
+            <button type="button" class="lang" aria-label="Language" onclick={toggleLanguage}>{languageLabel}</button>
+        </header>
+
+        <main class="main">
+            <section class="form">
+                <div class="box">
+                    <div class="intro">
+                        <h1>Sign in</h1>
+                        <p class="sub">Access your ALLO customer portal.</p>
+                    </div>
+
+                    <!-- Drop the standard Experience Cloud "Login Form" component in this slot -->
+                    <div class="login-form-slot">
+                        <slot name="login-form">
+                            <div class="slot-hint">
+                                Place the standard <strong>Login Form</strong> component here.
+                            </div>
+                        </slot>
+                    </div>
+
+                    <div class="row center"><p class="mut">New to ALLO?</p></div>
+                    <a class="btn2" href={signupUrl}>Create an account</a>
+                </div>
+            </section>
+
+            <aside class="side">
+                <svg class="deco deco-tr" width="360" height="360" viewBox="0 0 360 360" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" aria-hidden="true">
+                    <path opacity=".55" d="M60 180a120 120 0 0 1 120-120"/>
+                    <path opacity=".4" d="M20 180A160 160 0 0 1 180 20"/>
+                    <path opacity=".25" d="M-20 180A200 200 0 0 1 180-20"/>
+                </svg>
+                <svg class="deco deco-bl" width="520" height="260" viewBox="0 0 520 260" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true">
+                    <ellipse opacity=".5" cx="260" cy="170" rx="250" ry="70" transform="rotate(-12 260 170)"/>
+                    <ellipse opacity=".3" cx="260" cy="170" rx="200" ry="50" transform="rotate(-12 260 170)"/>
+                    <circle opacity=".7" cx="470" cy="120" r="9" fill="#fff" stroke="none"/>
+                </svg>
+                <div class="deco bubble" aria-hidden="true"></div>
+                <div class="side-content">
+                    <h2>Your lines, your requests, in one place.</h2>
+                    <p>View your subscriptions, track your requests and submit plan changes or cancellations online.</p>
+                    <div class="fc">
+                        <b>Always in control</b>
+                        <span>Secure portal</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+</template>

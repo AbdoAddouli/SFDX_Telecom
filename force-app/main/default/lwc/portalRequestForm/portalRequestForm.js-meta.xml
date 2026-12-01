@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Portal Request Form</masterLabel>
+    <description>Flow-screen form for the governed portal intake. All account and contact context is derived server-side.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="subscriptions" type="@salesforce/schema/Subscription__c[]" label="Subscriptions" role="inputOnly" />
+            <property name="requestType" type="String" label="Request Type" />
+            <property name="subscriptionId" type="String" label="Subscription" />
+            <property name="cancellationReason" type="String" label="Cancellation Reason" />
+            <property name="cancellationEffectiveDate" type="Date" label="Effective Date" />
+            <property name="customerComment" type="String" label="Customer Comment" />
+            <property name="confirmation" type="Boolean" label="Confirmation" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

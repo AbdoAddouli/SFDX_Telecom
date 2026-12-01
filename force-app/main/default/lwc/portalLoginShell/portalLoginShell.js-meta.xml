@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
+            <property name="homeUrl" type="String" label="Home URL" default="home"/>
+            <property name="signupUrl" type="String" label="Sign-up URL" default="sign-up"/>
+            <property name="logoUrl" type="String" label="Logo URL (optional override)"/>
+        </targetConfig>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="homeUrl" type="String" label="Home URL" default="home"/>
+            <property name="signupUrl" type="String" label="Sign-up URL" default="sign-up"/>
+            <property name="logoUrl" type="String" label="Logo URL (optional override)"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

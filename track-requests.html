@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLO – Track My Requests</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F6F6F6;color:#252525}
+h1,h2,h3,p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 32px;background:#fff;border-bottom:3px solid #FF7900}
+.brand{font-weight:700;font-size:18px;color:#FF7900}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{padding:0 16px;min-height:44px;border-radius:8px;color:#252525;text-decoration:none;font-weight:500;font-size:15px;display:flex;align-items:center}
+.nav a.on{background:#FF7900;color:#252525;font-weight:600}
+.usr{display:flex;align-items:center;gap:12px;font-size:14px;color:#252525}
+.lang{min-height:44px;padding:0 12px;border:1px solid #252525;border-radius:8px;background:#fff;color:#252525;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px;display:flex;flex-direction:column;gap:24px}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.sub{color:#4A4A4A;font-size:15px}
+.mut{color:#595959;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.ok{background:#DDF3E4;color:#14602F}.wa{background:#FFE3C2;color:#7A2E00}.pr{background:#252525;color:#fff}
+.btn{min-height:44px;padding:0 20px;border-radius:8px;background:#FF7900;color:#252525;font-weight:600;border:0;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn2{background:#fff;color:#252525;border:2px solid #252525}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+label{font-weight:600;font-size:14px}
+.in{min-height:44px;box-sizing:border-box;width:100%;border:1px solid #757575;border-radius:8px;padding:0 12px;font:inherit;background:#fff;color:#252525}
+.ro{background:#F2F2F2;border-style:dashed}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th{text-align:left;padding:10px 12px;color:#595959;font-weight:600;border-bottom:2px solid #FFAB40}
+td{padding:14px 12px;border-bottom:1px solid #F2F2F2}
+.scroll{overflow-x:auto}
+input{accent-color:#F45100}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
+.av{position:relative;width:44px;height:44px;border-radius:50%;background:#FFAB40;color:#252525;border:2px solid #FF7900;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;cursor:pointer}
+.av:focus-within{outline:3px solid #252525;outline-offset:2px}
+.av i{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#252525;color:#fff;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<div class="top"><a href="index.html" aria-label="ALLO home" style="display:flex;align-items:center;min-height:44px"><img src="assets/allo-logo.svg" alt="ALLO" style="height:44px;width:auto;display:block"></a><nav class="nav" aria-label="Portal"><a href="index.html">My Subscriptions</a><a href="track-requests.html" class="on" aria-current="page">Track My Requests</a><a href="submit-request.html">Submit a Request</a></nav><div class="usr"><span>Amina B.</span><button class="lang" aria-label="Language">FR | EN</button><label class="av" title="Upload your photo">AB<input class="sr" type="file" accept="image/png,image/jpeg" aria-label="Upload your profile photo"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></label></div></div>
+<div class="wrap"><div><h1 style="font-size:28px">Track My Requests</h1><p class="sub">Quotes, orders and requests on your account, updated as our team works on them.</p></div>
+<div class="card"><div class="scroll"><table><tr><th>Request</th><th>Type</th><th>Submitted</th><th>Status</th><th>Fee</th></tr>
+<tr><td>REQ-••• Cancel Fibre 100</td><td>Cancellation</td><td>21 Nov 2026</td><td><span class="chip wa">Awaiting approval</span></td><td><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span class="mut">Calculated by ATS</span></td></tr>
+<tr><td>REQ-••• Plan change</td><td>Plan change</td><td>14 Nov 2026</td><td><span class="chip pr">In progress</span></td><td><span class="mut">None</span></td></tr>
+<tr><td>REQ-••• Suspension</td><td>Suspension</td><td>02 Nov 2026</td><td><span class="chip ok">Completed</span></td><td><span class="mut">None</span></td></tr></table></div></div>
+<div class="card"><div class="row"><h2 style="font-size:18px">Cancel Fibre 100</h2><span class="chip wa">Awaiting approval</span></div>
+<ol style="display:flex;gap:16px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:14px"><li class="chip ok">1 Submitted</li><li class="chip wa">2 Awaiting approval</li><li class="chip" style="background:#F2F2F2;color:#595959">3 Completed</li></ol>
+<div style="max-width:320px"><label for="fee">Early termination fee</label><input id="fee" class="in ro" value="Calculated by ATS" readonly aria-readonly="true"><p class="mut">Fees are set by ATS and cannot be edited.</p></div></div></div>
+
+</body>
+</html>

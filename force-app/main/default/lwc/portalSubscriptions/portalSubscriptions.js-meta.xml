@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Portal My Subscriptions</masterLabel>
+    <description>Displays the signed-in customer's subscriptions and equipment using server-derived records and LDS.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="subscriptions" type="@salesforce/schema/Subscription__c[]" label="Subscriptions" role="inputOnly" />
+            <property name="contactName" type="String" label="Contact Name" role="inputOnly" />
+            <property name="homeUrl" type="String" label="Home URL" role="inputOnly" />
+            <property name="subscriptionsUrl" type="String" label="Subscriptions URL" role="inputOnly" />
+            <property name="requestsUrl" type="String" label="Requests URL" role="inputOnly" />
+            <property name="submitUrl" type="String" label="Submit URL" role="inputOnly" />
+            <property name="logoUrl" type="String" label="Logo URL" role="inputOnly" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

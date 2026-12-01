@@ -126,6 +126,14 @@ Critical path E1 → E2 → E3/E4 per `use-cases/README.md` §2. Only acceptance
 - [ ] Cancellation flow, suspension, renewal (`UC-LIF-03/04/06`, with BQ assumptions tagged)
 - [ ] ⛔ **Skip UC-LIF-02 and UC-DM-04** — blocked on Q1/BQ1 (assumption "amend", pending Finance + Sales Ops)
 
+### E7 — Portal *(restarted 2026-11-23)*
+- [x] Confirmed Experience Cloud site `Allo` active (`0DBbm0000000001EAA`, `/allo`) with guest user; no customer users or `ats_PortalUser` assignments yet.
+- [x] Added static wireframes: `home.html`, `login.html`, `sign-up.html`, `index.html` (My Subscriptions), `track-requests.html`, `submit-request.html`, and `assets/allo-logo.svg`.
+- [x] Deployed `Portal_Request_Intake` Screen Flow (`0Afbm00000pNVXBCA4`, active FlowDefinition `300bm00003Sj113AAB`): feature-flag gate, server-derived Account/Contact, `Channel = Portal`, shared `LifecycleRequestService`, success/failure screens; no Apex controller exposed to the portal UI.
+- [x] Updated `ats_PortalUser` (`0Afbm00000pNSFFCA4`) with `LifecycleRequestService` Apex access and `Portal_Request_Intake` Flow access; required fields were intentionally not added as permission-set FLS because the platform rejects FLS on required fields.
+- [x] Built and deployed four LWC/Flow page builds (`0Afbm00000pNY5HCAW`): `Portal_Home`/`portalHome`, `Portal_My_Subscriptions`/`portalSubscriptions`, `Portal_Track_Requests`/`portalRequests`, and `Portal_Request_Intake` with `portalRequestForm`. All are active and granted to `ats_PortalUser`; see `docs/E7-PORTAL-BUILD.md`.
+- [ ] Assemble/publish the Experience Cloud pages, create portal users, assign `ats_PortalUser`, add IDOR/FLS tests, and prove the exit gate.
+
 ### E8 — Integration
 - [x] Slice 1 (2026-11-21): `ExternalApiService` façade + focused collaborators + `IntegrationLogService` + `HttpCalloutMock` failure suite deployed; no live gateway switched over.
 - [x] Slice 2 (2026-11-21): `Integration_Log_Event__e` Publish Immediately outbox + bulk trigger handler; failure logs survive rollback.

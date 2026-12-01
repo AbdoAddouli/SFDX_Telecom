@@ -6,14 +6,18 @@
 
 > **Hard rule: no Apex controllers in the portal.** The shared org has 20+ `*Controller` classes for community login/registration — that anti-pattern must not be inherited (`ARCHITECTURE.md` §8.3).
 
+> **E7 restart (2026-11-23):** The Experience Cloud site `Allo` is active (`0DBbm0000000001EAA`, `/allo`) with a guest user but no customer users. Static wireframes now exist for home, sign-in, sign-up, My Subscriptions (`index.html`), Track My Requests (`track-requests.html`) and Submit a Request (`submit-request.html`), plus `assets/allo-logo.svg`. The `Portal_Request_Intake` Screen Flow is active: it checks `Portal_Requests_Enabled__c`, derives Account/Contact from the logged-in user, sets `Channel = Portal`, and calls the shared `LifecycleRequestService`. No portal user has been created or assigned `ats_PortalUser`, and no experience page has been built yet. Flow deploy `0Afbm00000pNVXBCA4` created the active FlowDefinition `300bm00003Sj113AAB`; permission set deploy `0Afbm00000pNSFFCA4` granted `ats_PortalUser` access to `LifecycleRequestService`, `Portal_Request_Intake`, and the existing `CatalogQueryService`. Required fields (`Account__c`, `Contact__c`, `Request_Type__c`, `Status__c`, `Channel__c`, `Subscription__c.Account__c`, `Subscription__c.Status__c`, `Subscription__c.Service_Line_Type__c`) cannot be listed in permission-set FLS because they are required on their objects; object-level access and the rest of the permission set remain unchanged.
+
+> **LWC/Flow conversion (2026-11-23):** Deploy `0Afbm00000pNY5HCAW` added four LWC bundles and activated `Portal_Home`, `Portal_My_Subscriptions`, `Portal_Track_Requests`, and the converted `Portal_Request_Intake`. The HTML wireframes were used as the design reference and were not modified. Details, page-assembly steps, and verification evidence are in `docs/E7-PORTAL-BUILD.md`.
+
 | ID | Title | Priority | Owner | Status |
 |---|---|---|---|---|
-| UC-POR-01 | Experience Cloud site and digital experience setup | Must | Salesforce Admin + Experience Cloud Dev | 🔲 |
-| UC-POR-02 | **My Subscriptions** experience | Must | Experience Cloud Developer | 🔲 |
-| UC-POR-03 | **Track My Requests** experience | Must | Experience Cloud Developer | 🔲 |
-| UC-POR-04 | **Submit a Request** experience | Must | Experience Cloud Developer | 🔲 |
-| UC-POR-05 | Portal security layer (IDOR, FLS, no controllers) | Must | Solution Architect + Developer | 🔲 |
-| UC-POR-06 | Portal-to-back-office intake and live status | Must | Salesforce Developer + Admin | 🔲 |
+| UC-POR-01 | Experience Cloud site and digital experience setup | Must | Salesforce Admin + Experience Cloud Dev | 🔶 Site `Allo` active; experiences pending |
+| UC-POR-02 | **My Subscriptions** experience | Must | Experience Cloud Developer | 🔶 `Portal_My_Subscriptions` + `portalSubscriptions` deployed; page assembly pending |
+| UC-POR-03 | **Track My Requests** experience | Must | Experience Cloud Developer | 🔶 `Portal_Track_Requests` + `portalRequests` deployed; page assembly pending |
+| UC-POR-04 | **Submit a Request** experience | Must | Experience Cloud Developer | 🔶 `Portal_Request_Intake` + `portalRequestForm` deployed; page assembly pending |
+| UC-POR-05 | Portal security layer (IDOR, FLS, no controllers) | Must | Solution Architect + Developer | 🔶 Server-derived IDs in flows; IDOR tests pending |
+| UC-POR-06 | Portal-to-back-office intake and live status | Must | Salesforce Developer + Admin | 🔶 Four active flows; portal users pending |
 
 ---
 

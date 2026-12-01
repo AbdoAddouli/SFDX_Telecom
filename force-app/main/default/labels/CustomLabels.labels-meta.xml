@@ -84,4 +84,11 @@
         <shortDescription>Message shown when cancellation is blocked by an active commitment</shortDescription>
         <value>This subscription is under commitment</value>
     </labels>
+    <labels>
+        <fullName>Allo_Portal_LogoUrl</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delivery URL of the published CMS image "Allo Logo" used as the portal brand</shortDescription>
+        <value>/sfsites/c/cms/delivery/media/MCH7CMTQ7MKZHA5EKTOCF3YWZCJQ</value>
+    </labels>
 </CustomLabels>

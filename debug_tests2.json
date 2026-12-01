@@ -1,0 +1,81 @@
+﻿sf :  ┬╗   Warning: @salesforce/cli update available from [92m2.150.6[39m to [92m2.158.7[39m.
+At line:1 char:227
++ ... oding utf8; sf apex run test --target-org abdo@telecom.com --tests Pl ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ┬╗   Warning: ...2m2.158.7[39m.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "status": 100,
+  "result": {
+    "summary": {
+      "failRate": "33%",
+      "failing": 1,
+      "hostname": "https://orgfarm-b39f661169-dev-ed.develop.my.salesforce.com",
+      "orgId": "00Dbm000014hQqrEAE",
+      "outcome": "Failed",
+      "passRate": "67%",
+      "passing": 2,
+      "skipped": 0,
+      "testRunId": "707bm00001X0n5Z",
+      "testStartTime": "2026-11-17T14:03:29.000Z",
+      "testsRan": 3,
+      "userId": "005bm00000ZfoccAAB",
+      "username": "abdo@telecom.com",
+      "commandTime": "222 ms",
+      "testExecutionTime": "6800 ms",
+      "testTotalTime": "6800 ms"
+    },
+    "tests": [
+      {
+        "Id": "07Mbm000009HIzREAW",
+        "QueueItemId": "709bm00000mpf2HAAQ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X0n5ZAAR",
+        "MethodName": "applyApprovedIsIdempotent",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 3864,
+        "FullName": "PlanChangeServiceTest.applyApprovedIsIdempotent"
+      },
+      {
+        "Id": "07Mbm000009HIzSEAW",
+        "QueueItemId": "709bm00000mpf2HAAQ",
+        "StackTrace": "Class.PlanChangeServiceTest.compliantPlanChangeSupersedesOldLineAndKeepsEngagement: line 28, column 1",
+        "Message": "System.AssertException: Assertion Failed: Reason: The target plan could not be priced: No active pricebook entry for product: Target Plan: Expected: Completed, Actual: Rejected",
+        "AsyncApexJobId": "707bm00001X0n5ZAAR",
+        "MethodName": "compliantPlanChangeSupersedesOldLineAndKeepsEngagement",
+        "Outcome": "Fail",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1558,
+        "FullName": "PlanChangeServiceTest.compliantPlanChangeSupersedesOldLineAndKeepsEngagement"
+      },
+      {
+        "Id": "07Mbm000009HIzTEAW",
+        "QueueItemId": "709bm00000mpf2HAAQ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X0n5ZAAR",
+        "MethodName": "ineligibleEngagementIsRejectedWithoutSuperseding",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1378,
+        "FullName": "PlanChangeServiceTest.ineligibleEngagementIsRejectedWithoutSuperseding"
+      }
+    ]
+  },
+  "warnings": []
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLO – Sign in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F6F6F6;color:#252525}
+h1,h2,p{margin:0}
+input{accent-color:#F45100}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;background:#fff;border-bottom:3px solid #FF7900}
+.lang{min-height:44px;padding:0 12px;border:1px solid #252525;border-radius:8px;background:#fff;color:#252525;font-size:14px}
+.main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));min-height:640px}
+.form{display:flex;align-items:center;justify-content:center;padding:48px 24px;background:#fff}
+.box{width:100%;max-width:380px;display:flex;flex-direction:column;gap:20px}
+.side{position:relative;overflow:hidden;background:linear-gradient(135deg,#FFAB40 0%,#FF7900 55%,#F45100 100%);color:#252525;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:48px}
+.side>*{position:relative;z-index:1}
+.side>.deco{position:absolute;z-index:0}
+.fc{right:32px;bottom:32px;width:220px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(37,37,37,.25);display:flex;flex-direction:column;gap:8px}
+.fc b{font-size:15px}
+.fc span{align-self:flex-start;background:#DDF3E4;color:#14602F;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+label{font-weight:600;font-size:14px}
+.in{min-height:44px;box-sizing:border-box;width:100%;border:1px solid #757575;border-radius:8px;padding:0 12px;font:inherit;background:#fff;color:#252525;margin-top:6px}
+.btn{min-height:44px;border-radius:8px;background:#FF7900;color:#252525;font-weight:600;border:0;font-size:15px;width:100%}
+.btn2{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:#fff;color:#252525;border:2px solid #252525;font-weight:600;font-size:15px;text-decoration:none}
+a.lk{color:#252525;font-size:14px;font-weight:500;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.mut{color:#595959;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div class="top"><a href="index.html" aria-label="ALLO home" style="display:flex;align-items:center;min-height:44px"><img src="assets/allo-logo.svg" alt="ALLO" style="height:44px;width:auto;display:block"></a><button class="lang" aria-label="Language">FR | EN</button></div>
+<div class="main">
+<div class="form"><div class="box">
+<div><h1 style="font-size:28px">Sign in</h1><p style="color:#4A4A4A;font-size:15px;margin-top:6px">Access your ALLO customer portal.</p></div>
+<div><label for="e">Email</label><input id="e" class="in" type="email" autocomplete="username" placeholder="name@example.com"></div>
+<div><label for="p">Password</label><input id="p" class="in" type="password" autocomplete="current-password"></div>
+<div class="row"><label style="display:flex;align-items:center;gap:8px;font-weight:500;min-height:44px"><input type="checkbox">Remember me</label><a class="lk" href="#">Forgot password?</a></div>
+<button class="btn">Sign in</button>
+<div class="row" style="justify-content:center"><p class="mut">New to ALLO?</p></div>
+<a class="btn2" href="sign-up.html">Create an account</a>
+</div></div>
+<div class="side"><svg class="deco" style="top:-60px;right:-60px" width="360" height="360" viewBox="0 0 360 360" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" aria-hidden="true"><path opacity=".55" d="M60 180a120 120 0 0 1 120-120"/><path opacity=".4" d="M20 180A160 160 0 0 1 180 20"/><path opacity=".25" d="M-20 180A200 200 0 0 1 180-20"/></svg><svg class="deco" style="left:-80px;bottom:-40px" width="520" height="260" viewBox="0 0 520 260" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><ellipse opacity=".5" cx="260" cy="170" rx="250" ry="70" transform="rotate(-12 260 170)"/><ellipse opacity=".3" cx="260" cy="170" rx="200" ry="50" transform="rotate(-12 260 170)"/><circle opacity=".7" cx="470" cy="120" r="9" fill="#fff" stroke="none"/></svg><div class="deco" style="left:40%;top:12%;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.18)"></div><h2 style="font-size:32px;line-height:1.2">Your lines, your requests, in one place.</h2><p style="font-size:17px;max-width:420px">View your subscriptions, track your requests and submit plan changes or cancellations online.</p></div>
+</div>
+
+</body>
+</html>

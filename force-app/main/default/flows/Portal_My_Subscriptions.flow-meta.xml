@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>68.0</apiVersion>
+  <description>E7 portal subscriptions data provider. Filters subscriptions by the signed-in user's ContactId and renders them with an LWC that uses LDS for asset details.</description>
+  <interviewLabel>Portal My Subscriptions {!$Flow.CurrentDateTime}</interviewLabel>
+  <label>Portal My Subscriptions</label>
+  <processMetadataValues>
+    <name>BuilderType</name>
+    <value>
+      <stringValue>LightningFlowBuilder</stringValue>
+    </value>
+  </processMetadataValues>
+  <processType>Flow</processType>
+  <decisions>
+    <name>Check_User_Contact</name>
+    <label>Portal User Has Contact?</label>
+    <locationX>100</locationX>
+    <locationY>0</locationY>
+    <defaultConnector>
+      <targetReference>Get_Customer_Contact</targetReference>
+    </defaultConnector>
+    <defaultConnectorLabel>Contact Found</defaultConnectorLabel>
+    <rules>
+      <name>No_User_Contact</name>
+      <conditionLogic>and</conditionLogic>
+      <conditions>
+        <leftValueReference>$User.ContactId</leftValueReference>
+        <operator>IsNull</operator>
+        <rightValue>
+          <booleanValue>true</booleanValue>
+        </rightValue>
+      </conditions>
+      <connector>
+        <targetReference>Screen_No_Customer</targetReference>
+      </connector>
+      <label>No Contact</label>
+    </rules>
+  </decisions>
+  <recordLookups>
+    <name>Get_Customer_Contact</name>
+    <label>Get Customer Contact</label>
+    <locationX>100</locationX>
+    <locationY>150</locationY>
+    <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+    <connector>
+      <targetReference>Get_Subscriptions</targetReference>
+    </connector>
+    <filterLogic>and</filterLogic>
+    <filters>
+      <field>Id</field>
+      <operator>EqualTo</operator>
+      <value>
+        <elementReference>$User.ContactId</elementReference>
+      </value>
+    </filters>
+    <getFirstRecordOnly>true</getFirstRecordOnly>
+    <object>Contact</object>
+    <storeOutputAutomatically>true</storeOutputAutomatically>
+  </recordLookups>
+  <recordLookups>
+    <name>Get_Subscriptions</name>
+    <label>Get Subscriptions</label>
+    <locationX>300</locationX>
+    <locationY>150</locationY>
+    <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+    <connector>
+      <targetReference>Screen_Subscriptions</targetReference>
+    </connector>
+    <filterLogic>and</filterLogic>
+    <filters>
+      <field>Contact__c</field>
+      <operator>EqualTo</operator>
+      <value>
+        <elementReference>$User.ContactId</elementReference>
+      </value>
+    </filters>
+    <getFirstRecordOnly>false</getFirstRecordOnly>
+    <object>Subscription__c</object>
+    <sortField>Next_Renewal_Date__c</sortField>
+    <sortOrder>Asc</sortOrder>
+    <storeOutputAutomatically>true</storeOutputAutomatically>
+  </recordLookups>
+  <screens>
+    <name>Screen_Subscriptions</name>
+    <label>My Subscriptions</label>
+    <locationX>600</locationX>
+    <locationY>150</locationY>
+    <allowBack>false</allowBack>
+    <allowFinish>true</allowFinish>
+    <allowPause>false</allowPause>
+    <fields>
+      <name>Subscriptions_Component</name>
+      <fieldText>My Subscriptions</fieldText>
+      <fieldType>ComponentInstance</fieldType>
+      <extensionName>c:portalSubscriptions</extensionName>
+      <inputParameters>
+        <name>subscriptions</name>
+        <value>
+          <elementReference>Get_Subscriptions</elementReference>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>contactName</name>
+        <value>
+          <elementReference>Get_Customer_Contact.Name</elementReference>
+        </value>
+      </inputParameters>
+      <isVisible>true</isVisible>
+    </fields>
+    <showFooter>false</showFooter>
+    <showHeader>false</showHeader>
+  </screens>
+  <screens>
+    <name>Screen_No_Customer</name>
+    <label>Customer Not Linked</label>
+    <locationX>300</locationX>
+    <locationY>300</locationY>
+    <allowBack>false</allowBack>
+    <allowFinish>true</allowFinish>
+    <allowPause>false</allowPause>
+    <fields>
+      <name>No_Customer_Message</name>
+      <fieldText>&lt;p&gt;We couldn't find a customer record linked to your login. Please contact support.&lt;/p&gt;</fieldText>
+      <fieldType>DisplayText</fieldType>
+    </fields>
+    <showFooter>true</showFooter>
+    <showHeader>false</showHeader>
+  </screens>
+  <start>
+    <locationX>50</locationX>
+    <locationY>0</locationY>
+    <connector>
+      <targetReference>Check_User_Contact</targetReference>
+    </connector>
+  </start>
+  <status>Active</status>
+</Flow>

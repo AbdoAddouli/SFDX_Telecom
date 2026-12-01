@@ -1,0 +1,23 @@
+﻿sf :  ┬╗   Warning: @salesforce/cli update available from [92m2.150.6[39m to [92m2.158.7[39m.
+At line:1 char:1
++ sf data query --target-org abdo@telecom.com --use-tooling-api --query ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ┬╗   Warning: ...2m2.158.7[39m.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "name": "INVALID_FIELD",
+  "message": "\nSELECT Id, QualifiedName FROM EntityDefinition\n           ^\nERROR at Row:1:Column:12\nNo such column 'QualifiedName' on entity 'EntityDefinition'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+  "exitCode": 1,
+  "context": "DataSoqlQueryCommand",
+  "data": {
+    "message": "\nSELECT Id, QualifiedName FROM EntityDefinition\n           ^\nERROR at Row:1:Column:12\nNo such column 'QualifiedName' on entity 'EntityDefinition'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+    "errorCode": "INVALID_FIELD"
+  },
+  "stack": "INVALID_FIELD: \nSELECT Id, QualifiedName FROM EntityDefinition\n           ^\nERROR at Row:1:Column:12\nNo such column 'QualifiedName' on entity 'EntityDefinition'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.\n    at SfCommandError.from (file:///C:/Users/addou/AppData/Local/sf/client/2.150.6-c049970/node_modules/@salesforce/sf-plugins-core/lib/SfCommandError.js:48:16)\n    at DataSoqlQueryCommand.catch (file:///C:/Users/addou/AppData/Local/sf/client/2.150.6-c049970/node_modules/@salesforce/sf-plugins-core/lib/sfCommand.js:333:47)\n    at DataSoqlQueryCommand._run (C:\\Users\\addou\\AppData\\Local\\sf\\client\\2.150.6-c049970\\node_modules\\@oclif\\core\\lib\\command.js:187:29)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Config.runCommand (C:\\Users\\addou\\AppData\\Local\\sf\\client\\2.150.6-c049970\\node_modules\\@oclif\\core\\lib\\config\\config.js:389:25)\n    at async run (C:\\Users\\addou\\AppData\\Local\\sf\\client\\2.150.6-c049970\\node_modules\\@oclif\\core\\lib\\main.js:97:16)\n    at async file:///C:/Users/addou/AppData/Local/sf/client/2.150.6-c049970/bin/run.js:15:1",
+  "cause": "INVALID_FIELD: \nSELECT Id, QualifiedName FROM EntityDefinition\n           ^\nERROR at Row:1:Column:12\nNo such column 'QualifiedName' on entity 'EntityDefinition'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.\n    at HttpApi.getError (C:\\Users\\addou\\AppData\\Local\\sf\\client\\2.150.6-c049970\\node_modules\\@jsforce\\jsforce-node\\lib\\http-api.js:315:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async C:\\Users\\addou\\AppData\\Local\\sf\\client\\2.150.6-c049970\\node_modules\\@jsforce\\jsforce-node\\lib\\http-api.js:127:33\n    at async Query._execute (C:\\Users\\addou\\AppData\\Local\\sf\\client\\2.150.6-c049970\\node_modules\\@jsforce\\jsforce-node\\lib\\query.js:373:22)\n    at async C:\\Users\\addou\\AppData\\Local\\sf\\client\\2.150.6-c049970\\node_modules\\@jsforce\\jsforce-node\\lib\\query.js:305:17 {\n  data: {\n    message: '\\n' +\n      'SELECT Id, QualifiedName FROM EntityDefinition\\n' +\n      '           ^\\n' +\n      'ERROR at Row:1:Column:12\\n' +\n      \"No such column 'QualifiedName' on entity 'EntityDefinition'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.\",\n    errorCode: 'INVALID_FIELD'\n  },\n  errorCode: 'INVALID_FIELD'\n}",
+  "warnings": [],
+  "code": "1",
+  "status": 1,
+  "commandName": "DataSoqlQueryCommand"
+}

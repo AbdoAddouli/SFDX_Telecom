@@ -1,0 +1,119 @@
+<template>
+    <div class="portal">
+        <header class="top">
+            <a class="brand" href={homeUrl} aria-label="ALLO home">
+                <template lwc:if={showLogo}>
+                    <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                </template>
+                <template lwc:else>ALLO</template>
+            </a>
+            <nav class="nav" aria-label="Portal">
+                <a class="nav-link" href={homeUrl}>Home</a>
+                <a class="nav-link" href={subscriptionsUrl}>My Subscriptions</a>
+                <a class="nav-link" href={requestsUrl}>Track My Requests</a>
+            </nav>
+            <div class="top-actions">
+                <a class="logout-link" href={logoutUrl}>Log out</a>
+            </div>
+        </header>
+        <section class="hero">
+            <span class="eyebrow">Customer portal</span>
+            <h1>Submit a Request</h1>
+            <p class="sub">Tell us what you need. We'll route it through the same governed intake as our advisors.</p>
+            <div class="hero-badges">
+                <span class="hero-badge">Channel = Portal</span>
+                <span class="hero-badge">Read-only fees</span>
+                <span class="hero-badge">Secure</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="step-head"><span class="step-num">1</span><h2>What would you like to do?</h2></div>
+            <p class="step-desc">Pick the request type that best matches your change.</p>
+            <div class="options-grid" role="radiogroup" aria-label="Request type">
+                <template for:each={typeTiles} for:item="tile" key={tile.value}>
+                    <div key={tile.value} class={tile.cssClass} role="radio" tabindex="0"
+                         aria-checked={tile.selected} data-value={tile.value}
+                         onclick={handleTypeTile} onkeydown={handleTypeKey}>
+                        <span class="mark" aria-hidden="true"></span>
+                        <span class="label">{tile.label}<small class="desc">{tile.desc}</small></span>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="step-head"><span class="step-num">2</span><h2>Affected line</h2></div>
+            <p class="step-desc">Choose the line this request applies to and, if needed, when it should take effect.</p>
+            <div class="grid">
+                <lightning-select
+                    label="Line"
+                    options={subscriptionOptions}
+                    value={subscriptionId}
+                    onchange={handleSubscriptionChange}>
+                </lightning-select>
+                <lightning-input
+                    type="date"
+                    label="Preferred effective date"
+                    value={cancellationEffectiveDate}
+                    onchange={handleDateChange}>
+                </lightning-input>
+            </div>
+            <template lwc:if={showNewSubNote}>
+                <p class="newsub-note">We'll review your request before setting up service.</p>
+            </template>
+            <p class="muted">Your account is derived from your login. You cannot submit a request for another customer.</p>
+        </section>
+
+        <section class="card">
+            <div class="step-head"><span class="step-num">3</span><h2>Details</h2></div>
+            <p class="step-desc">Add any context that helps us handle your request.</p>
+            <lightning-textarea
+                label="Reason"
+                value={customerComment}
+                onchange={handleCommentChange}
+                placeholder="Tell us why you are making this request">
+            </lightning-textarea>
+            <p class="muted">Do not include passwords, payment card numbers or other sensitive data.</p>
+        </section>
+
+        <section class="card">
+            <div class="step-head"><span class="step-num">4</span><h2>Fees</h2><span class="chip">Read-only</span></div>
+            <p class="step-desc">Fees are set by ATS and shown for your information only.</p>
+            <div class="fee-wrap">
+                <table>
+                    <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+                    <tbody>
+                        <tr><td>Calculated fee</td><td>&#8364;0.00</td></tr>
+                        <tr><td>Device restocking</td><td class="muted">Policy pending</td></tr>
+                    </tbody>
+                </table>
+                <div class="fee-total"><span>Total due today</span><strong>&#8364;0.00</strong></div>
+            </div>
+            <p class="muted">Cancellation requires 30 days' notice; device penalties are waived within the first 14 days.</p>
+        </section>
+
+        <section class="confirm">
+            <lightning-input
+                type="checkbox"
+                label="I confirm the details above are correct."
+                checked={confirmation}
+                onchange={handleConfirmationChange}>
+            </lightning-input>
+            <template lwc:if={showValidation}>
+                <div class="errors" role="alert">
+                    <strong>Please check the following before submitting:</strong>
+                    <ul>
+                        <template for:each={formErrors} for:item="error" key={error}>
+                            <li key={error}>{error}</li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+            <div class="submit-row">
+                <p class="muted">You'll be able to track the request under Track My Requests.</p>
+                <button type="button" class="submit-btn" onclick={handleSubmit}>Submit request</button>
+            </div>
+        </section>
+    </div>
+</template>

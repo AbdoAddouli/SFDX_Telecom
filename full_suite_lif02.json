@@ -1,0 +1,2924 @@
+﻿sf :  ┬╗   Warning: @salesforce/cli update available from [92m2.150.6[39m to [92m2.158.7[39m.
+At line:1 char:1
++ sf apex run test --target-org abdo@telecom.com --result-format json - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ┬╗   Warning: ...2m2.158.7[39m.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "status": 0,
+  "result": {
+    "summary": {
+      "failRate": "0%",
+      "failing": 0,
+      "hostname": "https://orgfarm-b39f661169-dev-ed.develop.my.salesforce.com",
+      "orgId": "00Dbm000014hQqrEAE",
+      "outcome": "Passed",
+      "passRate": "100%",
+      "passing": 181,
+      "skipped": 0,
+      "testRunId": "707bm00001X1vNa",
+      "testStartTime": "2026-11-17T14:05:48.000Z",
+      "testsRan": 181,
+      "userId": "005bm00000ZfoccAAB",
+      "username": "abdo@telecom.com",
+      "commandTime": "311 ms",
+      "testExecutionTime": "699011 ms",
+      "testTotalTime": "771682 ms"
+    },
+    "tests": [
+      {
+        "Id": "07Mbm000009H6DWEA0",
+        "QueueItemId": "709bm00000mpfX6AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testCommunitiesSelfRegController",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDeKAAX",
+          "Name": "CommunitiesSelfRegControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 35,
+        "FullName": "CommunitiesSelfRegControllerTest.testCommunitiesSelfRegController"
+      },
+      {
+        "Id": "07Mbm000009HDwaEAG",
+        "QueueItemId": "709bm00000mpfX8AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testCommunitiesLoginController",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDeGAAX",
+          "Name": "CommunitiesLoginControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 35,
+        "FullName": "CommunitiesLoginControllerTest.testCommunitiesLoginController"
+      },
+      {
+        "Id": "07Mbm000009HGLNEA4",
+        "QueueItemId": "709bm00000mpfWwAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testRegistration",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDe8AAH",
+          "Name": "SiteRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 22,
+        "FullName": "SiteRegisterControllerTest.testRegistration"
+      },
+      {
+        "Id": "07Mbm000009HJ2iEAG",
+        "QueueItemId": "709bm00000mpfXFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "actionableRequestCreatesLinkedCaseAndRoutesFeeAboveThreshold",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1744,
+        "FullName": "LifecycleRequestServiceTest.actionableRequestCreatesLinkedCaseAndRoutesFeeAboveThreshold"
+      },
+      {
+        "Id": "07Mbm000009HJ2jEAG",
+        "QueueItemId": "709bm00000mpfXFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "actionableRequestWithoutSubscriptionIsRejected",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 272,
+        "FullName": "LifecycleRequestServiceTest.actionableRequestWithoutSubscriptionIsRejected"
+      },
+      {
+        "Id": "07Mbm000009HJ2kEAG",
+        "QueueItemId": "709bm00000mpfXFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "goodwillWaiverRequiresJustification",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 284,
+        "FullName": "LifecycleRequestServiceTest.goodwillWaiverRequiresJustification"
+      },
+      {
+        "Id": "07Mbm000009HJ2lEAG",
+        "QueueItemId": "709bm00000mpfXFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "goodwillWaiverWithJustificationRequiresApprovalAndStampsEngagement",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 439,
+        "FullName": "LifecycleRequestServiceTest.goodwillWaiverWithJustificationRequiresApprovalAndStampsEngagement"
+      },
+      {
+        "Id": "07Mbm000009HJ2mEAG",
+        "QueueItemId": "709bm00000mpfXFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "infoRequestCreatesNoCase",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 276,
+        "FullName": "LifecycleRequestServiceTest.infoRequestCreatesNoCase"
+      },
+      {
+        "Id": "07Mbm000009HJ2nEAG",
+        "QueueItemId": "709bm00000mpfXFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "zeroFeeRequestIsApproved",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 409,
+        "FullName": "LifecycleRequestServiceTest.zeroFeeRequestIsApproved"
+      },
+      {
+        "Id": "07Mbm000009HJKPEA4",
+        "QueueItemId": "709bm00000mpfWvAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testMicrobatchSelfRegController",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIMAA1",
+          "Name": "MicrobatchSelfRegControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 29,
+        "FullName": "MicrobatchSelfRegControllerTest.testMicrobatchSelfRegController"
+      },
+      {
+        "Id": "07Mbm000009HJM1EAO",
+        "QueueItemId": "709bm00000mpfXDAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "LightningForgotPasswordControllerInstantiation",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIRAA1",
+          "Name": "LightningForgotPasswordControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 21,
+        "FullName": "LightningForgotPasswordControllerTest.LightningForgotPasswordControllerInstantiation"
+      },
+      {
+        "Id": "07Mbm000009HJM2EAO",
+        "QueueItemId": "709bm00000mpfXDAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testLightningForgotPasswordControllerInvalidUserName",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIRAA1",
+          "Name": "LightningForgotPasswordControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 3,
+        "FullName": "LightningForgotPasswordControllerTest.testLightningForgotPasswordControllerInvalidUserName"
+      },
+      {
+        "Id": "07Mbm000009HJM3EAO",
+        "QueueItemId": "709bm00000mpfXDAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testLightningForgotPasswordControllerWithNullCheckEmailRef",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIRAA1",
+          "Name": "LightningForgotPasswordControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1,
+        "FullName": "LightningForgotPasswordControllerTest.testLightningForgotPasswordControllerWithNullCheckEmailRef"
+      },
+      {
+        "Id": "07Mbm000009HJNdEAO",
+        "QueueItemId": "709bm00000mpfX7AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testSave",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDeEAAX",
+          "Name": "MyProfilePageControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 199,
+        "FullName": "MyProfilePageControllerTest.testSave"
+      },
+      {
+        "Id": "07Mbm000009HJPGEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "appliesCommitmentThenFiberBundleInPriorityOrder",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 287,
+        "FullName": "PricingServiceTest.appliesCommitmentThenFiberBundleInPriorityOrder"
+      },
+      {
+        "Id": "07Mbm000009HJPHEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "appliesCommitmentVariantToRecurringProduct",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 185,
+        "FullName": "PricingServiceTest.appliesCommitmentVariantToRecurringProduct"
+      },
+      {
+        "Id": "07Mbm000009HJPIEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "appliesDeviceBundleWhenRecurringCompanionPresent",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 201,
+        "FullName": "PricingServiceTest.appliesDeviceBundleWhenRecurringCompanionPresent"
+      },
+      {
+        "Id": "07Mbm000009HJPJEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "doesNotApplyBundleWithoutCompanion",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 178,
+        "FullName": "PricingServiceTest.doesNotApplyBundleWithoutCompanion"
+      },
+      {
+        "Id": "07Mbm000009HJPKEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "doesNotApplyCommitmentVariantForNoCommit",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 174,
+        "FullName": "PricingServiceTest.doesNotApplyCommitmentVariantForNoCommit"
+      },
+      {
+        "Id": "07Mbm000009HJPLEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "doesNotApplyRulesBeforeEffectiveDate",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 178,
+        "FullName": "PricingServiceTest.doesNotApplyRulesBeforeEffectiveDate"
+      },
+      {
+        "Id": "07Mbm000009HJPMEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "evaluatesConfigurationsInBulk",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 162,
+        "FullName": "PricingServiceTest.evaluatesConfigurationsInBulk"
+      },
+      {
+        "Id": "07Mbm000009HJPNEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "evaluatesNoConfigurationRulesForCommittedDevice",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 161,
+        "FullName": "PricingServiceTest.evaluatesNoConfigurationRulesForCommittedDevice"
+      },
+      {
+        "Id": "07Mbm000009HJPOEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "evaluatesRequiresCommitmentDeviceForNoCommit",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 154,
+        "FullName": "PricingServiceTest.evaluatesRequiresCommitmentDeviceForNoCommit"
+      },
+      {
+        "Id": "07Mbm000009HJPPEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "isDeterministicForIdenticalInputs",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 190,
+        "FullName": "PricingServiceTest.isDeterministicForIdenticalInputs"
+      },
+      {
+        "Id": "07Mbm000009HJPQEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "priceAddsBlockingReasonForNoCommitDevice",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 168,
+        "FullName": "PricingServiceTest.priceAddsBlockingReasonForNoCommitDevice"
+      },
+      {
+        "Id": "07Mbm000009HJPREA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "priceBulkHandlesTwoHundredMixedRequests",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 234,
+        "FullName": "PricingServiceTest.priceBulkHandlesTwoHundredMixedRequests"
+      },
+      {
+        "Id": "07Mbm000009HJPSEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "priceBulkPreservesOrderAndCarriesConfiguration",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 192,
+        "FullName": "PricingServiceTest.priceBulkPreservesOrderAndCarriesConfiguration"
+      },
+      {
+        "Id": "07Mbm000009HJPTEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "priceBulkRejectsMoreThanTwoHundredRequests",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 109,
+        "FullName": "PricingServiceTest.priceBulkRejectsMoreThanTwoHundredRequests"
+      },
+      {
+        "Id": "07Mbm000009HJPUEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "priceBulkReturnsEmptyForEmptyInput",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 106,
+        "FullName": "PricingServiceTest.priceBulkReturnsEmptyForEmptyInput"
+      },
+      {
+        "Id": "07Mbm000009HJPVEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "priceBulkThrowsForNullInput",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 101,
+        "FullName": "PricingServiceTest.priceBulkThrowsForNullInput"
+      },
+      {
+        "Id": "07Mbm000009HJPWEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "throwsWhenNoActivePricebookEntryExists",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 182,
+        "FullName": "PricingServiceTest.throwsWhenNoActivePricebookEntryExists"
+      },
+      {
+        "Id": "07Mbm000009HJPXEA4",
+        "QueueItemId": "709bm00000mpfXKAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "throwsWhenProductIdIsNull",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 101,
+        "FullName": "PricingServiceTest.throwsWhenProductIdIsNull"
+      },
+      {
+        "Id": "07Mbm000009HJQrEAO",
+        "QueueItemId": "709bm00000mpfX2AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testCommunitiesSelfRegConfirmController",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDeMAAX",
+          "Name": "CommunitiesSelfRegConfirmControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 16,
+        "FullName": "CommunitiesSelfRegConfirmControllerTest.testCommunitiesSelfRegConfirmController"
+      },
+      {
+        "Id": "07Mbm000009HJSUEA4",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "activeCannotMoveDirectlyToCancelled",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 385,
+        "FullName": "SubscriptionTriggerHandlerTest.activeCannotMoveDirectlyToCancelled"
+      },
+      {
+        "Id": "07Mbm000009HJSVEA4",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "activeToSupersededIsAllowed",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 303,
+        "FullName": "SubscriptionTriggerHandlerTest.activeToSupersededIsAllowed"
+      },
+      {
+        "Id": "07Mbm000009HJSWEA4",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "blankInsertStatusDefaultsToDraft",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 114,
+        "FullName": "SubscriptionTriggerHandlerTest.blankInsertStatusDefaultsToDraft"
+      },
+      {
+        "Id": "07Mbm000009HJSXEA4",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "bulkMixedUpdatesAreBulkSafe",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1544,
+        "FullName": "SubscriptionTriggerHandlerTest.bulkMixedUpdatesAreBulkSafe"
+      },
+      {
+        "Id": "07Mbm000009HJSYEA4",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "hardDeleteIsBlocked",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 132,
+        "FullName": "SubscriptionTriggerHandlerTest.hardDeleteIsBlocked"
+      },
+      {
+        "Id": "07Mbm000009HJSZEA4",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "insertAllowsOnlyDraftOrPendingActivation",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 170,
+        "FullName": "SubscriptionTriggerHandlerTest.insertAllowsOnlyDraftOrPendingActivation"
+      },
+      {
+        "Id": "07Mbm000009HJSaEAO",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "pendingActivationCannotMoveToSuspended",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1137,
+        "FullName": "SubscriptionTriggerHandlerTest.pendingActivationCannotMoveToSuspended"
+      },
+      {
+        "Id": "07Mbm000009HJSbEAO",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "sameStatusUpdateIsAllowed",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 327,
+        "FullName": "SubscriptionTriggerHandlerTest.sameStatusUpdateIsAllowed"
+      },
+      {
+        "Id": "07Mbm000009HJScEAO",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "stateMachineMapExposesOnlyAllowedMoves",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 10,
+        "FullName": "SubscriptionTriggerHandlerTest.stateMachineMapExposesOnlyAllowedMoves"
+      },
+      {
+        "Id": "07Mbm000009HJSdEAO",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "terminalStatusesCannotBeReopened",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 733,
+        "FullName": "SubscriptionTriggerHandlerTest.terminalStatusesCannotBeReopened"
+      },
+      {
+        "Id": "07Mbm000009HJSeEAO",
+        "QueueItemId": "709bm00000mpfXIAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "validLifecycleTransitionsAreAllowed",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 524,
+        "FullName": "SubscriptionTriggerHandlerTest.validLifecycleTransitionsAreAllowed"
+      },
+      {
+        "Id": "07Mbm000009HJU5EAO",
+        "QueueItemId": "709bm00000mpfXAAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testChangePasswordController",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDeAAAX",
+          "Name": "ChangePasswordControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 981,
+        "FullName": "ChangePasswordControllerTest.testChangePasswordController"
+      },
+      {
+        "Id": "07Mbm000009HJViEAO",
+        "QueueItemId": "709bm00000mpfXGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "advisorCanActivateOrderInUserMode",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000a4uoTAAQ",
+          "Name": "ActivationPermissionSetTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 22985,
+        "FullName": "ActivationPermissionSetTest.advisorCanActivateOrderInUserMode"
+      },
+      {
+        "Id": "07Mbm000009HJVjEAO",
+        "QueueItemId": "709bm00000mpfXGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "advisorPersonaHasActivationCrudAndFls",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000a4uoTAAQ",
+          "Name": "ActivationPermissionSetTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1462,
+        "FullName": "ActivationPermissionSetTest.advisorPersonaHasActivationCrudAndFls"
+      },
+      {
+        "Id": "07Mbm000009HJVkEAO",
+        "QueueItemId": "709bm00000mpfXGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "managerCanActivateOrderInUserMode",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000a4uoTAAQ",
+          "Name": "ActivationPermissionSetTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 169096,
+        "FullName": "ActivationPermissionSetTest.managerCanActivateOrderInUserMode"
+      },
+      {
+        "Id": "07Mbm000009HJXJEA4",
+        "QueueItemId": "709bm00000mpfX5AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "calculatesFeeFromSnapshotsAndMatrix",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aFwbeAAC",
+          "Name": "EngagementPenaltyServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 109,
+        "FullName": "EngagementPenaltyServiceTest.calculatesFeeFromSnapshotsAndMatrix"
+      },
+      {
+        "Id": "07Mbm000009HJXKEA4",
+        "QueueItemId": "709bm00000mpfX5AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "deviceWindowUsesFourteenDays",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aFwbeAAC",
+          "Name": "EngagementPenaltyServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 13,
+        "FullName": "EngagementPenaltyServiceTest.deviceWindowUsesFourteenDays"
+      },
+      {
+        "Id": "07Mbm000009HJXLEA4",
+        "QueueItemId": "709bm00000mpfX5AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "expiredCommitmentHasNoFee",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aFwbeAAC",
+          "Name": "EngagementPenaltyServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 12,
+        "FullName": "EngagementPenaltyServiceTest.expiredCommitmentHasNoFee"
+      },
+      {
+        "Id": "07Mbm000009HJXMEA4",
+        "QueueItemId": "709bm00000mpfX5AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "missingMatrixRowUsesDefaultRule",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aFwbeAAC",
+          "Name": "EngagementPenaltyServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 12,
+        "FullName": "EngagementPenaltyServiceTest.missingMatrixRowUsesDefaultRule"
+      },
+      {
+        "Id": "07Mbm000009HJYvEAO",
+        "QueueItemId": "709bm00000mpfWzAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testSiteLoginController",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDe6AAH",
+          "Name": "SiteLoginControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 36,
+        "FullName": "SiteLoginControllerTest.testSiteLoginController"
+      },
+      {
+        "Id": "07Mbm000009HJaXEAW",
+        "QueueItemId": "709bm00000mpfXEAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "evaluatesCommitmentAndCompanionRulesWhenPresent",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSD6EAAX",
+          "Name": "ConfigurationRuleEvaluatorTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 91,
+        "FullName": "ConfigurationRuleEvaluatorTest.evaluatesCommitmentAndCompanionRulesWhenPresent"
+      },
+      {
+        "Id": "07Mbm000009HJaYEAW",
+        "QueueItemId": "709bm00000mpfXEAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "evaluatesMissingCompanionBranches",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSD6EAAX",
+          "Name": "ConfigurationRuleEvaluatorTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 14,
+        "FullName": "ConfigurationRuleEvaluatorTest.evaluatesMissingCompanionBranches"
+      },
+      {
+        "Id": "07Mbm000009HJaZEAW",
+        "QueueItemId": "709bm00000mpfXEAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "returnsEmptyForNullRules",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSD6EAAX",
+          "Name": "ConfigurationRuleEvaluatorTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 14,
+        "FullName": "ConfigurationRuleEvaluatorTest.returnsEmptyForNullRules"
+      },
+      {
+        "Id": "07Mbm000009HJc9EAG",
+        "QueueItemId": "709bm00000mpfXCAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testForgotPasswordController",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDeCAAX",
+          "Name": "ForgotPasswordControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 20,
+        "FullName": "ForgotPasswordControllerTest.testForgotPasswordController"
+      },
+      {
+        "Id": "07Mbm000009HJdlEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "LightningSelfRegisterControllerInstantiation",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 35,
+        "FullName": "LightningSelfRegisterControllerTest.LightningSelfRegisterControllerInstantiation"
+      },
+      {
+        "Id": "07Mbm000009HJdmEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testGetExtraFieldsInSelfRegistration",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 22,
+        "FullName": "LightningSelfRegisterControllerTest.testGetExtraFieldsInSelfRegistration"
+      },
+      {
+        "Id": "07Mbm000009HJdnEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testGetNonEmptyExtraFields",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 11,
+        "FullName": "LightningSelfRegisterControllerTest.testGetNonEmptyExtraFields"
+      },
+      {
+        "Id": "07Mbm000009HJdoEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testGetNullExtraFields",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 11,
+        "FullName": "LightningSelfRegisterControllerTest.testGetNullExtraFields"
+      },
+      {
+        "Id": "07Mbm000009HJdpEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testIsValidPassword",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 4,
+        "FullName": "LightningSelfRegisterControllerTest.testIsValidPassword"
+      },
+      {
+        "Id": "07Mbm000009HJdqEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testSelfRegisterWithCreatedAccount",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 227,
+        "FullName": "LightningSelfRegisterControllerTest.testSelfRegisterWithCreatedAccount"
+      },
+      {
+        "Id": "07Mbm000009HJdrEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testSelfRegisterWithProperCredentials",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 11,
+        "FullName": "LightningSelfRegisterControllerTest.testSelfRegisterWithProperCredentials"
+      },
+      {
+        "Id": "07Mbm000009HJdsEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testSelfRegistration",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 11,
+        "FullName": "LightningSelfRegisterControllerTest.testSelfRegistration"
+      },
+      {
+        "Id": "07Mbm000009HJdtEAG",
+        "QueueItemId": "709bm00000mpfXBAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testSiteAsContainerEnabled",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwISAA1",
+          "Name": "LightningSelfRegisterControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 20,
+        "FullName": "LightningSelfRegisterControllerTest.testSiteAsContainerEnabled"
+      },
+      {
+        "Id": "07Mbm000009HJibEAG",
+        "QueueItemId": "709bm00000mpfX4AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testCommunitiesLandingController",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDeIAAX",
+          "Name": "CommunitiesLandingControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 23,
+        "FullName": "CommunitiesLandingControllerTest.testCommunitiesLandingController"
+      },
+      {
+        "Id": "07Mbm000009HJlqEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "catalogueQueriesStayBounded",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 205,
+        "FullName": "CatalogQueryServiceTest.catalogueQueriesStayBounded"
+      },
+      {
+        "Id": "07Mbm000009HJlrEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "filterByEligibilityAppliesSpeedAndServiceability",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 225,
+        "FullName": "CatalogQueryServiceTest.filterByEligibilityAppliesSpeedAndServiceability"
+      },
+      {
+        "Id": "07Mbm000009HJlsEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "filterByEligibilityDoesNotMutateInputViews",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 135,
+        "FullName": "CatalogQueryServiceTest.filterByEligibilityDoesNotMutateInputViews"
+      },
+      {
+        "Id": "07Mbm000009HJltEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "filterByEligibilityHandlesNullAndEmptyInputs",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 133,
+        "FullName": "CatalogQueryServiceTest.filterByEligibilityHandlesNullAndEmptyInputs"
+      },
+      {
+        "Id": "07Mbm000009HJluEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "filterByEligibilityKeepsMixedNonFibrePlans",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 148,
+        "FullName": "CatalogQueryServiceTest.filterByEligibilityKeepsMixedNonFibrePlans"
+      },
+      {
+        "Id": "07Mbm000009HJlvEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "filterByEligibilityLeavesNonFibrePlansUntouched",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 123,
+        "FullName": "CatalogQueryServiceTest.filterByEligibilityLeavesNonFibrePlansUntouched"
+      },
+      {
+        "Id": "07Mbm000009HJlwEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "filterByEligibilitySkipsQueryForNonFibrePlans",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 125,
+        "FullName": "CatalogQueryServiceTest.filterByEligibilitySkipsQueryForNonFibrePlans"
+      },
+      {
+        "Id": "07Mbm000009HJlxEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "getDevicesReturnsOnlyActiveDevices",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 107,
+        "FullName": "CatalogQueryServiceTest.getDevicesReturnsOnlyActiveDevices"
+      },
+      {
+        "Id": "07Mbm000009HJlyEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "getOptionsDelegatesConfigurationRules",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 153,
+        "FullName": "CatalogQueryServiceTest.getOptionsDelegatesConfigurationRules"
+      },
+      {
+        "Id": "07Mbm000009HJlzEAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "getOptionsRejectsMissingProduct",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 92,
+        "FullName": "CatalogQueryServiceTest.getOptionsRejectsMissingProduct"
+      },
+      {
+        "Id": "07Mbm000009HJm0EAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "getPlansFiltersByTypeActivityAndCommitment",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 157,
+        "FullName": "CatalogQueryServiceTest.getPlansFiltersByTypeActivityAndCommitment"
+      },
+      {
+        "Id": "07Mbm000009HJm1EAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "getPlansRejectsMissingAndUnknownOfferTypes",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 91,
+        "FullName": "CatalogQueryServiceTest.getPlansRejectsMissingAndUnknownOfferTypes"
+      },
+      {
+        "Id": "07Mbm000009HJm2EAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "getPriceBreakdownDelegatesToPricingService",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 275,
+        "FullName": "CatalogQueryServiceTest.getPriceBreakdownDelegatesToPricingService"
+      },
+      {
+        "Id": "07Mbm000009HJm3EAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "getPriceBreakdownRejectsMissingProduct",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 87,
+        "FullName": "CatalogQueryServiceTest.getPriceBreakdownRejectsMissingProduct"
+      },
+      {
+        "Id": "07Mbm000009HJm4EAG",
+        "QueueItemId": "709bm00000mpfWyAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "pricingQueriesStayBounded",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 372,
+        "FullName": "CatalogQueryServiceTest.pricingQueriesStayBounded"
+      },
+      {
+        "Id": "07Mbm000009HJnREAW",
+        "QueueItemId": "709bm00000mpfX9AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "LightningLoginFormControllerInstantiation",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIQAA1",
+          "Name": "LightningLoginFormControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 17,
+        "FullName": "LightningLoginFormControllerTest.LightningLoginFormControllerInstantiation"
+      },
+      {
+        "Id": "07Mbm000009HJnSEAW",
+        "QueueItemId": "709bm00000mpfX9AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testAuthConfig",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIQAA1",
+          "Name": "LightningLoginFormControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 10,
+        "FullName": "LightningLoginFormControllerTest.testAuthConfig"
+      },
+      {
+        "Id": "07Mbm000009HJnTEAW",
+        "QueueItemId": "709bm00000mpfX9AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testGetSelfRegistrationURL",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIQAA1",
+          "Name": "LightningLoginFormControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 6,
+        "FullName": "LightningLoginFormControllerTest.testGetSelfRegistrationURL"
+      },
+      {
+        "Id": "07Mbm000009HJnUEAW",
+        "QueueItemId": "709bm00000mpfX9AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testIsSelfRegistrationEnabled",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIQAA1",
+          "Name": "LightningLoginFormControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 5,
+        "FullName": "LightningLoginFormControllerTest.testIsSelfRegistrationEnabled"
+      },
+      {
+        "Id": "07Mbm000009HJnVEAW",
+        "QueueItemId": "709bm00000mpfX9AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "testIsUsernamePasswordEnabled",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZRwIQAA1",
+          "Name": "LightningLoginFormControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 15,
+        "FullName": "LightningLoginFormControllerTest.testIsUsernamePasswordEnabled"
+      },
+      {
+        "Id": "07Mbm000009HJp3EAG",
+        "QueueItemId": "709bm00000mpfX1AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "deletesExpiredStatesAndKeepsCurrentOnes",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZNelQAAT",
+          "Name": "WizardStateCleanupBatchTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 2549,
+        "FullName": "WizardStateCleanupBatchTest.deletesExpiredStatesAndKeepsCurrentOnes"
+      },
+      {
+        "Id": "07Mbm000009HJp4EAG",
+        "QueueItemId": "709bm00000mpfX1AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "deletesOldStatesWithNoExpiryDate",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZNelQAAT",
+          "Name": "WizardStateCleanupBatchTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 407,
+        "FullName": "WizardStateCleanupBatchTest.deletesOldStatesWithNoExpiryDate"
+      },
+      {
+        "Id": "07Mbm000009HJp5EAG",
+        "QueueItemId": "709bm00000mpfX1AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "schedulableRunsTheCleanup",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZNelQAAT",
+          "Name": "WizardStateCleanupBatchTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 377,
+        "FullName": "WizardStateCleanupBatchTest.schedulableRunsTheCleanup"
+      },
+      {
+        "Id": "07Mbm000009HJqfEAG",
+        "QueueItemId": "709bm00000mpfXHAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "deletesOnlyLogsOlderThanThirteenMonths",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZNelOAAT",
+          "Name": "IntegrationLogCleanupBatchTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 828,
+        "FullName": "IntegrationLogCleanupBatchTest.deletesOnlyLogsOlderThanThirteenMonths"
+      },
+      {
+        "Id": "07Mbm000009HJqgEAG",
+        "QueueItemId": "709bm00000mpfXHAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "schedulableRunsTheCleanup",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZNelOAAT",
+          "Name": "IntegrationLogCleanupBatchTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 235,
+        "FullName": "IntegrationLogCleanupBatchTest.schedulableRunsTheCleanup"
+      },
+      {
+        "Id": "07Mbm000009HJsIEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "blocksDeviceWithoutCommitment",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 467,
+        "FullName": "OfferBuilderServiceTest.blocksDeviceWithoutCommitment"
+      },
+      {
+        "Id": "07Mbm000009HJsJEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "blocksFibreWithoutCoverage",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 312,
+        "FullName": "OfferBuilderServiceTest.blocksFibreWithoutCoverage"
+      },
+      {
+        "Id": "07Mbm000009HJsKEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "blocksFibreWithoutPostalCode",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 260,
+        "FullName": "OfferBuilderServiceTest.blocksFibreWithoutPostalCode"
+      },
+      {
+        "Id": "07Mbm000009HJsLEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "blocksFutureFibreActivation",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 287,
+        "FullName": "OfferBuilderServiceTest.blocksFutureFibreActivation"
+      },
+      {
+        "Id": "07Mbm000009HJsMEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "commitmentOptionIsImmutable",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 864,
+        "FullName": "OfferBuilderServiceTest.commitmentOptionIsImmutable"
+      },
+      {
+        "Id": "07Mbm000009HJsNEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createQuotesHandlesNullList",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 111,
+        "FullName": "OfferBuilderServiceTest.createQuotesHandlesNullList"
+      },
+      {
+        "Id": "07Mbm000009HJsOEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createQuotesProcessesSelectionList",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 627,
+        "FullName": "OfferBuilderServiceTest.createQuotesProcessesSelectionList"
+      },
+      {
+        "Id": "07Mbm000009HJsPEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createsEligibleFibreQuote",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 639,
+        "FullName": "OfferBuilderServiceTest.createsEligibleFibreQuote"
+      },
+      {
+        "Id": "07Mbm000009HJsQEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createsOpportunityWhenSelectionHasNone",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 609,
+        "FullName": "OfferBuilderServiceTest.createsOpportunityWhenSelectionHasNone"
+      },
+      {
+        "Id": "07Mbm000009HJsREAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createsPricedQuoteWithDeviceBundle",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 748,
+        "FullName": "OfferBuilderServiceTest.createsPricedQuoteWithDeviceBundle"
+      },
+      {
+        "Id": "07Mbm000009HJsSEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "quoteLinePriceIsSnapshot",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 852,
+        "FullName": "OfferBuilderServiceTest.quoteLinePriceIsSnapshot"
+      },
+      {
+        "Id": "07Mbm000009HJsTEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsContactFromAnotherAccount",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 508,
+        "FullName": "OfferBuilderServiceTest.rejectsContactFromAnotherAccount"
+      },
+      {
+        "Id": "07Mbm000009HJsUEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsDeviceFromAnotherFamily",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 440,
+        "FullName": "OfferBuilderServiceTest.rejectsDeviceFromAnotherFamily"
+      },
+      {
+        "Id": "07Mbm000009HJsVEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsMissingOfferType",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 199,
+        "FullName": "OfferBuilderServiceTest.rejectsMissingOfferType"
+      },
+      {
+        "Id": "07Mbm000009HJsWEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsMissingPlan",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 220,
+        "FullName": "OfferBuilderServiceTest.rejectsMissingPlan"
+      },
+      {
+        "Id": "07Mbm000009HJsXEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsMissingPricebookEntry",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 484,
+        "FullName": "OfferBuilderServiceTest.rejectsMissingPricebookEntry"
+      },
+      {
+        "Id": "07Mbm000009HJsYEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsNullSelection",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 106,
+        "FullName": "OfferBuilderServiceTest.rejectsNullSelection"
+      },
+      {
+        "Id": "07Mbm000009HJsZEAW",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsOpportunityFromAnotherAccount",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 313,
+        "FullName": "OfferBuilderServiceTest.rejectsOpportunityFromAnotherAccount"
+      },
+      {
+        "Id": "07Mbm000009HJsaEAG",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsPlanFromAnotherOfferType",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 272,
+        "FullName": "OfferBuilderServiceTest.rejectsPlanFromAnotherOfferType"
+      },
+      {
+        "Id": "07Mbm000009HJsbEAG",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsSelectionWithoutAccountOrOpportunity",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 195,
+        "FullName": "OfferBuilderServiceTest.rejectsSelectionWithoutAccountOrOpportunity"
+      },
+      {
+        "Id": "07Mbm000009HJscEAG",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsUnknownAccount",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 204,
+        "FullName": "OfferBuilderServiceTest.rejectsUnknownAccount"
+      },
+      {
+        "Id": "07Mbm000009HJsdEAG",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsUnknownContact",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 208,
+        "FullName": "OfferBuilderServiceTest.rejectsUnknownContact"
+      },
+      {
+        "Id": "07Mbm000009HJseEAG",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsUnsupportedCommitment",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 187,
+        "FullName": "OfferBuilderServiceTest.rejectsUnsupportedCommitment"
+      },
+      {
+        "Id": "07Mbm000009HJsfEAG",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsUnsupportedOfferType",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 180,
+        "FullName": "OfferBuilderServiceTest.rejectsUnsupportedOfferType"
+      },
+      {
+        "Id": "07Mbm000009HJsgEAG",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsWizardSessionMismatch",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 417,
+        "FullName": "OfferBuilderServiceTest.rejectsWizardSessionMismatch"
+      },
+      {
+        "Id": "07Mbm000009HJshEAG",
+        "QueueItemId": "709bm00000mpfX3AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "usesOpportunityAccountAndContact",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 572,
+        "FullName": "OfferBuilderServiceTest.usesOpportunityAccountAndContact"
+      },
+      {
+        "Id": "07Mbm000009HJttEAG",
+        "QueueItemId": "709bm00000mpfX0AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "blankMsisdnNeverDuplicates",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZFbMZAA1",
+          "Name": "SubscriptionMSISDNDuplicateHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 538,
+        "FullName": "SubscriptionMSISDNDuplicateHandlerTest.blankMsisdnNeverDuplicates"
+      },
+      {
+        "Id": "07Mbm000009HJtuEAG",
+        "QueueItemId": "709bm00000mpfX0AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "bulkInsertIsBulkSafe",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZFbMZAA1",
+          "Name": "SubscriptionMSISDNDuplicateHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 423,
+        "FullName": "SubscriptionMSISDNDuplicateHandlerTest.bulkInsertIsBulkSafe"
+      },
+      {
+        "Id": "07Mbm000009HJtvEAG",
+        "QueueItemId": "709bm00000mpfX0AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "clearingMsisdnIsAllowed",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZFbMZAA1",
+          "Name": "SubscriptionMSISDNDuplicateHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 240,
+        "FullName": "SubscriptionMSISDNDuplicateHandlerTest.clearingMsisdnIsAllowed"
+      },
+      {
+        "Id": "07Mbm000009HJtwEAG",
+        "QueueItemId": "709bm00000mpfX0AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "duplicateInsertIsBlocked",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZFbMZAA1",
+          "Name": "SubscriptionMSISDNDuplicateHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 216,
+        "FullName": "SubscriptionMSISDNDuplicateHandlerTest.duplicateInsertIsBlocked"
+      },
+      {
+        "Id": "07Mbm000009HJtxEAG",
+        "QueueItemId": "709bm00000mpfX0AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "duplicateUpdateIsBlocked",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZFbMZAA1",
+          "Name": "SubscriptionMSISDNDuplicateHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 316,
+        "FullName": "SubscriptionMSISDNDuplicateHandlerTest.duplicateUpdateIsBlocked"
+      },
+      {
+        "Id": "07Mbm000009HJtyEAG",
+        "QueueItemId": "709bm00000mpfX0AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "keepingOwnMsisdnIsAllowed",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZFbMZAA1",
+          "Name": "SubscriptionMSISDNDuplicateHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 242,
+        "FullName": "SubscriptionMSISDNDuplicateHandlerTest.keepingOwnMsisdnIsAllowed"
+      },
+      {
+        "Id": "07Mbm000009HJtzEAG",
+        "QueueItemId": "709bm00000mpfX0AAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "whitespaceVariantIsBlocked",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZFbMZAA1",
+          "Name": "SubscriptionMSISDNDuplicateHandlerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 203,
+        "FullName": "SubscriptionMSISDNDuplicateHandlerTest.whitespaceVariantIsBlocked"
+      },
+      {
+        "Id": "07Mbm000009HJvVEAW",
+        "QueueItemId": "709bm00000mpfWxAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "applyApprovedIsIdempotent",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 22788,
+        "FullName": "PlanChangeServiceTest.applyApprovedIsIdempotent"
+      },
+      {
+        "Id": "07Mbm000009HJvWEAW",
+        "QueueItemId": "709bm00000mpfWxAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "compliantPlanChangeSupersedesOldLineAndKeepsEngagement",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 170669,
+        "FullName": "PlanChangeServiceTest.compliantPlanChangeSupersedesOldLineAndKeepsEngagement"
+      },
+      {
+        "Id": "07Mbm000009HJx8EAG",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createQuoteRequiresRequest",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 18,
+        "FullName": "SubscriptionWizardControllerTest.createQuoteRequiresRequest"
+      },
+      {
+        "Id": "07Mbm000009HJx9EAG",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "finishAndActivateCreatesOrderAndActivates",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 3392,
+        "FullName": "SubscriptionWizardControllerTest.finishAndActivateCreatesOrderAndActivates"
+      },
+      {
+        "Id": "07Mbm000009HJxAEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "finishAndActivateFailureKeepsRetryableReadyOrder",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 2560,
+        "FullName": "SubscriptionWizardControllerTest.finishAndActivateFailureKeepsRetryableReadyOrder"
+      },
+      {
+        "Id": "07Mbm000009HJxBEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "finishAndActivateIsIdempotent",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1986,
+        "FullName": "SubscriptionWizardControllerTest.finishAndActivateIsIdempotent"
+      },
+      {
+        "Id": "07Mbm000009HJxCEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "finishAndActivateRequiresQuoteLines",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 477,
+        "FullName": "SubscriptionWizardControllerTest.finishAndActivateRequiresQuoteLines"
+      },
+      {
+        "Id": "07Mbm000009HJxDEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "finishAndActivateRequiresSession",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 95,
+        "FullName": "SubscriptionWizardControllerTest.finishAndActivateRequiresSession"
+      },
+      {
+        "Id": "07Mbm000009HJxEEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "getAccountContextReturnsAccountAndContacts",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 254,
+        "FullName": "SubscriptionWizardControllerTest.getAccountContextReturnsAccountAndContacts"
+      },
+      {
+        "Id": "07Mbm000009HJxFEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "saveClampsStepToOneAndFive",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 258,
+        "FullName": "SubscriptionWizardControllerTest.saveClampsStepToOneAndFive"
+      },
+      {
+        "Id": "07Mbm000009HJxGEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "saveContactDetailsRejectsForeignContact",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 553,
+        "FullName": "SubscriptionWizardControllerTest.saveContactDetailsRejectsForeignContact"
+      },
+      {
+        "Id": "07Mbm000009HJxHEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "saveContactDetailsRequiresSession",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 97,
+        "FullName": "SubscriptionWizardControllerTest.saveContactDetailsRequiresSession"
+      },
+      {
+        "Id": "07Mbm000009HJxIEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "saveContactDetailsSkipsWhenAutosyncDisabled",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 281,
+        "FullName": "SubscriptionWizardControllerTest.saveContactDetailsSkipsWhenAutosyncDisabled"
+      },
+      {
+        "Id": "07Mbm000009HJxJEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "saveContactDetailsUpdatesContact",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 352,
+        "FullName": "SubscriptionWizardControllerTest.saveContactDetailsUpdatesContact"
+      },
+      {
+        "Id": "07Mbm000009HJxKEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "savePersistsStepAndSelections",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 222,
+        "FullName": "SubscriptionWizardControllerTest.savePersistsStepAndSelections"
+      },
+      {
+        "Id": "07Mbm000009HJxLEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "saveRequiresSession",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 89,
+        "FullName": "SubscriptionWizardControllerTest.saveRequiresSession"
+      },
+      {
+        "Id": "07Mbm000009HJxMEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "startCreatesResumableSession",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 177,
+        "FullName": "SubscriptionWizardControllerTest.startCreatesResumableSession"
+      },
+      {
+        "Id": "07Mbm000009HJxNEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "startDeactivatesPreviousActiveSession",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 364,
+        "FullName": "SubscriptionWizardControllerTest.startDeactivatesPreviousActiveSession"
+      },
+      {
+        "Id": "07Mbm000009HJxOEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "startLoadsSessionById",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 218,
+        "FullName": "SubscriptionWizardControllerTest.startLoadsSessionById"
+      },
+      {
+        "Id": "07Mbm000009HJxPEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "startRejectsUnknownSession",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 106,
+        "FullName": "SubscriptionWizardControllerTest.startRejectsUnknownSession"
+      },
+      {
+        "Id": "07Mbm000009HJxQEAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "startRequiresAccountOrSession",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 96,
+        "FullName": "SubscriptionWizardControllerTest.startRequiresAccountOrSession"
+      },
+      {
+        "Id": "07Mbm000009HJxREAW",
+        "QueueItemId": "709bm00000mpfXLAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "startResumesLatestActiveSession",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 283,
+        "FullName": "SubscriptionWizardControllerTest.startResumesLatestActiveSession"
+      },
+      {
+        "Id": "07Mbm000009HJykEAG",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "acceptsEmptyAndNullOrderInputs",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 26,
+        "FullName": "ActivationServiceTest.acceptsEmptyAndNullOrderInputs"
+      },
+      {
+        "Id": "07Mbm000009HJylEAG",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "activatesCommittedFiberOrder",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 2011,
+        "FullName": "ActivationServiceTest.activatesCommittedFiberOrder"
+      },
+      {
+        "Id": "07Mbm000009HJymEAG",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "batchActivatesTwoHundredOrdersWithSharedCorrelation",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 150920,
+        "FullName": "ActivationServiceTest.batchActivatesTwoHundredOrdersWithSharedCorrelation"
+      },
+      {
+        "Id": "07Mbm000009HKA1EAO",
+        "QueueItemId": "709bm00000mpfWxAAI",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "ineligibleEngagementIsRejectedWithoutSuperseding",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 2971,
+        "FullName": "PlanChangeServiceTest.ineligibleEngagementIsRejectedWithoutSuperseding"
+      },
+      {
+        "Id": "07Mbm000009HKBdEAO",
+        "QueueItemId": "709bm00000mpfXGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "managerPersonaHasActivationCrudAndFls",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000a4uoTAAQ",
+          "Name": "ActivationPermissionSetTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 910,
+        "FullName": "ActivationPermissionSetTest.managerPersonaHasActivationCrudAndFls"
+      },
+      {
+        "Id": "07Mbm000009HKJhEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "batchExecutesFiveHundredOrdersAcrossFiftyChunks",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 85827,
+        "FullName": "ActivationServiceTest.batchExecutesFiveHundredOrdersAcrossFiftyChunks"
+      },
+      {
+        "Id": "07Mbm000009HKJiEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "batchPlansFiveHundredOrdersAcrossFiftyChunks",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 64,
+        "FullName": "ActivationServiceTest.batchPlansFiveHundredOrdersAcrossFiftyChunks"
+      },
+      {
+        "Id": "07Mbm000009HKJjEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "batchRejectsMoreThanFiveHundredOrders",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 60,
+        "FullName": "ActivationServiceTest.batchRejectsMoreThanFiveHundredOrders"
+      },
+      {
+        "Id": "07Mbm000009HKJkEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "blocksWhenBssProvisioningIsDisabled",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 799,
+        "FullName": "ActivationServiceTest.blocksWhenBssProvisioningIsDisabled"
+      },
+      {
+        "Id": "07Mbm000009HKJlEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "bssFailureRollsBackAndReturnsOrderToReady",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 985,
+        "FullName": "ActivationServiceTest.bssFailureRollsBackAndReturnsOrderToReady"
+      },
+      {
+        "Id": "07Mbm000009HKJmEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "bulkTwoHundredOrderItems",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 8401,
+        "FullName": "ActivationServiceTest.bulkTwoHundredOrderItems"
+      },
+      {
+        "Id": "07Mbm000009HKJnEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "businessPenaltyUsesGenericRule",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 838,
+        "FullName": "ActivationServiceTest.businessPenaltyUsesGenericRule"
+      },
+      {
+        "Id": "07Mbm000009HKJoEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "deviceInheritsPlanEngagement",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 883,
+        "FullName": "ActivationServiceTest.deviceInheritsPlanEngagement"
+      },
+      {
+        "Id": "07Mbm000009HKJpEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "doubleClickInOneCallIsIdempotent",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 679,
+        "FullName": "ActivationServiceTest.doubleClickInOneCallIsIdempotent"
+      },
+      {
+        "Id": "07Mbm000009HKJqEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "existingContractIsAmendedNotDuplicated",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 747,
+        "FullName": "ActivationServiceTest.existingContractIsAmendedNotDuplicated"
+      },
+      {
+        "Id": "07Mbm000009HKJrEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "incompleteBssCoverageRollsBack",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 817,
+        "FullName": "ActivationServiceTest.incompleteBssCoverageRollsBack"
+      },
+      {
+        "Id": "07Mbm000009HKJsEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "missingPenaltyRuleRollsBack",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 651,
+        "FullName": "ActivationServiceTest.missingPenaltyRuleRollsBack"
+      },
+      {
+        "Id": "07Mbm000009HKJtEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "mixedOrderCreatesBundleContract",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 724,
+        "FullName": "ActivationServiceTest.mixedOrderCreatesBundleContract"
+      },
+      {
+        "Id": "07Mbm000009HKJuEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "noCommitmentCreatesNoEngagement",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1519,
+        "FullName": "ActivationServiceTest.noCommitmentCreatesNoEngagement"
+      },
+      {
+        "Id": "07Mbm000009HKJvEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "nullBssResponseRollsBack",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 567,
+        "FullName": "ActivationServiceTest.nullBssResponseRollsBack"
+      },
+      {
+        "Id": "07Mbm000009HKJwEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "nullSubscriptionIdInBssResponseRollsBack",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 558,
+        "FullName": "ActivationServiceTest.nullSubscriptionIdInBssResponseRollsBack"
+      },
+      {
+        "Id": "07Mbm000009HKJxEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsMoreThanTenOrdersPerCall",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 107,
+        "FullName": "ActivationServiceTest.rejectsMoreThanTenOrdersPerCall"
+      },
+      {
+        "Id": "07Mbm000009HKJyEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsOrderThatIsNotReady",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 349,
+        "FullName": "ActivationServiceTest.rejectsOrderThatIsNotReady"
+      },
+      {
+        "Id": "07Mbm000009HKJzEAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsOrderWithoutItems",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 227,
+        "FullName": "ActivationServiceTest.rejectsOrderWithoutItems"
+      },
+      {
+        "Id": "07Mbm000009HKK0EAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "rejectsUnsupportedCommitmentCode",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 329,
+        "FullName": "ActivationServiceTest.rejectsUnsupportedCommitmentCode"
+      },
+      {
+        "Id": "07Mbm000009HKK1EAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "retryIsIdempotent",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 666,
+        "FullName": "ActivationServiceTest.retryIsIdempotent"
+      },
+      {
+        "Id": "07Mbm000009HKK2EAO",
+        "QueueItemId": "709bm00000mpfXJAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "tenOrdersInOneCallStayWithinLimits",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 4370,
+        "FullName": "ActivationServiceTest.tenOrdersInOneCallStayWithinLimits"
+      }
+    ],
+    "setup": [
+      {
+        "Id": "07Mbm000009HJPFEA4",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createTestData",
+        "ApexLogId": null,
+        "ApexClass": {
+          "Id": "01pbm00000ZSA58AAH",
+          "Name": "PricingServiceTest",
+          "NamespacePrefix": null
+        },
+        "TestSetupTime": 326,
+        "FullName": "PricingServiceTest.createTestData"
+      },
+      {
+        "Id": "07Mbm000009HJSTEA4",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createData",
+        "ApexLogId": null,
+        "ApexClass": {
+          "Id": "01pbm00000ZqDLDAA3",
+          "Name": "SubscriptionTriggerHandlerTest",
+          "NamespacePrefix": null
+        },
+        "TestSetupTime": 368,
+        "FullName": "SubscriptionTriggerHandlerTest.createData"
+      },
+      {
+        "Id": "07Mbm000009HJVhEAO",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "setupPersonas",
+        "ApexLogId": null,
+        "ApexClass": {
+          "Id": "01pbm00000a4uoTAAQ",
+          "Name": "ActivationPermissionSetTest",
+          "NamespacePrefix": null
+        },
+        "TestSetupTime": 1650,
+        "FullName": "ActivationPermissionSetTest.setupPersonas"
+      },
+      {
+        "Id": "07Mbm000009HJlpEAG",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createTestData",
+        "ApexLogId": null,
+        "ApexClass": {
+          "Id": "01pbm00000ZSDuEAAX",
+          "Name": "CatalogQueryServiceTest",
+          "NamespacePrefix": null
+        },
+        "TestSetupTime": 5151,
+        "FullName": "CatalogQueryServiceTest.createTestData"
+      },
+      {
+        "Id": "07Mbm000009HJsHEAW",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createTestData",
+        "ApexLogId": null,
+        "ApexClass": {
+          "Id": "01pbm00000ZXnlmAAD",
+          "Name": "OfferBuilderServiceTest",
+          "NamespacePrefix": null
+        },
+        "TestSetupTime": 9794,
+        "FullName": "OfferBuilderServiceTest.createTestData"
+      },
+      {
+        "Id": "07Mbm000009HJx7EAG",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "setup",
+        "ApexLogId": null,
+        "ApexClass": {
+          "Id": "01pbm00000ZdRkAAAV",
+          "Name": "SubscriptionWizardControllerTest",
+          "NamespacePrefix": null
+        },
+        "TestSetupTime": 22847,
+        "FullName": "SubscriptionWizardControllerTest.setup"
+      },
+      {
+        "Id": "07Mbm000009HJyjEAG",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1vNaAAJ",
+        "MethodName": "createTestData",
+        "ApexLogId": null,
+        "ApexClass": {
+          "Id": "01pbm00000Zq6wPAAR",
+          "Name": "ActivationServiceTest",
+          "NamespacePrefix": null
+        },
+        "TestSetupTime": 32535,
+        "FullName": "ActivationServiceTest.createTestData"
+      }
+    ]
+  },
+  "warnings": []
+}

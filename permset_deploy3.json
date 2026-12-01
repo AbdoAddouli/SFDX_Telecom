@@ -1,0 +1,106 @@
+﻿sf :  ┬╗   Warning: @salesforce/cli update available from [92m2.150.6[39m to [92m2.158.7[39m.
+At line:1 char:1
++ sf project deploy start --target-org abdo@telecom.com --wait 20 --met ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ┬╗   Warning: ...2m2.158.7[39m.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "status": 1,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-11-17T13:50:20.000Z",
+    "createdBy": "005bm00000Zfocc",
+    "createdByName": "Abdelmoumen Addouli",
+    "createdDate": "2026-11-17T13:50:17.000Z",
+    "details": {
+      "componentFailures": [
+        {
+          "changed": false,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-11-17T13:50:19.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/ats_Advisor.permissionset",
+          "fullName": "ats_Advisor",
+          "problem": "In field: apexClass - no ApexClass named PlanChangeService found",
+          "problemType": "Error",
+          "success": false
+        },
+        {
+          "changed": false,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-11-17T13:50:19.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/ats_AdvisorManager.permissionset",
+          "fullName": "ats_AdvisorManager",
+          "problem": "In field: apexClass - no ApexClass named PlanChangeService found",
+          "problemType": "Error",
+          "success": false
+        }
+      ],
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-11-17T13:50:20.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      }
+    },
+    "done": true,
+    "id": "0Afbm00000oY4UFCA0",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-11-17T13:50:20.000Z",
+    "numberComponentErrors": 2,
+    "numberComponentsDeployed": 0,
+    "numberComponentsTotal": 2,
+    "numberFiles": "4",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": false,
+    "startDate": "2026-11-17T13:50:17.000Z",
+    "status": "Failed",
+    "success": false,
+    "zipSize": 5838,
+    "files": [
+      {
+        "fullName": "ats_Advisor",
+        "type": "PermissionSet",
+        "state": "Failed",
+        "problemType": "Error",
+        "filePath": "C:\\Users\\addou\\OneDrive\\Bureau\\SalesForce_projects\\SFDX-Telecom\\force-app\\main\\default\\permissionsets\\ats_Advisor.permissionset-meta.xml",
+        "error": "In field: apexClass - no ApexClass named PlanChangeService found"
+      },
+      {
+        "fullName": "ats_AdvisorManager",
+        "type": "PermissionSet",
+        "state": "Failed",
+        "problemType": "Error",
+        "filePath": "C:\\Users\\addou\\OneDrive\\Bureau\\SalesForce_projects\\SFDX-Telecom\\force-app\\main\\default\\permissionsets\\ats_AdvisorManager.permissionset-meta.xml",
+        "error": "In field: apexClass - no ApexClass named PlanChangeService found"
+      }
+    ],
+    "zipFileCount": 3,
+    "deployUrl": "https://orgfarm-b39f661169-dev-ed.develop.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afbm00000oY4UFCA0%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

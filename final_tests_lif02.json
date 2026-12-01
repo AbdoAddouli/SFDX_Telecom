@@ -1,0 +1,177 @@
+﻿sf :  ┬╗   Warning: @salesforce/cli update available from [92m2.150.6[39m to [92m2.158.7[39m.
+At line:1 char:232
++ ... oding utf8; sf apex run test --target-org abdo@telecom.com --tests Pl ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ┬╗   Warning: ...2m2.158.7[39m.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "status": 0,
+  "result": {
+    "summary": {
+      "failRate": "0%",
+      "failing": 0,
+      "hostname": "https://orgfarm-b39f661169-dev-ed.develop.my.salesforce.com",
+      "orgId": "00Dbm000014hQqrEAE",
+      "outcome": "Passed",
+      "passRate": "100%",
+      "passing": 9,
+      "skipped": 0,
+      "testRunId": "707bm00001X1DrQ",
+      "testStartTime": "2026-11-17T14:05:25.000Z",
+      "testsRan": 9,
+      "userId": "005bm00000ZfoccAAB",
+      "username": "abdo@telecom.com",
+      "commandTime": "227 ms",
+      "testExecutionTime": "11418 ms",
+      "testTotalTime": "11418 ms"
+    },
+    "tests": [
+      {
+        "Id": "07Mbm000009HJAjEAO",
+        "QueueItemId": "709bm00000mpfNGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "actionableRequestCreatesLinkedCaseAndRoutesFeeAboveThreshold",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 3207,
+        "FullName": "LifecycleRequestServiceTest.actionableRequestCreatesLinkedCaseAndRoutesFeeAboveThreshold"
+      },
+      {
+        "Id": "07Mbm000009HJAkEAO",
+        "QueueItemId": "709bm00000mpfNGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "actionableRequestWithoutSubscriptionIsRejected",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 470,
+        "FullName": "LifecycleRequestServiceTest.actionableRequestWithoutSubscriptionIsRejected"
+      },
+      {
+        "Id": "07Mbm000009HJAlEAO",
+        "QueueItemId": "709bm00000mpfNGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "goodwillWaiverRequiresJustification",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 476,
+        "FullName": "LifecycleRequestServiceTest.goodwillWaiverRequiresJustification"
+      },
+      {
+        "Id": "07Mbm000009HJAmEAO",
+        "QueueItemId": "709bm00000mpfNGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "goodwillWaiverWithJustificationRequiresApprovalAndStampsEngagement",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 696,
+        "FullName": "LifecycleRequestServiceTest.goodwillWaiverWithJustificationRequiresApprovalAndStampsEngagement"
+      },
+      {
+        "Id": "07Mbm000009HJAnEAO",
+        "QueueItemId": "709bm00000mpfNGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "infoRequestCreatesNoCase",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 476,
+        "FullName": "LifecycleRequestServiceTest.infoRequestCreatesNoCase"
+      },
+      {
+        "Id": "07Mbm000009HJAoEAO",
+        "QueueItemId": "709bm00000mpfNGAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "zeroFeeRequestIsApproved",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 757,
+        "FullName": "LifecycleRequestServiceTest.zeroFeeRequestIsApproved"
+      },
+      {
+        "Id": "07Mbm000009HJCLEA4",
+        "QueueItemId": "709bm00000mpfNFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "applyApprovedIsIdempotent",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 2182,
+        "FullName": "PlanChangeServiceTest.applyApprovedIsIdempotent"
+      },
+      {
+        "Id": "07Mbm000009HJCMEA4",
+        "QueueItemId": "709bm00000mpfNFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "compliantPlanChangeSupersedesOldLineAndKeepsEngagement",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1888,
+        "FullName": "PlanChangeServiceTest.compliantPlanChangeSupersedesOldLineAndKeepsEngagement"
+      },
+      {
+        "Id": "07Mbm000009HJCNEA4",
+        "QueueItemId": "709bm00000mpfNFAAY",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X1DrQAAV",
+        "MethodName": "ineligibleEngagementIsRejectedWithoutSuperseding",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1266,
+        "FullName": "PlanChangeServiceTest.ineligibleEngagementIsRejectedWithoutSuperseding"
+      }
+    ]
+  },
+  "warnings": []
+}

@@ -1,0 +1,177 @@
+﻿sf :  ┬╗   Warning: @salesforce/cli update available from [92m2.150.6[39m to [92m2.158.7[39m.
+At line:1 char:1
++ sf apex run test --target-org abdo@telecom.com --tests PlanChangeServ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ┬╗   Warning: ...2m2.158.7[39m.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "status": 100,
+  "result": {
+    "summary": {
+      "failRate": "33%",
+      "failing": 3,
+      "hostname": "https://orgfarm-b39f661169-dev-ed.develop.my.salesforce.com",
+      "orgId": "00Dbm000014hQqrEAE",
+      "outcome": "Failed",
+      "passRate": "67%",
+      "passing": 6,
+      "skipped": 0,
+      "testRunId": "707bm00001X2aLo",
+      "testStartTime": "2026-11-17T13:51:01.000Z",
+      "testsRan": 9,
+      "userId": "005bm00000ZfoccAAB",
+      "username": "abdo@telecom.com",
+      "commandTime": "288 ms",
+      "testExecutionTime": "7517 ms",
+      "testTotalTime": "7517 ms"
+    },
+    "tests": [
+      {
+        "Id": "07Mbm000009HIBREA4",
+        "QueueItemId": "709bm00000mpcpBAAQ",
+        "StackTrace": "Class.PlanChangeServiceTest.applyApprovedIsIdempotent: line 113, column 1",
+        "Message": "System.QueryException: No such column 'Quoted_Monthly_Amount__c' on entity 'Customer_Request__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "applyApprovedIsIdempotent",
+        "Outcome": "Fail",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1993,
+        "FullName": "PlanChangeServiceTest.applyApprovedIsIdempotent"
+      },
+      {
+        "Id": "07Mbm000009HIBSEA4",
+        "QueueItemId": "709bm00000mpcpBAAQ",
+        "StackTrace": "Class.PlanChangeService.apply: line 268, column 1\nClass.PlanChangeServiceTest.compliantPlanChangeSupersedesOldLineAndKeepsEngagement: line 18, column 1",
+        "Message": "System.DmlException: Operation failed due to fields being inaccessible on Sobject Customer_Request__c, check errors on Exception or Result!",
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "compliantPlanChangeSupersedesOldLineAndKeepsEngagement",
+        "Outcome": "Fail",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 740,
+        "FullName": "PlanChangeServiceTest.compliantPlanChangeSupersedesOldLineAndKeepsEngagement"
+      },
+      {
+        "Id": "07Mbm000009HIBTEA4",
+        "QueueItemId": "709bm00000mpcpBAAQ",
+        "StackTrace": "Class.PlanChangeService.apply: line 268, column 1\nClass.PlanChangeServiceTest.ineligibleEngagementIsRejectedWithoutSuperseding: line 69, column 1",
+        "Message": "System.DmlException: Operation failed due to fields being inaccessible on Sobject Customer_Request__c, check errors on Exception or Result!",
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "ineligibleEngagementIsRejectedWithoutSuperseding",
+        "Outcome": "Fail",
+        "ApexClass": {
+          "Id": "01pbm00000aGAI3AAO",
+          "Name": "PlanChangeServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 516,
+        "FullName": "PlanChangeServiceTest.ineligibleEngagementIsRejectedWithoutSuperseding"
+      },
+      {
+        "Id": "07Mbm000009HID3EAO",
+        "QueueItemId": "709bm00000mpcpCAAQ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "actionableRequestCreatesLinkedCaseAndRoutesFeeAboveThreshold",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 1491,
+        "FullName": "LifecycleRequestServiceTest.actionableRequestCreatesLinkedCaseAndRoutesFeeAboveThreshold"
+      },
+      {
+        "Id": "07Mbm000009HID4EAO",
+        "QueueItemId": "709bm00000mpcpCAAQ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "actionableRequestWithoutSubscriptionIsRejected",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 411,
+        "FullName": "LifecycleRequestServiceTest.actionableRequestWithoutSubscriptionIsRejected"
+      },
+      {
+        "Id": "07Mbm000009HID5EAO",
+        "QueueItemId": "709bm00000mpcpCAAQ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "goodwillWaiverRequiresJustification",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 444,
+        "FullName": "LifecycleRequestServiceTest.goodwillWaiverRequiresJustification"
+      },
+      {
+        "Id": "07Mbm000009HID6EAO",
+        "QueueItemId": "709bm00000mpcpCAAQ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "goodwillWaiverWithJustificationRequiresApprovalAndStampsEngagement",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 800,
+        "FullName": "LifecycleRequestServiceTest.goodwillWaiverWithJustificationRequiresApprovalAndStampsEngagement"
+      },
+      {
+        "Id": "07Mbm000009HID7EAO",
+        "QueueItemId": "709bm00000mpcpCAAQ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "infoRequestCreatesNoCase",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 479,
+        "FullName": "LifecycleRequestServiceTest.infoRequestCreatesNoCase"
+      },
+      {
+        "Id": "07Mbm000009HID8EAO",
+        "QueueItemId": "709bm00000mpcpCAAQ",
+        "StackTrace": null,
+        "Message": null,
+        "AsyncApexJobId": "707bm00001X2aLoAAJ",
+        "MethodName": "zeroFeeRequestIsApproved",
+        "Outcome": "Pass",
+        "ApexClass": {
+          "Id": "01pbm00000aG6xaAAC",
+          "Name": "LifecycleRequestServiceTest",
+          "NamespacePrefix": null
+        },
+        "RunTime": 643,
+        "FullName": "LifecycleRequestServiceTest.zeroFeeRequestIsApproved"
+      }
+    ]
+  },
+  "warnings": []
+}
