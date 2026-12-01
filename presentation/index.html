@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS Telecom — Interactive Solution Walkthrough</title>
+<meta name="description" content="A presentation-ready, interactive walkthrough of the ATS Telecom Salesforce platform: architecture, pricing, activation, lifecycle, portal, integration and proof.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">A</span>
+      <div class="brand-text">
+        <strong>ALLO</strong>
+        <small>ATS Telecom · Solution Walkthrough</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="env-badge"><i></i> DEV ORG · SANDBOX</span>
+      <button class="icon-btn" id="notesBtn" type="button" title="Toggle presenter notes (N)">Notes</button>
+      <button class="icon-btn" id="themeBtn" type="button" title="Toggle theme (T)">Dark</button>
+      <button class="icon-btn primary" id="fullBtn" type="button" title="Presentation mode (F)">Present</button>
+    </div>
+  </header>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <div class="shell">
+    <nav class="rail" id="rail" aria-label="Presentation chapters"></nav>
+
+    <main class="stage" id="stage">
+
+      <!-- 01 OVERVIEW -->
+      <section class="slide active" data-id="overview" data-title="Executive overview">
+        <div class="slide-head">
+          <div class="eyebrow">01 · START HERE</div>
+          <h1>A telecom platform built on Salesforce — not a product picker</h1>
+          <p class="lede">Server-authoritative catalogue, pricing, activation, subscription lifecycle, customer portal and integration boundary. Deployable metadata, auditable outcomes, bulk-safe by design.</p>
+        </div>
+
+        <div class="metric-grid" id="metricGrid">
+          <button class="metric" data-detail="epics" type="button"><span class="metric-value">9</span><span class="metric-label">Epics E0–E8</span><span class="metric-hint">Foundation → Integration</span></button>
+          <button class="metric" data-detail="tests" type="button"><span class="metric-value">257</span><span class="metric-label">Apex tests passing</span><span class="metric-hint">Last recorded full suite</span></button>
+          <button class="metric" data-detail="flags" type="button"><span class="metric-value">4</span><span class="metric-label">Live flags off</span><span class="metric-hint">BSS · status · image · CDC</span></button>
+          <button class="metric" data-detail="portal" type="button"><span class="metric-value">4</span><span class="metric-label">Portal screens</span><span class="metric-hint">Home · lines · requests · submit</span></button>
+        </div>
+        <div class="detail-card" id="overviewDetail" aria-live="polite">
+          <strong>Why this exists</strong>
+          <p>Most demos stop at product selection. This build proves the harder path: one server-side catalogue read, metadata-driven pricing, atomic activation, reversible lifecycle operations and a permission-set-first security model.</p>
+        </div>
+
+        <div class="principles">
+          <div><span class="tick">✓</span><b>One catalogue read path</b><small>CatalogQueryService only</small></div>
+          <div><span class="tick">✓</span><b>No client-side pricing</b><small>LWCs render, Apex computes</small></div>
+          <div><span class="tick">✓</span><b>Atomic + idempotent</b><small>Savepoints and activation keys</small></div>
+          <div><span class="tick">✓</span><b>Least privilege</b><small>Permission sets, user-mode reads</small></div>
+        </div>
+      </section>
+
+      <!-- 02 ARCHITECTURE -->
+      <section class="slide" data-id="architecture" data-title="Architecture at a glance">
+        <div class="slide-head">
+          <div class="eyebrow">02 · ARCHITECTURE</div>
+          <h1>Five layers, one governed boundary</h1>
+          <p class="lede">Click a layer to see what lives there. The important design choice: every client goes through the same server-side services; nothing computes money or identity in the browser.</p>
+        </div>
+        <div class="arch-layout">
+          <div class="arch-stack" id="archStack">
+            <button class="arch-layer active" data-layer="experience" type="button"><span>01</span><b>Experience</b><small>Advisor LWC · Flow screens · Allos portal</small></button>
+            <button class="arch-layer" data-layer="services" type="button"><span>02</span><b>Service facade</b><small>CatalogQueryService · LifecycleRequestService</small></button>
+            <button class="arch-layer" data-layer="domain" type="button"><span>03</span><b>Domain services</b><small>Pricing · OfferBuilder · Activation · Lifecycle</small></button>
+            <button class="arch-layer" data-layer="data" type="button"><span>04</span><b>Data model</b><small>Subscription · Engagement · Request · Case · Logs</small></button>
+            <button class="arch-layer" data-layer="integration" type="button"><span>05</span><b>Integration boundary</b><small>Gateways · platform events · external API facade</small></button>
+          </div>
+          <aside class="arch-detail" id="archDetail" aria-live="polite"></aside>
+        </div>
+        <p class="footnote">Constraint: no Revenue Cloud Advanced licence in the target org — commercial rules are custom metadata evaluated by Apex.</p>
+      </section>
+
+      <!-- 03 PRICING -->
+      <section class="slide" data-id="pricing" data-title="Catalogue and server-side pricing">
+        <div class="slide-head">
+          <div class="eyebrow">03 · CATALOGUE &amp; PRICING</div>
+          <h1>Metadata-driven rules, server-computed price</h1>
+          <p class="lede"><code>CatalogQueryService</code> is the only read path for advisor and portal callers. Change the inputs and watch which rules fire. Values below are an illustrative preview; production values come from <code>Pricing_Rule__mdt</code>.</p>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>Plan
+              <select id="pricePlan">
+                <option value="mobile">Mobile 20 GB — €19.99</option>
+                <option value="fibre">Fibre 100 — €29.99</option>
+                <option value="landline">Landline — €14.99</option>
+              </select>
+            </label>
+            <label>Commitment
+              <div class="chip-row" id="priceCommit">
+                <button class="chip" data-value="none" type="button">No commitment</button>
+                <button class="chip on" data-value="12" type="button">12 months</button>
+                <button class="chip" data-value="24" type="button">24 months</button>
+              </div>
+            </label>
+            <label class="check"><input id="priceDevice" type="checkbox"> Add a device (€49.99)</label>
+            <label class="check"><input id="priceBundle" type="checkbox"> Add fibre line bundle</label>
+            <button class="action-btn" id="priceReset" type="button">Reset inputs</button>
+          </div>
+          <div class="lab-output">
+            <div class="breakdown" id="priceBreakdown" aria-live="polite"></div>
+            <div class="rules-fired" id="priceRules" aria-live="polite"></div>
+            <div class="callout" id="priceLesson">Try 24 months with a device: the <code>NOCOMMIT</code> constraint is satisfied and the bundle adjustment applies.</div>
+          </div>
+        </div>
+        <p class="footnote">Governor limits: <code>priceBulk()</code> caps at 200 requests per call; callers chunk larger workloads. Eligibility runs at most one query per relevant list.</p>
+      </section>
+
+      <!-- 04 ACTIVATION -->
+      <section class="slide" data-id="activation" data-title="Quote to activation">
+        <div class="slide-head">
+          <div class="eyebrow">04 · COMMERCE &amp; ACTIVATION</div>
+          <h1>Atomic order activation with a replaceable BSS boundary</h1>
+          <p class="lede">The wizard hands off to a server-side transaction. Run the three scenarios to see savepoints, idempotency and the simulated gateway behaviour.</p>
+        </div>
+        <div class="player">
+          <div class="player-controls">
+            <button class="chip on" data-act="success" type="button">▶ BSS succeeds</button>
+            <button class="chip" data-act="fail" type="button">▶ BSS returns 500</button>
+            <button class="chip" data-act="double" type="button">▶ Double-click retry</button>
+            <button class="chip ghost" data-act="reset" type="button">↺ Reset</button>
+          </div>
+          <div class="timeline" id="actTimeline"></div>
+          <div class="player-result" id="actResult" aria-live="polite">Choose a scenario to run the activation path.</div>
+        </div>
+        <div class="mini-facts">
+          <div><b>10</b><span>order synchronous cap</span></div>
+          <div><b>10</b><span>orders per queueable chunk</span></div>
+          <div><b>500</b><span>order batch ceiling</span></div>
+          <div><b>SIM-*</b><span>current BSS reference</span></div>
+        </div>
+      </section>
+
+      <!-- 05 LIFECYCLE -->
+      <section class="slide" data-id="lifecycle" data-title="Subscription lifecycle">
+        <div class="slide-head">
+          <div class="eyebrow">05 · LIFECYCLE</div>
+          <h1>Every change is a request, not a direct write</h1>
+          <p class="lede">One intake path creates <code>Customer_Request__c</code> and a linked <code>Case</code>, computes fees server-side, applies approval thresholds and routes fulfilment. Pick a scenario.</p>
+        </div>
+        <div class="lifecycle-layout">
+          <div class="type-list" id="lifecycleTypes"></div>
+          <div class="lifecycle-detail" id="lifecycleDetail" aria-live="polite"></div>
+        </div>
+        <p class="footnote">Cancellation uses a scheduled fulfilment batch. Suspension is reversible and does not pause the commitment clock. Fees and breakdowns are stored on the request — never calculated in the UI.</p>
+      </section>
+
+      <!-- 06 PORTAL -->
+      <section class="slide" data-id="portal" data-title="Allos customer portal">
+        <div class="slide-head">
+          <div class="eyebrow">06 · EXPERIENCE CLOUD PORTAL</div>
+          <h1>Allos portal: self-service with server-derived identity</h1>
+          <p class="lede">Home, My Subscriptions, Track My Requests and Submit a Request are Flow + LWC builds. Contact/Account come from <code>$User.ContactId</code>; the browser never sends them.</p>
+        </div>
+        <div class="portal-frame">
+          <div class="portal-tabs" id="portalTabs">
+            <button class="chip on" data-page="home" type="button">Home</button>
+            <button class="chip" data-page="subs" type="button">My subscriptions</button>
+            <button class="chip" data-page="requests" type="button">Track my requests</button>
+            <button class="chip" data-page="submit" type="button">Submit a request</button>
+          </div>
+          <div class="portal-body" id="portalBody" aria-live="polite"></div>
+        </div>
+        <div class="portal-notes">
+          <span><b>Self-registration</b> → ATS portal user profile</span>
+          <span><b>Submit fix</b> → blank subscription text normalised server-side</span>
+          <span><b>Security guard</b> → no Contact = no customer query</span>
+          <span><b>Public start</b> → Lead to <code>New Service Requests</code> queue</span>
+        </div>
+      </section>
+
+      <!-- 07 INTEGRATION -->
+      <section class="slide" data-id="integration" data-title="Integration and reliability">
+        <div class="slide-head">
+          <div class="eyebrow">07 · INTEGRATION</div>
+          <h1>Flag-off scaffolds, rollback-safe audit</h1>
+          <p class="lede">Real endpoints are not cut over. Toggle a flag to see which gateway is selected. Then publish an audit event to see the outbox path that survives transaction rollback.</p>
+        </div>
+        <div class="integration-layout">
+          <div class="flag-panel">
+            <label class="check"><input id="flagBss" type="checkbox"> BSS_Provisioning_Live__c</label>
+            <label class="check"><input id="flagStatus" type="checkbox"> BSS_Status_Live__c</label>
+            <label class="check"><input id="flagImage" type="checkbox"> Product_Image_Live__c</label>
+            <label class="check"><input id="flagCdc" type="checkbox"> CDC_Reporting_Live__c</label>
+            <div class="flag-result" id="flagResult" aria-live="polite"></div>
+          </div>
+          <div class="event-panel">
+            <button class="action-btn" id="publishEvent" type="button">Publish audit event →</button>
+            <div class="event-flow" id="eventFlow" aria-live="polite"></div>
+            <p class="small">Audit rows store method, operation and byte count only — no raw payload, no customer PII.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 PROOF -->
+      <section class="slide" data-id="proof" data-title="Proof and roadmap">
+        <div class="slide-head">
+          <div class="eyebrow">08 · PROOF &amp; NEXT</div>
+          <h1>What is proven, what is still gated</h1>
+          <p class="lede">Evidence from the org and CI. Be transparent about what is simulated or pending — that is part of the design, not an omission.</p>
+        </div>
+        <div class="proof-grid">
+          <div class="proof-card"><span class="badge ok">PROVEN</span><h3>Apex test suite</h3><p>257/257 passing in the last recorded full local run (<code>707bm00001Yovlk</code>). Focused lifecycle, activation, pricing and permission suites also recorded.</p></div>
+          <div class="proof-card"><span class="badge ok">PROVEN</span><h3>Portal intake</h3><p>End-to-end submit path creates <code>Customer_Request__c</code> plus linked <code>Case</code>. Self-registration works; blank subscription input is normalised server-side.</p></div>
+          <div class="proof-card"><span class="badge warn">SIMULATED</span><h3>BSS provisioning</h3><p>Simulated gateway returns <code>SIM-*</code>. Real callout needs the <code>BSS_Api</code> Named Credential; live flags remain false.</p></div>
+          <div class="proof-card"><span class="badge warn">GATED</span><h3>Live integrations</h3><p>Status reconciliation, product image sync and CDC reporting are scaffolds behind flags. No live endpoints or secrets are deployed.</p></div>
+        </div>
+        <div class="roadmap" id="roadmap">
+          <label><input type="checkbox"> Real BSS Named Credential + live flag cutover</label>
+          <label><input type="checkbox"> Guest Apex access + Lead FLS for public Start Service</label>
+          <label><input type="checkbox"> IDOR / FLS regression tests for portal</label>
+          <label><input type="checkbox"> Page assembly and publication walkthrough</label>
+        </div>
+        <button class="action-btn" id="copySummary" type="button">Copy presentation summary</button>
+        <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+      </section>
+
+    </main>
+
+    <aside class="notes-panel" id="notesPanel" aria-hidden="true">
+      <div class="notes-title">Presenter notes <button id="notesClose" type="button">×</button></div>
+      <div id="notesContent"></div>
+    </aside>
+  </div>
+
+  <footer class="controls">
+    <button id="prevBtn" type="button">← Previous</button>
+    <div class="counter"><span id="slideNow">1</span> / <span id="slideTotal">8</span> <small id="slideName">Executive overview</small></div>
+    <button id="nextBtn" class="primary" type="button">Next →</button>
+    <span class="hint">← → navigate · F present · N notes · T theme</span>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
