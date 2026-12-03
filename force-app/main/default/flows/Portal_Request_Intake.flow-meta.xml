@@ -63,6 +63,24 @@
       </value>
     </inputParameters>
     <inputParameters>
+      <name>requestedProduct</name>
+      <value>
+        <elementReference>portalSelectedProduct</elementReference>
+      </value>
+    </inputParameters>
+    <inputParameters>
+      <name>commitmentOption</name>
+      <value>
+        <elementReference>portalCommitmentCode</elementReference>
+      </value>
+    </inputParameters>
+    <inputParameters>
+      <name>deviceProduct</name>
+      <value>
+        <elementReference>portalSelectedDevice</elementReference>
+      </value>
+    </inputParameters>
+    <inputParameters>
       <name>goodwillWaiver</name>
       <value>
         <booleanValue>false</booleanValue>
@@ -215,6 +233,20 @@
           <stringValue>NewSubscription</stringValue>
         </rightValue>
       </conditions>
+      <conditions>
+        <leftValueReference>portalSelectedProduct</leftValueReference>
+        <operator>IsNull</operator>
+        <rightValue>
+          <booleanValue>false</booleanValue>
+        </rightValue>
+      </conditions>
+      <conditions>
+        <leftValueReference>portalCommitmentCode</leftValueReference>
+        <operator>IsNull</operator>
+        <rightValue>
+          <booleanValue>false</booleanValue>
+        </rightValue>
+      </conditions>
       <connector>
         <targetReference>Create_Request</targetReference>
       </connector>
@@ -248,7 +280,7 @@
       </connector>
     </rules>
   </decisions>
-  <description>E7 portal intake. Uses the shared lifecycle intake with Channel = Portal, derives AccountId and ContactId server-side from the logged-in portal user, honours Portal_Requests_Enabled__c, and renders the form with a Flow-screen LWC. No Apex controller is exposed to the portal UI.</description>
+  <description>E7 portal intake. Uses the shared lifecycle intake with Channel = Portal, derives AccountId and ContactId server-side from the logged-in portal user, honours Portal_Requests_Enabled__c, and renders the form with a Flow-screen LWC. New subscriptions use a read-only server pricing facade; all stored prices are recomputed by PricingService at write time.</description>
   <interviewLabel>Portal Request Intake {!$Flow.CurrentDateTime}</interviewLabel>
   <label>Portal Request Intake</label>
   <processMetadataValues>
@@ -411,6 +443,24 @@
           <elementReference>portalConfirmation</elementReference>
         </value>
       </inputParameters>
+      <inputParameters>
+        <name>selectedProduct</name>
+        <value>
+          <elementReference>portalSelectedProduct</elementReference>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>commitmentCode</name>
+        <value>
+          <elementReference>portalCommitmentCode</elementReference>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>selectedDevice</name>
+        <value>
+          <elementReference>portalSelectedDevice</elementReference>
+        </value>
+      </inputParameters>
       <outputParameters>
         <assignToReference>portalRequestType</assignToReference>
         <name>requestType</name>
@@ -434,6 +484,18 @@
       <outputParameters>
         <assignToReference>portalConfirmation</assignToReference>
         <name>confirmation</name>
+      </outputParameters>
+      <outputParameters>
+        <assignToReference>portalSelectedProduct</assignToReference>
+        <name>selectedProduct</name>
+      </outputParameters>
+      <outputParameters>
+        <assignToReference>portalCommitmentCode</assignToReference>
+        <name>commitmentCode</name>
+      </outputParameters>
+      <outputParameters>
+        <assignToReference>portalSelectedDevice</assignToReference>
+        <name>selectedDevice</name>
       </outputParameters>
       <isVisible>true</isVisible>
     </fields>
@@ -510,11 +572,6 @@
       <fieldText>The intake request could not be completed. No changes were committed. Review the entries and retry.</fieldText>
       <fieldType>DisplayText</fieldType>
     </fields>
-    <fields>
-      <name>Error_Detail</name>
-      <fieldText>{!$Flow.FaultMessage}</fieldText>
-      <fieldType>DisplayText</fieldType>
-    </fields>
     <showFooter>true</showFooter>
     <showHeader>true</showHeader>
   </screens>
@@ -589,6 +646,30 @@
     <description>Confirmation captured by the portal form.</description>
     <name>portalConfirmation</name>
     <dataType>Boolean</dataType>
+    <isCollection>false</isCollection>
+    <isInput>false</isInput>
+    <isOutput>false</isOutput>
+  </variables>
+  <variables>
+    <description>Plan selected in the portal plan picker.</description>
+    <name>portalSelectedProduct</name>
+    <dataType>String</dataType>
+    <isCollection>false</isCollection>
+    <isInput>false</isInput>
+    <isOutput>false</isOutput>
+  </variables>
+  <variables>
+    <description>Commitment option selected in the portal plan picker.</description>
+    <name>portalCommitmentCode</name>
+    <dataType>String</dataType>
+    <isCollection>false</isCollection>
+    <isInput>false</isInput>
+    <isOutput>false</isOutput>
+  </variables>
+  <variables>
+    <description>Optional device selected in the portal plan picker.</description>
+    <name>portalSelectedDevice</name>
+    <dataType>String</dataType>
     <isCollection>false</isCollection>
     <isInput>false</isInput>
     <isOutput>false</isOutput>

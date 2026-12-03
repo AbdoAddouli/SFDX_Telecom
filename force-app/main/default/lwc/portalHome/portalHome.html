@@ -1,69 +1,116 @@
 <template>
     <div class="portal">
         <header class="top">
-            <a class="brand" href={homeUrl} aria-label="ALLO home">
-                <template lwc:if={showLogo}>
-                    <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
-                </template>
-                <template lwc:else>ALLO</template>
-            </a>
-            <nav class="nav" aria-label="Portal">
-                <a class="nav-link on" href={homeUrl}>Home</a>
-                <a class="nav-link" href={subscriptionsUrl}>My Subscriptions</a>
-                <a class="nav-link" href={requestsUrl}>Track My Requests</a>
-            </nav>
-            <div class="top-actions">
-                <span class="avatar" title={accountLabel}>{initials}</span>
-                <a class="logout-link" href={logoutUrl}>Log out</a>
-                <span class="account">{accountLabel}</span>
+            <div class="top-inner">
+                <a class="brand" href={homeUrl} aria-label="ALLO home">
+                    <template lwc:if={showLogo}>
+                        <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                    </template>
+                    <template lwc:else>ALLO</template>
+                </a>
+                <nav class="nav" aria-label="Portal">
+                    <a class="nav-link on" href={homeUrl}>Home</a>
+                    <a class="nav-link" href={subscriptionsUrl}>My Subscriptions</a>
+                    <a class="nav-link" href={requestsUrl}>Track My Requests</a>
+                    <a class="nav-link" href={submitUrl}>Submit a Request</a>
+                </nav>
+                <div class="top-actions">
+                    <div class="user-chip" title={accountLabel}>
+                        <span class="avatar">{initials}</span>
+                        <span class="account">{accountLabel}</span>
+                    </div>
+                    <a class="logout-link" href={logoutUrl}>Log out</a>
+                </div>
             </div>
         </header>
 
         <main class="wrap">
             <section class="hero">
-                <h1>Welcome back{greetingName}</h1>
-                <p>Manage your lines, follow your requests and make changes, all in one place.</p>
-                <div class="hero-actions">
-                    <a class="btn btn-dark" href={submitUrl}>Submit a request</a>
-                    <a class="btn btn-outline-light" href={subscriptionsUrl}>View my subscriptions</a>
+                <div class="hero-copy">
+                    <span class="eyebrow">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        Your ALLO account
+                    </span>
+                    <h1>Welcome back{greetingName}</h1>
+                    <p>Manage your lines, follow your requests and make changes, all in one place.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-dark" href={submitUrl}>Submit a request</a>
+                        <a class="btn btn-outline-light" href={subscriptionsUrl}>View my subscriptions</a>
+                    </div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <span class="ring one"></span>
+                    <span class="ring two"></span>
+                    <span class="ring three"></span>
                 </div>
             </section>
 
             <div class="stats">
-                <div class="card stat"><span class="muted">Active lines</span><strong>{activeLineCount}</strong></div>
-                <div class="card stat"><span class="muted">Open requests</span><strong>{openRequestCount}</strong></div>
-                <div class="card stat"><span class="muted">Next renewal</span><strong class="stat-date">{nextRenewal}</strong></div>
+                <div class="card stat">
+                    <span class="muted">Active lines</span>
+                    <strong>{activeLineCount}</strong>
+                </div>
+                <div class="card stat">
+                    <span class="muted">Open requests</span>
+                    <strong>{openRequestCount}</strong>
+                </div>
+                <div class="card stat stat-renewal">
+                    <span class="muted">Next renewal</span>
+                    <strong class="stat-date">{nextRenewal}</strong>
+                </div>
             </div>
 
-            <h2>What would you like to do?</h2>
-            <div class="actions">
-                <a class="card action" href={subscriptionsUrl}>
-                    <span class="icon" aria-hidden="true">&#9632;</span>
-                    <span><strong>My Subscriptions</strong><small>See your plans, lines and equipment.</small></span>
-                </a>
-                <a class="card action" href={requestsUrl}>
-                    <span class="icon" aria-hidden="true">&#9202;</span>
-                    <span><strong>Track My Requests</strong><small>Follow the status of your requests.</small></span>
-                </a>
-                <a class="card action" href={submitUrl}>
-                    <span class="icon" aria-hidden="true">&#43;</span>
-                    <span><strong>Submit a Request</strong><small>Change plan, suspend or cancel.</small></span>
-                </a>
-            </div>
+            <section class="section">
+                <div class="section-head">
+                    <div>
+                        <span class="section-kicker">Quick actions</span>
+                        <h2>What would you like to do?</h2>
+                    </div>
+                </div>
+                <div class="actions">
+                    <a class="card action" href={subscriptionsUrl}>
+                        <span class="icon" aria-hidden="true">&#9635;</span>
+                        <span class="action-copy">
+                            <strong>My Subscriptions</strong>
+                            <small>See your plans, lines and equipment.</small>
+                        </span>
+                        <span class="action-arrow" aria-hidden="true">&#8594;</span>
+                    </a>
+                    <a class="card action" href={requestsUrl}>
+                        <span class="icon" aria-hidden="true">&#9202;</span>
+                        <span class="action-copy">
+                            <strong>Track My Requests</strong>
+                            <small>Follow the status of your requests.</small>
+                        </span>
+                        <span class="action-arrow" aria-hidden="true">&#8594;</span>
+                    </a>
+                    <a class="card action" href={submitUrl}>
+                        <span class="icon" aria-hidden="true">&#43;</span>
+                        <span class="action-copy">
+                            <strong>Submit a Request</strong>
+                            <small>Change plan, suspend or cancel.</small>
+                        </span>
+                        <span class="action-arrow" aria-hidden="true">&#8594;</span>
+                    </a>
+                </div>
+            </section>
 
             <section class="card activity">
-                <div class="row">
-                    <h2>Recent activity</h2>
+                <div class="row activity-head">
+                    <div>
+                        <span class="section-kicker">Latest updates</span>
+                        <h2>Recent activity</h2>
+                    </div>
                     <a class="link" href={requestsUrl}>View all</a>
                 </div>
                 <template lwc:if={hasRecentActivity}>
                     <div class="row activity-row" for:each={recentActivity} for:item="item" key={item.id}>
-                        <span>{item.label}</span>
+                        <span class="activity-label">{item.label}</span>
                         <span class={item.chipClass}>{item.statusLabel}</span>
                     </div>
                 </template>
                 <template lwc:else>
-                    <p class="muted">No recent requests.</p>
+                    <p class="muted empty-copy">No recent requests.</p>
                 </template>
             </section>
         </main>

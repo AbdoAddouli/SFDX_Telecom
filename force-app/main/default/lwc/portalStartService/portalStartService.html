@@ -1,59 +1,154 @@
 <template>
     <div class="wrap">
         <header class="top">
-            <a class="brand" href={homeUrl} aria-label="ALLO home">
-                <template lwc:if={showLogo}>
-                    <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
-                </template>
-                <template lwc:else>ALLO</template>
-            </a>
-            <nav class="nav" aria-label="Site">
-                <a class="nav-link" href={homeUrl}>Home</a>
-            </nav>
-            <div class="top-actions">
-                <a class="logout-link" href={logoutUrl}>Log out</a>
+            <div class="top-inner">
+                <a class="brand" href={homeUrl} aria-label="ALLO home">
+                    <template lwc:if={showLogo}>
+                        <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                    </template>
+                    <template lwc:else>ALLO</template>
+                </a>
+                <nav class="nav" aria-label="Site">
+                    <a class="nav-link" href={homeUrl}>Home</a>
+                    <a class="nav-link" href="#how-it-works">How it works</a>
+                </nav>
+                <div class="top-actions">
+                    <a class="auth-link" href={loginUrl}>Sign in</a>
+                    <a class="auth-link accent" href={signupUrl}>Create an account</a>
+                </div>
             </div>
         </header>
 
-        <section class="hero">
-            <span class="eyebrow">New customer</span>
-            <h1>Request to start service</h1>
-            <p class="sub">Tell us what you need. Our team will contact you to confirm eligibility and next steps.</p>
-        </section>
+        <main class="main">
+            <section class="intro">
+                <span class="intro-orbit" aria-hidden="true"></span>
+                <span class="eyebrow">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    New customer
+                </span>
+                <h1>Request to <span class="accent">start service</span></h1>
+                <p class="sub">Tell us what you need. Our team will contact you to confirm eligibility and next steps.</p>
 
-        <section class="card" aria-labelledby="form-title">
-            <h2 id="form-title" class="section-title">Your details</h2>
+                <ul class="benefits" aria-label="Why request with ALLO">
+                    <li>
+                        <span class="benefit-icon" aria-hidden="true">✓</span>
+                        <span>No commitment on the plans shown</span>
+                    </li>
+                    <li>
+                        <span class="benefit-icon" aria-hidden="true">✓</span>
+                        <span>Clear indicative pricing before you choose</span>
+                    </li>
+                    <li>
+                        <span class="benefit-icon" aria-hidden="true">✓</span>
+                        <span>A specialist contacts you to confirm the details</span>
+                    </li>
+                </ul>
 
-            <template lwc:if={success}>
-                <div class="success-box">
-                    <h3>Request received</h3>
-                    <p>Thanks — we’ll contact you shortly to confirm eligibility and next steps.</p>
+                <div class="steps" id="how-it-works">
+                    <h2>What happens next</h2>
+                    <ol class="step-list">
+                        <li>
+                            <span class="step-number" aria-hidden="true">1</span>
+                            <div class="step-copy">
+                                <strong>Tell us what you need</strong>
+                                <span>Share your contact details and preferred plan.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number" aria-hidden="true">2</span>
+                            <div class="step-copy">
+                                <strong>We check eligibility</strong>
+                                <span>Our team verifies coverage and options for your area.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number" aria-hidden="true">3</span>
+                            <div class="step-copy">
+                                <strong>We get in touch</strong>
+                                <span>We’ll contact you to confirm the price and next steps.</span>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
-            </template>
-            <template lwc:else>
-                <template lwc:if={errorMessage}>
-                    <div class="error-box">{errorMessage}</div>
+            </section>
+
+            <section class="card" aria-labelledby="form-title">
+                <span class="card-glow" aria-hidden="true"></span>
+                <div class="card-head">
+                    <span class="step-badge" aria-hidden="true">01</span>
+                    <div>
+                        <h2 id="form-title">Your details</h2>
+                        <p>Fields marked <span class="required-hint">*</span> are required.</p>
+                    </div>
+                </div>
+
+                <template lwc:if={success}>
+                    <div class="success-box" role="status">
+                        <span class="success-icon" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Request received</h3>
+                            <p>Thanks — we’ll contact you shortly to confirm eligibility and next steps.</p>
+                            <p class="success-note">No payment has been taken. Keep an eye on your inbox for an update.</p>
+                        </div>
+                    </div>
                 </template>
+                <template lwc:else>
+                    <template lwc:if={errorMessage}>
+                        <div class="error-box">
+                            <span class="error-icon" aria-hidden="true">!</span>
+                            <span>{errorMessage}</span>
+                        </div>
+                    </template>
 
-                <div class="form-grid">
-                    <lightning-input label="Full name" value={fullName} onchange={handleFullName} required></lightning-input>
-                    <lightning-input type="tel" label="Mobile phone" value={mobile} onchange={handleMobile} required></lightning-input>
-                    <lightning-input type="email" label="Email" value={email} onchange={handleEmail} required></lightning-input>
-                    <lightning-input label="City / Region" value={cityRegion} onchange={handleCityRegion} required></lightning-input>
-                    <lightning-combobox label="Desired plan / offer" value={desiredPlan} placeholder="Select an offer" options={planOptions} onchange={handleDesiredPlan} required></lightning-combobox>
-                    <lightning-input type="date" label="Preferred start date" value={preferredStartDate} onchange={handlePreferredStartDate}></lightning-input>
-                </div>
-                <div class="notes">
-                    <lightning-textarea label="Notes" value={notes} onchange={handleNotes}></lightning-textarea>
-                </div>
+                    <div class="form-section">
+                        <h3 class="form-section-title">Contact information</h3>
+                        <div class="form-grid">
+                            <lightning-input label="Full name" value={fullName} onchange={handleFullName} required></lightning-input>
+                            <lightning-input type="tel" label="Mobile phone" value={mobile} onchange={handleMobile} required></lightning-input>
+                            <lightning-input type="email" label="Email" value={email} onchange={handleEmail} required></lightning-input>
+                            <lightning-input label="City / Region" value={cityRegion} onchange={handleCityRegion} required></lightning-input>
+                        </div>
+                    </div>
 
-                <div class="actions">
-                    <button class="btn primary" type="button" onclick={handleSubmit} disabled={isSubmitting}>
-                        <template lwc:if={isSubmitting}>Submitting…</template>
-                        <template lwc:else>Submit request</template>
-                    </button>
-                </div>
-            </template>
-        </section>
+                    <div class="form-section">
+                        <h3 class="form-section-title">Your request</h3>
+                        <div class="form-grid">
+                            <lightning-combobox label="Desired plan / offer" value={desiredPlan} placeholder="Select an offer" options={planOptions} onchange={handleDesiredPlan} required disabled={plansLoading}></lightning-combobox>
+                            <lightning-input type="date" label="Preferred start date" value={preferredStartDate} onchange={handlePreferredStartDate}></lightning-input>
+                        </div>
+
+                        <div class="price-note" lwc:if={selectedPlanPriceLabel} aria-live="polite">
+                            <span class="price-kicker">Your selection</span>
+                            <span class="price-plan">{selectedPlanName}</span>
+                            <span class="price-strong">{selectedPlanPriceLabel}</span>
+                            <p class="price-disclaimer">Indicative price for a new Consumer plan with no commitment. Excludes taxes and fees. Final price depends on eligibility and options.</p>
+                        </div>
+                        <div class="price-note subtle" lwc:if={showPricingUnavailable}>
+                            Live pricing is temporarily unavailable. You can still submit your request and we’ll confirm the price.
+                        </div>
+
+                        <div class="notes">
+                            <lightning-textarea label="Notes" value={notes} onchange={handleNotes}></lightning-textarea>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <p class="action-note">No payment today. We’ll confirm eligibility and the final price before anything is activated.</p>
+                        <button class="btn primary" type="button" onclick={handleSubmit} disabled={isSubmitting}>
+                            <template lwc:if={isSubmitting}>Submitting…</template>
+                            <template lwc:else>
+                                Submit request
+                                <span class="btn-arrow" aria-hidden="true">→</span>
+                            </template>
+                        </button>
+                    </div>
+                </template>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p><strong>ALLO</strong> — simple service, clear pricing.</p>
+            <p>Indicative prices exclude taxes and fees.</p>
+        </footer>
     </div>
 </template>

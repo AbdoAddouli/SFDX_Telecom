@@ -4,7 +4,8 @@ import LOGO_FALLBACK from '@salesforce/resourceUrl/alloLogo';
 
 export default class PortalLoginShell extends LightningElement {
     @api homeUrl = 'home';
-    @api signupUrl = 'sign-up';
+    @api signupUrl = '/SelfRegister';
+    @api startServiceUrl = '/start-service';
     @api logoUrl = CMS_LOGO_URL;
 
     language = 'EN';

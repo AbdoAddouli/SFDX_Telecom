@@ -12,12 +12,16 @@
     <targetConfigs>
         <targetConfig targets="lightning__FlowScreen">
             <property name="subscriptions" type="@salesforce/schema/Subscription__c[]" label="Subscriptions" role="inputOnly" />
+            <property name="contactName" type="String" label="Contact Name" role="inputOnly" />
             <property name="requestType" type="String" label="Request Type" />
             <property name="subscriptionId" type="String" label="Subscription" />
             <property name="cancellationReason" type="String" label="Cancellation Reason" />
             <property name="cancellationEffectiveDate" type="Date" label="Effective Date" />
             <property name="customerComment" type="String" label="Customer Comment" />
             <property name="confirmation" type="Boolean" label="Confirmation" />
+            <property name="selectedProduct" type="String" label="Selected Product" />
+            <property name="selectedDevice" type="String" label="Selected Device" />
+            <property name="commitmentCode" type="String" label="Commitment Code" />
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

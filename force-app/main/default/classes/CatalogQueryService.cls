@@ -3,12 +3,15 @@
  * wizard and the portal.
  *
  * This facade validates inputs, maps Product2 rows to client-safe views, and
- * delegates configuration and pricing to PricingService. Data access lives in
- * CatalogQueryRepository and the fibre decision lives in
- * CatalogEligibilityFilter, so this class stays focused on orchestration.
+ * delegates configuration and pricing to PricingService for authenticated
+ * users. Data access lives in CatalogQueryRepository and the fibre decision
+ * lives in CatalogEligibilityFilter, so this class stays focused on
+ * orchestration.
  *
  * Every public method performs a bounded number of queries; no SOQL or DML runs
- * inside a product loop. Pricing and eligibility reads use user mode.
+ * inside a product loop. Pricing and eligibility reads use user mode, except
+ * the public Start Service methods, which use deliberately scoped system-mode
+ * reads for guest-safe catalogue and list prices.
  */
 public with sharing class CatalogQueryService {
     private static final List<String> OFFER_TYPES = new List<String>{
@@ -87,6 +90,58 @@ public with sharing class CatalogQueryService {
             }
         }
         return compatible;
+    }
+
+    /**
+     * Returns the active, no-commitment plans that may be shown to an
+     * unauthenticated prospect. This is the only catalogue method that uses
+     * system-mode product reads, because site guests have no Product2 or
+     * PricebookEntry permissions. Internal synthetic renewal products are
+     * excluded so they never reach the public picker.
+     *
+     * Internal configuration rules are deliberately not evaluated here: guests
+     * cannot read the pricing custom metadata types, and the public picker only
+     * offers no-commitment plans without a device, so device/commitment rules
+     * do not apply. Plan-level restrictions for the public page must be
+     * expressed on Product2 fields instead of pricing metadata.
+     */
+    public static List<ProductView> getPublicPlans() {
+        List<ProductView> compatible = new List<ProductView>();
+        for (String offerType : OFFER_TYPES) {
+            List<Product2> products = new List<Product2>();
+            for (Product2 product : PublicCatalogRepository.findPublicPlans(offerType)) {
+                if (isPublicPlan(product)) {
+                    products.add(product);
+                }
+            }
+
+            compatible.addAll(toViews(products, PricingScope.NO_COMMITMENT));
+        }
+        return compatible;
+    }
+
+    private static Boolean isPublicPlan(Product2 product) {
+        if (product == null) {
+            return false;
+        }
+        if (product.ATS_Product_Code__c != null
+            && product.ATS_Product_Code__c.startsWith('PC_RENEW_')) {
+            return false;
+        }
+        if (product.Name != null && product.Name.startsWith('CurrentPlan')) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Indicative list prices for the public Started Service page. This is a
+     * server-side pricebook read only; it does not apply commitment or bundle
+     * adjustments. The page discloses that taxes, fees and final eligibility
+     * are excluded.
+     */
+    public static Map<Id, Decimal> getPublicPlanPrices(Set<Id> productIds) {
+        return PublicCatalogRepository.findPublicListPrices(productIds);
     }
 
     /**

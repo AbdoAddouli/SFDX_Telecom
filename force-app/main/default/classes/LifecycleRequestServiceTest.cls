@@ -121,6 +121,115 @@ private class LifecycleRequestServiceTest {
     }
 
     @IsTest
+    static void newSubscriptionStoresServerRecomputedQuote() {
+        Fixture fixture = createFixture(0, 24);
+
+        Pricebook2 pricebook = new Pricebook2(
+            Name = 'Lifecycle Intake Test Pricebook',
+            IsActive = true
+        );
+        insert pricebook;
+        Product2 plan = new Product2(
+            Name = 'Lifecycle Intake Plan',
+            Family = 'TELCO_MOBILE',
+            Plan_Type__c = 'Mobile',
+            Data_GB__c = 10,
+            Recurring__c = true,
+            Requires_Commitment__c = false,
+            IsActive = true,
+            Is_Active__c = true,
+            ATS_Product_Code__c = 'LIFECYCLE_INTAKE_PLAN'
+        );
+        Product2 device = new Product2(
+            Name = 'Lifecycle Intake Device',
+            Family = 'TELCO_DEVICE',
+            Recurring__c = false,
+            IsActive = true,
+            Is_Active__c = true,
+            ATS_Product_Code__c = 'LIFECYCLE_INTAKE_DEVICE'
+        );
+        insert new List<Product2>{ plan, device };
+        Id standardPricebookId = Test.getStandardPricebookId();
+        insert new List<PricebookEntry>{
+            new PricebookEntry(
+                Pricebook2Id = standardPricebookId,
+                Product2Id = plan.Id,
+                UnitPrice = 149.99,
+                IsActive = true,
+                UseStandardPrice = false
+            ),
+            new PricebookEntry(
+                Pricebook2Id = pricebook.Id,
+                Product2Id = plan.Id,
+                UnitPrice = 149.99,
+                IsActive = true,
+                UseStandardPrice = false
+            ),
+            new PricebookEntry(
+                Pricebook2Id = standardPricebookId,
+                Product2Id = device.Id,
+                UnitPrice = 49.99,
+                IsActive = true,
+                UseStandardPrice = false
+            ),
+            new PricebookEntry(
+                Pricebook2Id = pricebook.Id,
+                Product2Id = device.Id,
+                UnitPrice = 49.99,
+                IsActive = true,
+                UseStandardPrice = false
+            )
+        };
+
+        LifecycleRequestService.RequestInput input = new LifecycleRequestService.RequestInput();
+        input.requestType = 'NewSubscription';
+        input.accountId = fixture.account.Id;
+        input.contactId = fixture.contact.Id;
+        input.channel = 'Portal';
+        input.requestedProduct = plan.Id;
+        input.deviceProduct = device.Id;
+        input.commitmentOption = 'COMMIT12';
+
+        Test.startTest();
+        LifecycleRequestService.RequestOutput output = create(input);
+        Test.stopTest();
+
+        System.assertEquals(true, output.success, output.message);
+        Customer_Request__c request = [
+            SELECT Requested_Product__c, Commitment_Option_Code__c,
+                Quoted_Monthly_Amount__c, Price_Breakdown__c
+            FROM Customer_Request__c
+            WHERE Id = :output.requestId
+        ];
+        Decimal expectedPlan = PricingService.price(
+            plan.Id,
+            'COMMIT12',
+            fixture.account.Segment__c,
+            Date.today(),
+            new Set<String>{ device.Family }
+        ).finalPrice;
+        Decimal expectedDevice = PricingService.price(
+            device.Id,
+            'COMMIT12',
+            fixture.account.Segment__c,
+            Date.today(),
+            new Set<String>{ plan.Family }
+        ).finalPrice;
+        Decimal expected = expectedPlan + expectedDevice;
+        System.assertEquals(plan.Id, request.Requested_Product__c);
+        System.assertEquals('COMMIT12', request.Commitment_Option_Code__c);
+        System.assertEquals(expected, request.Quoted_Monthly_Amount__c);
+        System.assert(
+            request.Price_Breakdown__c.contains('Server-computed'),
+            'Stored breakdown should be server-generated.'
+        );
+        System.assert(
+            request.Price_Breakdown__c.contains('Device'),
+            'Stored breakdown should include the selected device.'
+        );
+    }
+
+    @IsTest
     static void actionableRequestWithoutSubscriptionIsRejected() {
         Fixture fixture = createFixture(0, 24);
         LifecycleRequestService.RequestInput input = new LifecycleRequestService.RequestInput();

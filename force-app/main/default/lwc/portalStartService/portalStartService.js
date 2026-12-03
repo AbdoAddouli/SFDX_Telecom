@@ -1,11 +1,22 @@
 import { LightningElement, api } from 'lwc';
 import createNewServiceRequest from '@salesforce/apex/PublicServiceRequestService.createNewServiceRequest';
+import getPublicPlans from '@salesforce/apex/PublicServiceRequestService.getPublicPlans';
 import CMS_LOGO_URL from '@salesforce/label/c.Allo_Portal_LogoUrl';
 import LOGO_FALLBACK from '@salesforce/resourceUrl/alloLogo';
 
+const FALLBACK_PLAN_NAMES = [
+    'Mobile 5 GB',
+    'Mobile 20 GB',
+    'Mobile 50 GB',
+    'Mobile 100 GB',
+    'Fiber 20 Mb + Landline',
+    'Fiber 100 Mb + Landline'
+];
+
 export default class PortalStartService extends LightningElement {
     @api homeUrl = '/';
-    @api logoutUrl = '/secur/logout.jsp?retUrl=%2Flogin';
+    @api loginUrl = '/login';
+    @api signupUrl = '/SelfRegister';
 
     fullName = '';
     mobile = '';
@@ -15,16 +26,11 @@ export default class PortalStartService extends LightningElement {
     preferredStartDate = '';
     notes = '';
 
-    get planOptions() {
-        return [
-            { label: 'Mobile 5 GB', value: 'Mobile 5 GB' },
-            { label: 'Mobile 20 GB', value: 'Mobile 20 GB' },
-            { label: 'Mobile 50 GB', value: 'Mobile 50 GB' },
-            { label: 'Mobile 100 GB', value: 'Mobile 100 GB' },
-            { label: 'Fiber 20 Mb + Landline', value: 'Fiber 20 Mb + Landline' },
-            { label: 'Fiber 100 Mb + Landline', value: 'Fiber 100 Mb + Landline' }
-        ];
-    }
+    plans = [];
+    plansByValue = {};
+    plansLoading = true;
+    pricingUnavailable = false;
+    selectedPlan = null;
 
     isSubmitting = false;
     success = false;
@@ -32,6 +38,113 @@ export default class PortalStartService extends LightningElement {
 
     logoFailedOver = false;
     logoBroken = false;
+
+    connectedCallback() {
+        this.loadPlans();
+    }
+
+    get planOptions() {
+        return this.plans.map((plan) => ({ label: plan.label, value: plan.value }));
+    }
+
+    get selectedPlanPriceLabel() {
+        if (!this.selectedPlan
+            || !this.selectedPlan.priceAvailable
+            || this.selectedPlan.monthlyPrice === null
+            || this.selectedPlan.monthlyPrice === undefined) {
+            return '';
+        }
+        return `Indicative price: ${this.formatPrice(
+            this.selectedPlan.monthlyPrice,
+            this.selectedPlan.currencyCode
+        )} / month`;
+    }
+
+    get selectedPlanName() {
+        return this.selectedPlan ? this.selectedPlan.name : '';
+    }
+
+    get showPricingUnavailable() {
+        return !this.plansLoading && this.pricingUnavailable;
+    }
+
+    async loadPlans() {
+        try {
+            const plans = await getPublicPlans();
+            const mapped = (plans || []).map((plan) => this.toPlanOption(plan));
+            if (mapped.length === 0) {
+                throw new Error('No public plans returned.');
+            }
+            this.setPlans(mapped);
+            this.pricingUnavailable = !mapped.some((plan) => plan.priceAvailable);
+        } catch (err) {
+            this.setPlans(this.fallbackPlans());
+            this.pricingUnavailable = true;
+        } finally {
+            this.plansLoading = false;
+        }
+    }
+
+    toPlanOption(plan) {
+        const value = plan.productCode || plan.name;
+        const price = plan.priceAvailable
+            ? this.formatPrice(plan.monthlyPrice, plan.currencyCode)
+            : '';
+        return {
+            value,
+            name: plan.name,
+            productCode: plan.productCode || null,
+            priceAvailable: plan.priceAvailable === true,
+            monthlyPrice: plan.monthlyPrice,
+            currencyCode: plan.currencyCode,
+            label: price ? `${plan.name} — from ${price}/month` : plan.name
+        };
+    }
+
+    fallbackPlans() {
+        return FALLBACK_PLAN_NAMES.map((name) => ({
+            value: name,
+            name,
+            productCode: null,
+            priceAvailable: false,
+            monthlyPrice: null,
+            currencyCode: null,
+            label: name
+        }));
+    }
+
+    setPlans(plans) {
+        this.plans = plans;
+        this.plansByValue = {};
+        this.plans.forEach((plan) => {
+            this.plansByValue[plan.value] = plan;
+        });
+        if (this.desiredPlan && !this.plansByValue[this.desiredPlan]) {
+            this.desiredPlan = '';
+            this.selectedPlan = null;
+        }
+    }
+
+    formatPrice(value, currency) {
+        if (value === null || value === undefined || value === '') {
+            return '';
+        }
+        const amount = Number(value);
+        if (!Number.isFinite(amount)) {
+            return '';
+        }
+        const code = currency || 'USD';
+        try {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: code,
+                currencyDisplay: 'code',
+                maximumFractionDigits: 2
+            }).format(amount);
+        } catch (err) {
+            return `${amount.toFixed(2)} ${code}`;
+        }
+    }
 
     get showLogo() {
         return !this.logoBroken;
@@ -59,6 +172,7 @@ export default class PortalStartService extends LightningElement {
     }
     handleDesiredPlan(e) {
         this.desiredPlan = e.detail.value;
+        this.selectedPlan = this.plansByValue[this.desiredPlan] || null;
     }
     handlePreferredStartDate(e) {
         this.preferredStartDate = e.target.value;
@@ -81,7 +195,8 @@ export default class PortalStartService extends LightningElement {
                     mobile: this.mobile,
                     email: this.email,
                     cityRegion: this.cityRegion,
-                    desiredPlan: this.desiredPlan,
+                    desiredPlan: this.selectedPlan ? this.selectedPlan.name : this.desiredPlan,
+                    planCode: this.selectedPlan ? this.selectedPlan.productCode : null,
                     preferredStartDate: this.preferredStartDate || null,
                     notes: this.notes || null
                 }

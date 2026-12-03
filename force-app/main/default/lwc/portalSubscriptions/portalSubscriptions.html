@@ -1,65 +1,98 @@
 <template>
     <div class="portal">
         <header class="top">
-            <a class="brand" href={homeUrl} aria-label="ALLO home">
-                <template lwc:if={showLogo}>
-                    <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
-                </template>
-                <template lwc:else>ALLO</template>
-            </a>
-            <nav class="nav" aria-label="Portal">
-                <a class="nav-link" href={homeUrl}>Home</a>
-                <a class="nav-link on" href={subscriptionsUrl}>My Subscriptions</a>
-                <a class="nav-link" href={requestsUrl}>Track My Requests</a>
-            </nav>
-            <div class="top-actions">
-                <span class="avatar" title={contactName}>{initials}</span>
-                <a class="logout-link" href={logoutUrl}>Log out</a>
-                <span class="account">{contactName}</span>
+            <div class="top-inner">
+                <a class="brand" href={homeUrl} aria-label="ALLO home">
+                    <template lwc:if={showLogo}>
+                        <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                    </template>
+                    <template lwc:else>ALLO</template>
+                </a>
+                <nav class="nav" aria-label="Portal">
+                    <a class="nav-link" href={homeUrl}>Home</a>
+                    <a class="nav-link on" href={subscriptionsUrl}>My Subscriptions</a>
+                    <a class="nav-link" href={requestsUrl}>Track My Requests</a>
+                    <a class="nav-link" href={submitUrl}>Submit a Request</a>
+                </nav>
+                <div class="top-actions">
+                    <div class="user-chip" title={contactName}>
+                        <span class="avatar">{initials}</span>
+                        <span class="account">{contactName}</span>
+                    </div>
+                    <a class="logout-link" href={logoutUrl}>Log out</a>
+                </div>
             </div>
         </header>
 
         <main class="wrap">
-            <div class="row heading">
-                <div>
+            <section class="page-head">
+                <div class="page-head-copy">
+                    <span class="page-kicker">Your services</span>
                     <h1>My Subscriptions</h1>
-                    <p class="sub">Your active plans and equipment.</p>
+                    <p class="sub">Your active plans and equipment, all in one place.</p>
                 </div>
-                <a class="btn" href={submitUrl}>Request a change</a>
-            </div>
+                <div class="page-head-actions">
+                    <span class="summary-pill">{lineCountLabel}</span>
+                    <a class="btn btn-primary" href={submitUrl}>Request a change</a>
+                </div>
+            </section>
 
             <template lwc:if={hasLines}>
                 <div class="lines">
                     <article class="card line" for:each={visibleLines} for:item="line" key={line.id}>
-                        <div class="row">
-                            <h2>{line.name}</h2>
+                        <div class="line-top">
+                            <span class="line-mark" aria-hidden="true"></span>
+                            <div class="line-title">
+                                <h2>{line.name}</h2>
+                                <p class="sub">Line: {line.maskedLine}</p>
+                            </div>
                             <span class={line.chipClass}>{line.statusLabel}</span>
                         </div>
-                        <p class="sub">Line: {line.maskedLine}</p>
-                        <p class="muted">Next renewal: {line.renewal}</p>
-                        <div class="row actions">
-                            <a class="btn btn2" href={submitUrl}>Change plan</a>
-                            <a class="btn btn2" href={submitUrl}>Cancel</a>
+                        <div class="line-meta">
+                            <span class="meta-label">Next renewal</span>
+                            <strong>{line.renewal}</strong>
+                        </div>
+                        <div class="line-actions">
+                            <a class="btn btn-quiet" href={submitUrl}>Change plan</a>
+                            <a class="btn btn-quiet" href={submitUrl}>Cancel</a>
                         </div>
                     </article>
                 </div>
-                <div class="row pager">
+                <div class="pager">
                     <span class="muted">Showing {rangeStart}–{rangeEnd} of {lineCount}. Lists are paged.</span>
                     <div class="pager-actions">
-                        <button class="btn btn2" type="button" disabled={isFirstPage} onclick={previousPage}>Previous</button>
-                        <button class="btn btn2" type="button" disabled={isLastPage} onclick={nextPage}>Next page</button>
+                        <button class="btn btn-quiet" type="button" disabled={isFirstPage} onclick={previousPage}>Previous</button>
+                        <button class="btn btn-quiet" type="button" disabled={isLastPage} onclick={nextPage}>Next page</button>
                     </div>
                 </div>
             </template>
             <template lwc:else>
-                <div class="card"><p class="muted">No subscriptions are linked to your account.</p></div>
+                <div class="card empty-state">
+                    <span class="empty-mark" aria-hidden="true"></span>
+                    <div>
+                        <strong>No subscriptions yet</strong>
+                        <p class="muted">No subscriptions are linked to your account.</p>
+                    </div>
+                </div>
             </template>
 
             <section class="card equipment">
-                <h2>Equipment</h2>
+                <div class="equipment-head">
+                    <div>
+                        <span class="section-kicker">Your hardware</span>
+                        <h2>Equipment</h2>
+                    </div>
+                </div>
                 <div class="scroll">
                     <table>
-                        <thead><tr><th>Item</th><th>Serial</th><th>Linked line</th><th>Status</th></tr></thead>
+                        <thead>
+                            <tr>
+                                <th scope="col">Item</th>
+                                <th scope="col">Serial</th>
+                                <th scope="col">Linked line</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
                         <tbody>
                             <template lwc:if={hasEquipment}>
                                 <tr for:each={equipment} for:item="item" key={item.id}>

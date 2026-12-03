@@ -94,6 +94,11 @@ export default class PortalRequests extends LightningElement {
         return this.rows.length > 0;
     }
 
+    get requestCountLabel() {
+        const count = this.rows.length;
+        return `${count} ${count === 1 ? 'request' : 'requests'}`;
+    }
+
     requestById(id) {
         return asArray(this.requests).find((record) => field(record, 'Id') === id);
     }

@@ -13,6 +13,8 @@ public with sharing class LifecycleRequestService {
         @InvocableVariable(label='Subscription Id Text') public String subscriptionIdText;
         @InvocableVariable(label='Channel' required=true) public String channel;
         @InvocableVariable(label='Requested Product') public String requestedProduct;
+        @InvocableVariable(label='Requested Device') public String deviceProduct;
+        @InvocableVariable(label='Commitment Option') public String commitmentOption;
         @InvocableVariable(label='Cancellation Reason') public String cancellationReason;
         @InvocableVariable(label='Cancellation Effective Date') public Date cancellationEffectiveDate;
         @InvocableVariable(label='Customer Comment') public String customerComment;

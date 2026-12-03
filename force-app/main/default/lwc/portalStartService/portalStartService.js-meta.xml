@@ -9,6 +9,8 @@
     <targetConfigs>
         <targetConfig targets="lightningCommunity__Default">
             <property name="homeUrl" type="String" label="Home URL" default="/"/>
+            <property name="loginUrl" type="String" label="Sign-in URL" default="/login"/>
+            <property name="signupUrl" type="String" label="Sign-up URL" default="/SelfRegister"/>
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

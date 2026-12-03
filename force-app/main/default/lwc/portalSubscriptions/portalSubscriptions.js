@@ -83,6 +83,10 @@ export default class PortalSubscriptions extends LightningElement {
         return this.lines.length;
     }
 
+    get lineCountLabel() {
+        return `${this.lineCount} ${this.lineCount === 1 ? 'line' : 'lines'}`;
+    }
+
     get hasLines() {
         return this.lineCount > 0;
     }

@@ -12,12 +12,14 @@
     <targetConfigs>
         <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
             <property name="homeUrl" type="String" label="Home URL" default="home"/>
-            <property name="signupUrl" type="String" label="Sign-up URL" default="sign-up"/>
+            <property name="signupUrl" type="String" label="Sign-up URL" default="/SelfRegister"/>
+            <property name="startServiceUrl" type="String" label="Start service URL" default="/start-service"/>
             <property name="logoUrl" type="String" label="Logo URL (optional override)"/>
         </targetConfig>
         <targetConfig targets="lightningCommunity__Default">
             <property name="homeUrl" type="String" label="Home URL" default="home"/>
-            <property name="signupUrl" type="String" label="Sign-up URL" default="sign-up"/>
+            <property name="signupUrl" type="String" label="Sign-up URL" default="/SelfRegister"/>
+            <property name="startServiceUrl" type="String" label="Start service URL" default="/start-service"/>
             <property name="logoUrl" type="String" label="Logo URL (optional override)"/>
         </targetConfig>
     </targetConfigs>

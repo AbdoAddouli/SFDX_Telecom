@@ -28,6 +28,29 @@ public with sharing class LifecycleRequestBuilder {
                 input.goodwillJustification;
         }
 
+        Decimal quotedMonthlyAmount;
+        String commitmentCode;
+        String priceBreakdown;
+        if (input.requestType == LifecycleRequestPolicy.TYPE_NEW_SUBSCRIPTION
+            && String.isNotBlank(input.requestedProduct)) {
+            commitmentCode = PricingScope.normalizeCommitment(
+                input.commitmentOption
+            );
+            QuoteResult quote = resolveServerQuote(
+                input.requestedProduct,
+                input.deviceProduct,
+                commitmentCode,
+                item.account == null ? null : item.account.Segment__c,
+                today
+            );
+            if (quote != null) {
+                quotedMonthlyAmount = quote.monthlyAmount;
+                priceBreakdown = quote.breakdown;
+            } else {
+                priceBreakdown = 'Price preview unavailable; operations will confirm the quote.';
+            }
+        }
+
         String status = resolveStatus(input, fee, threshold);
         Id approvedBy;
         Datetime approvedOn;
@@ -44,6 +67,11 @@ public with sharing class LifecycleRequestBuilder {
             Request_Type__c = input.requestType,
             Channel__c = input.channel,
             Requested_Product__c = input.requestedProduct,
+            Commitment_Option_Code__c = commitmentCode,
+            Quoted_Monthly_Amount__c = quotedMonthlyAmount,
+            Price_Breakdown__c = priceBreakdown == null
+                ? null
+                : priceBreakdown.left(1000),
             Cancellation_Reason__c = input.requestType == 'Cancellation'
                 ? input.cancellationReason
                 : null,
@@ -76,6 +104,103 @@ public with sharing class LifecycleRequestBuilder {
 
     private static Boolean isPenaltyApplicable(String requestType) {
         return LifecycleRequestPolicy.PENALTY_TYPES.contains(requestType);
+    }
+
+    private class QuoteResult {
+        private Decimal monthlyAmount;
+        private String breakdown;
+    }
+
+    /**
+     * Reprocesses the selected plan and optional device through PricingService
+     * at write time. The portal will never be trusted to submit a price; this
+     * keeps the stored quote identical to the live portal preview.
+     */
+    private static QuoteResult resolveServerQuote(
+        String requestedProduct,
+        String deviceProduct,
+        String commitmentCode,
+        String segment,
+        Date today
+    ) {
+        Id planId = parseProductId(requestedProduct);
+        if (planId == null) {
+            return null;
+        }
+        Product2 plan = PricingBatchRepository.loadProduct(planId);
+        if (plan == null || plan.Family == 'TELCO_DEVICE') {
+            return null;
+        }
+
+        Id deviceId = parseProductId(deviceProduct);
+        Product2 device = deviceId == null
+            ? null
+            : PricingBatchRepository.loadProduct(deviceId);
+        if (device != null && device.Family != 'TELCO_DEVICE') {
+            device = null;
+        }
+
+        Set<String> planCompanions = new Set<String>();
+        if (device != null && String.isNotBlank(device.Family)) {
+            planCompanions.add(device.Family);
+        }
+
+        Decimal total = 0;
+        List<String> parts = new List<String>();
+        try {
+            PricingService.PriceBreakdown planPrice = PricingService.price(
+                planId,
+                commitmentCode,
+                segment,
+                today,
+                planCompanions
+            );
+            total += planPrice.finalPrice;
+            parts.add('Plan ' + plan.Name + ': ' + planPrice.finalPrice);
+        } catch (Exception exceptionRecord) {
+            return null;
+        }
+
+        if (device != null) {
+            try {
+                Set<String> deviceCompanions = new Set<String>();
+                if (String.isNotBlank(plan.Family)) {
+                    deviceCompanions.add(plan.Family);
+                }
+                PricingService.PriceBreakdown devicePrice = PricingService.price(
+                    deviceId,
+                    commitmentCode,
+                    segment,
+                    today,
+                    deviceCompanions
+                );
+                total += devicePrice.finalPrice;
+                parts.add(
+                    'Device ' + device.Name + ' (' + device.Id + '): ' +
+                    devicePrice.finalPrice
+                );
+            } catch (Exception exceptionRecord) {
+                parts.add('Device ' + device.Name + ' could not be priced.');
+            }
+        }
+
+        QuoteResult result = new QuoteResult();
+        result.monthlyAmount = total;
+        result.breakdown = 'Server-computed monthly price: ' +
+            String.valueOf(total) + '. Commitment: ' + commitmentCode + '. ' +
+            String.join(parts, ' | ');
+        return result;
+    }
+
+    private static Id parseProductId(String product) {
+        if (String.isBlank(product)) {
+            return null;
+        }
+        try {
+            return (Id) product.trim();
+        } catch (Exception exceptionRecord) {
+            return null;
+        }
     }
 
     private static String resolveStatus(

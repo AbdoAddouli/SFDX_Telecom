@@ -93,6 +93,17 @@ private class CatalogQueryServiceTest {
                 ATS_Product_Code__c = 'CAT_RETIRED_MOBILE'
             ),
             new Product2(
+                Name = 'CurrentPlan Test Renewal',
+                Family = 'TELCO_MOBILE',
+                Plan_Type__c = 'Mobile',
+                Data_GB__c = 4,
+                Recurring__c = true,
+                Requires_Commitment__c = false,
+                IsActive = true,
+                Is_Active__c = true,
+                ATS_Product_Code__c = 'PC_RENEW_TEST'
+            ),
+            new Product2(
                 Name = 'Catalog Inactive Device',
                 Family = 'TELCO_DEVICE',
                 IsActive = false,
@@ -253,6 +264,47 @@ private class CatalogQueryServiceTest {
         System.assert(mobile.recurring);
         System.assert(!mobile.requiresCommitment);
         System.assertEquals('Test mobile specs', mobile.specs);
+    }
+
+    @IsTest
+    static void getPublicPlansReturnsOnlyGuestSafePlans() {
+        Test.startTest();
+        List<CatalogQueryService.ProductView> plans =
+            CatalogQueryService.getPublicPlans();
+        Test.stopTest();
+
+        System.assertNotEquals(
+            null,
+            findView(plans, 'CAT_MOBILE_20'),
+            'Active no-commitment mobile plans must be public.'
+        );
+        System.assertNotEquals(null, findView(plans, 'CAT_FIBER_20'));
+        System.assertNotEquals(null, findView(plans, 'CAT_FIBER_100'));
+        System.assertEquals(
+            null,
+            findView(plans, 'CAT_COMMIT_MOBILE'),
+            'The public picker must not show commitment-only plans.'
+        );
+        System.assertEquals(
+            null,
+            findView(plans, 'CAT_INACTIVE_MOBILE'),
+            'Inactive products must not appear in the public catalogue.'
+        );
+        System.assertEquals(
+            null,
+            findView(plans, 'CAT_RETIRED_MOBILE'),
+            'Retired products must not appear in the public catalogue.'
+        );
+        System.assertEquals(
+            null,
+            findView(plans, 'CAT_DEVICE'),
+            'Devices must not appear as public plans.'
+        );
+        System.assertEquals(
+            null,
+            findView(plans, 'PC_RENEW_TEST'),
+            'Internal renewal products must not appear in the public catalogue.'
+        );
     }
 
     @IsTest

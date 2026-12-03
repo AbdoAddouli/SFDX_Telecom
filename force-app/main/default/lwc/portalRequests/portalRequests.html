@@ -1,47 +1,68 @@
 <template>
     <div class="portal">
         <header class="top">
-            <a class="brand" href={homeUrl} aria-label="ALLO home">
-                <template lwc:if={showLogo}>
-                    <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
-                </template>
-                <template lwc:else>ALLO</template>
-            </a>
-            <nav class="nav" aria-label="Portal">
-                <a class="nav-link" href={homeUrl}>Home</a>
-                <a class="nav-link" href={subscriptionsUrl}>My Subscriptions</a>
-                <a class="nav-link on" href={requestsUrl}>Track My Requests</a>
-            </nav>
-            <div class="top-actions">
-                <span class="avatar" title={contactName}>{initials}</span>
-                <a class="logout-link" href={logoutUrl}>Log out</a>
-                <span class="account">{contactName}</span>
+            <div class="top-inner">
+                <a class="brand" href={homeUrl} aria-label="ALLO home">
+                    <template lwc:if={showLogo}>
+                        <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                    </template>
+                    <template lwc:else>ALLO</template>
+                </a>
+                <nav class="nav" aria-label="Portal">
+                    <a class="nav-link" href={homeUrl}>Home</a>
+                    <a class="nav-link" href={subscriptionsUrl}>My Subscriptions</a>
+                    <a class="nav-link on" href={requestsUrl}>Track My Requests</a>
+                    <a class="nav-link" href={submitUrl}>Submit a Request</a>
+                </nav>
+                <div class="top-actions">
+                    <div class="user-chip" title={contactName}>
+                        <span class="avatar">{initials}</span>
+                        <span class="account">{contactName}</span>
+                    </div>
+                    <a class="logout-link" href={logoutUrl}>Log out</a>
+                </div>
             </div>
         </header>
 
         <main class="wrap">
-            <div class="row heading">
-                <div>
+            <section class="page-head">
+                <div class="page-head-copy">
+                    <span class="page-kicker">Support</span>
                     <h1>Track My Requests</h1>
                     <p class="sub">Quotes, orders and requests on your account, updated as our team works on them.</p>
                 </div>
-                <a class="btn btn-primary" href={submitUrl}>Submit a new request</a>
-            </div>
+                <div class="page-head-actions">
+                    <a class="btn btn-primary" href={submitUrl}>Submit a new request</a>
+                </div>
+            </section>
 
-            <section class="card">
+            <section class="card requests-card">
+                <div class="card-head">
+                    <div>
+                        <span class="section-kicker">History</span>
+                        <h2>All requests</h2>
+                    </div>
+                    <span class="summary-pill">{requestCountLabel}</span>
+                </div>
                 <div class="scroll">
                     <table>
                         <thead>
-                            <tr><th>Request</th><th>Type</th><th>Submitted</th><th>Status</th><th>Fee</th></tr>
+                            <tr>
+                                <th scope="col">Request</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Submitted</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Fee</th>
+                            </tr>
                         </thead>
                         <tbody>
                             <template lwc:if={hasRows}>
                                 <tr for:each={rows} for:item="row" key={row.id} class="clickable" onclick={handleSelect} data-id={row.id}>
-                                    <td>{row.number}</td>
+                                    <td><strong>{row.number}</strong></td>
                                     <td>{row.typeLabel}</td>
                                     <td>{row.submitted}</td>
                                     <td><span class={row.chipClass}>{row.statusLabel}</span></td>
-                                    <td><span class="muted">{row.feeLabel}</span></td>
+                                    <td><span class="fee-value">{row.feeLabel}</span></td>
                                 </tr>
                             </template>
                             <template lwc:else>
@@ -54,8 +75,11 @@
 
             <template lwc:if={selected}>
                 <section class="card detail">
-                    <div class="row">
-                        <h2>{selected.title}</h2>
+                    <div class="detail-head">
+                        <div>
+                            <span class="section-kicker">Request details</span>
+                            <h2>{selected.title}</h2>
+                        </div>
                         <span class={selected.chipClass}>{selected.statusLabel}</span>
                     </div>
                     <ol class="timeline">
