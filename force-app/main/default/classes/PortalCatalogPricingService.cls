@@ -61,6 +61,7 @@ public with sharing class PortalCatalogPricingService {
         @AuraEnabled public PriceView price { get; set; }
         @AuraEnabled public String segment { get; set; }
         @AuraEnabled public String message { get; set; }
+        @AuraEnabled public String currencyCode { get; set; }
     }
 
     private class CustomerContext {
@@ -85,6 +86,7 @@ public with sharing class PortalCatalogPricingService {
         result.devices = new List<DeviceView>();
         result.commitments = commitments();
         result.price = null;
+        result.currencyCode = UserInfo.getDefaultCurrency();
 
         CustomerContext context = resolveCustomerContext();
         result.segment = context.segment;

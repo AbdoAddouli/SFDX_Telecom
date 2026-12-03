@@ -34,11 +34,11 @@
                         Customer portal
                     </span>
                     <h1>Submit a Request</h1>
-                    <p class="sub">Tell us what you need. We'll route it through the same governed intake as our advisors.</p>
+                    <p class="sub">Tell us what you need and we’ll route it to the right team.</p>
                     <div class="hero-badges">
-                        <span class="hero-badge">Channel = Portal</span>
-                        <span class="hero-badge">Live server pricing</span>
-                        <span class="hero-badge">Secure</span>
+                        <span class="hero-badge">Linked to your account</span>
+                        <span class="hero-badge">No payment today</span>
+                        <span class="hero-badge">Track it in one place</span>
                     </div>
                 </div>
                 <div class="hero-art" aria-hidden="true">
@@ -64,8 +64,8 @@
             </section>
 
             <section class="card">
-                <div class="step-head"><span class="step-num">2</span><h2>Affected line</h2></div>
-                <p class="step-desc">Choose the line this request applies to and, if needed, when it should take effect.</p>
+                <div class="step-head"><span class="step-num">2</span><h2>Service line</h2></div>
+                <p class="step-desc">Choose the line this request applies to. For cancellations, add the date you’d like it to take effect.</p>
                 <div class="grid">
                     <lightning-select
                         label="Line"
@@ -75,21 +75,22 @@
                     </lightning-select>
                     <lightning-input
                         type="date"
-                        label="Preferred effective date"
+                        label={effectiveDateLabel}
                         value={cancellationEffectiveDate}
                         onchange={handleDateChange}>
                     </lightning-input>
                 </div>
+                <p class="field-help">{effectiveDateHelp}</p>
                 <template lwc:if={showNewSubNote}>
                     <p class="newsub-note">No line is needed for a new subscription. Choose your plan below.</p>
                 </template>
-                <p class="muted">Your account is derived from your login. You cannot submit a request for another customer.</p>
+                <p class="muted">This request is linked to your account and can’t be submitted for another customer.</p>
             </section>
 
             <template lwc:if={showPlanPicker}>
-                <section class="card plan-picker">
-                    <div class="step-head"><span class="step-num">3</span><h2>Choose your plan</h2><span class="chip">Live pricing</span></div>
-                    <p class="step-desc">Pick a plan, commitment and optional device. Prices are calculated by ATS servers, not in your browser.</p>
+                <section class="card plan-picker" aria-busy={catalogLoading}>
+                    <div class="step-head"><span class="step-num">3</span><h2>Choose your plan</h2><span class="chip">Indicative pricing</span></div>
+                    <p class="step-desc">Pick a plan, commitment and optional device. Prices are calculated from your account details and plan choice.</p>
 
                     <template lwc:if={catalogLoading}>
                         <p class="muted">Loading available plans…</p>
@@ -122,32 +123,30 @@
                                 <small class="plan-detail">{plan.detail}</small>
                                 <span class="plan-price">{plan.price}</span>
                                 <template lwc:if={plan.blocked}>
-                                    <small class="plan-blocked">Activation date pending</small>
+                                    <small class="plan-blocked">Availability to be confirmed</small>
                                 </template>
                             </div>
                         </template>
                     </div>
 
                     <template lwc:if={showPrice}>
-                        <div class="price-panel">
+                        <div class="price-panel" aria-live="polite" aria-atomic="true">
                             <div class="price-head">
                                 <span>{selectedPlanName}</span>
                                 <strong>{monthlyTotalText}<small>/month</small></strong>
                             </div>
                             <div class="price-lines">
-                                <span>List price {listPriceText}</span>
-                                <span>Adjustments {adjustmentText}</span>
-                                <span>Commitment {commitmentCode}</span>
+                                <span>Standard price {listPriceText}</span>
+                                <span>Discounts {adjustmentText}</span>
+                                <span>{commitmentLabel}</span>
                             </div>
-                            <template lwc:if={hasPriceRules}>
-                                <p class="rule-list">Applied rules: {priceRulesText}</p>
-                            </template>
                             <template lwc:if={hasPriceWarnings}>
                                 <p class="price-note">Note: {priceWarningsText}</p>
                             </template>
                             <template lwc:if={hasPriceBlocking}>
                                 <div class="errors" role="alert">Not available: {priceBlockingText}</div>
                             </template>
+                            <p class="price-note">Indicative price. Taxes and one-off fees are confirmed before activation.</p>
                         </div>
                     </template>
                     <template lwc:if={customerMessage}>
@@ -169,19 +168,14 @@
             </section>
 
             <section class="card">
-                <div class="step-head"><span class="step-num">5</span><h2>Fees</h2><span class="chip">Read-only</span></div>
-                <p class="step-desc">Fees are set by ATS and shown for your information only.</p>
+                <div class="step-head"><span class="step-num">5</span><h2>Fees</h2><span class="chip">No payment today</span></div>
+                <p class="step-desc">No payment is taken now. If a fee applies, we’ll confirm it before processing your request.</p>
                 <div class="fee-wrap">
-                    <table>
-                        <thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
-                        <tbody>
-                            <tr><td>Calculated fee</td><td>&#8364;0.00</td></tr>
-                            <tr><td>Device restocking</td><td class="muted">Policy pending</td></tr>
-                        </tbody>
-                    </table>
-                    <div class="fee-total"><span>Total due today</span><strong>&#8364;0.00</strong></div>
+                    <div class="fee-line"><span>Early-termination fee</span><strong>Confirmed before processing</strong></div>
+                    <div class="fee-line"><span>Device restocking</span><strong>Confirmed before processing</strong></div>
+                    <div class="fee-total"><span>Payment due today</span><strong>None</strong></div>
                 </div>
-                <p class="muted">Cancellation requires 30 days' notice; device penalties are waived within the first 14 days.</p>
+                <p class="muted">Cancellation requires 30 days’ notice. Device penalties are waived within the first 14 days.</p>
             </section>
 
             <section class="confirm">
@@ -192,7 +186,7 @@
                     onchange={handleConfirmationChange}>
                 </lightning-input>
                 <template lwc:if={showValidation}>
-                    <div class="errors" role="alert">
+                    <div class="errors validation-summary" role="alert" tabindex="-1">
                         <strong>Please check the following before submitting:</strong>
                         <ul>
                             <template for:each={formErrors} for:item="error" key={error}>
@@ -202,8 +196,12 @@
                     </div>
                 </template>
                 <div class="submit-row">
-                    <p class="muted">You'll be able to track the request under Track My Requests.</p>
-                    <button type="button" class="submit-btn" onclick={handleSubmit}>Submit request</button>
+                    <p class="muted">You can track progress under Track My Requests.</p>
+                    <button type="button" class="submit-btn" onclick={handleSubmit}
+                            disabled={isSubmitting} aria-busy={isSubmitting}>
+                        <template lwc:if={isSubmitting}>Submitting…</template>
+                        <template lwc:else>Submit request</template>
+                    </button>
                 </div>
             </section>
         </main>

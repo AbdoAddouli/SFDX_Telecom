@@ -1,7 +1,8 @@
 :host {
     display: block;
     --allo-orange: #ff7900;
-    --allo-orange-dark: #e56700;
+    --allo-orange-dark: #a94a00;
+    --allo-orange-strong: #b34f00;
     --allo-orange-soft: #fff3e6;
     --allo-ink: #241f1a;
     --allo-muted: #6f655b;
@@ -136,8 +137,8 @@
 }
 
 .auth-link.accent:hover {
-    border-color: var(--allo-orange);
-    background: var(--allo-orange);
+    border-color: var(--allo-orange-strong);
+    background: var(--allo-orange-strong);
     color: #fff;
 }
 
@@ -216,7 +217,7 @@
 }
 
 .intro h1 .accent {
-    color: var(--allo-orange);
+    color: var(--allo-orange-dark);
     background: linear-gradient(
         180deg,
         transparent 64%,
@@ -263,7 +264,7 @@
     border: 1px solid rgba(255, 121, 0, 0.36);
     border-radius: 50%;
     background: #fff;
-    color: var(--allo-orange);
+    color: var(--allo-orange-dark);
     font-size: 13px;
     font-weight: 800;
     box-shadow: 0 3px 8px rgba(88, 57, 28, 0.06);
@@ -318,11 +319,11 @@
     width: 32px;
     height: 32px;
     border-radius: 10px;
-    background: var(--allo-orange);
+    background: var(--allo-orange-strong);
     color: #fff;
     font-size: 14px;
     font-weight: 800;
-    box-shadow: 0 7px 14px rgba(255, 121, 0, 0.24);
+    box-shadow: 0 7px 14px rgba(179, 79, 0, 0.24);
 }
 
 .step-copy strong {
@@ -411,7 +412,7 @@
 }
 
 .required-hint {
-    color: var(--allo-orange);
+    color: var(--allo-orange-dark);
     font-weight: 800;
 }
 
@@ -545,22 +546,25 @@
 }
 
 .btn.primary {
-    background: linear-gradient(135deg, #ff8a1f 0%, #ff6a00 100%);
+    background: linear-gradient(135deg, var(--allo-orange-strong) 0%, #8f3d00 100%);
     color: #fff;
-    box-shadow: 0 14px 28px -12px rgba(255, 121, 0, 0.62);
+    box-shadow: 0 14px 28px -12px rgba(179, 79, 0, 0.62);
 }
 
 .btn.primary:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 18px 32px -12px rgba(255, 121, 0, 0.7);
+    box-shadow: 0 18px 32px -12px rgba(169, 74, 0, 0.7);
 }
 
 .btn.primary:active:not(:disabled) {
     transform: translateY(0);
 }
 
-.btn:focus-visible {
-    outline: 3px solid rgba(255, 121, 0, 0.34);
+.btn:focus-visible,
+.nav-link:focus-visible,
+.auth-link:focus-visible,
+.brand:focus-visible {
+    outline: 3px solid rgba(169, 74, 0, 0.42);
     outline-offset: 2px;
 }
 

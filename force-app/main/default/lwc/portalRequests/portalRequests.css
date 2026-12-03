@@ -4,7 +4,8 @@
     --ink-soft: #6f6256;
     --muted: #8b7d70;
     --orange: #ff7900;
-    --orange-dark: #d96500;
+    --orange-dark: #a94a00;
+    --orange-fill: #b34f00;
     --orange-soft: #fff2e3;
     --cream: #fbf7f2;
     --line: #eadfd5;
@@ -88,8 +89,16 @@
 
 .nav-link.on {
     color: #fff;
-    background: var(--orange);
+    background: var(--orange-fill);
     box-shadow: 0 8px 18px -10px rgba(255, 121, 0, 0.85);
+}
+
+.nav-link:focus-visible,
+.logout-link:focus-visible,
+.btn:focus-visible,
+tbody tr.clickable:focus-visible {
+    outline: 3px solid rgba(255, 121, 0, 0.48);
+    outline-offset: 2px;
 }
 
 .top-actions {
@@ -118,7 +127,7 @@
     flex: 0 0 34px;
     border-radius: 50%;
     color: #fff;
-    background: linear-gradient(135deg, #ffa73d, var(--orange));
+    background: linear-gradient(135deg, var(--orange-fill), #8f3d00);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.02em;
@@ -229,13 +238,13 @@
 
 .btn-primary {
     color: #fff;
-    background: var(--orange);
-    box-shadow: 0 10px 20px -12px rgba(255, 121, 0, 0.85);
+    background: var(--orange-fill);
+    box-shadow: 0 10px 20px -12px rgba(179, 79, 0, 0.85);
 }
 
 .btn-primary:hover {
     background: var(--orange-dark);
-    box-shadow: 0 14px 26px -14px rgba(217, 101, 0, 0.9);
+    box-shadow: 0 14px 26px -14px rgba(169, 74, 0, 0.9);
     transform: translateY(-1px);
 }
 
@@ -383,6 +392,57 @@ tbody tr.clickable:focus td {
 
 .detail-head .chip {
     margin-bottom: 2px;
+}
+
+.quote {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid #f0d7bf;
+    border-radius: 14px;
+    background: #fffaf5;
+}
+
+.quote-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.quote-head > span {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.quote-head strong {
+    color: var(--orange-dark);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.quote-head small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.quote-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 650;
+}
+
+.quote .muted {
+    margin: 0;
 }
 
 .fee {
@@ -543,6 +603,84 @@ tbody tr.clickable:focus td {
         align-items: flex-start;
     }
 
+    .scroll {
+        overflow: visible;
+        border: 0;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+    }
+
+    table {
+        white-space: normal;
+    }
+
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+    }
+
+    tbody tr {
+        margin-bottom: 10px;
+        padding: 12px 14px;
+        border: 1px solid #f0e6dd;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 6px 0;
+        border: 0;
+        text-align: right;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    tbody .empty-row td {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    tbody .empty-row td::before {
+        content: none;
+    }
+
+    tbody tr.clickable:hover,
+    tbody tr.clickable:focus {
+        border-color: #f3b77e;
+        background: #fffaf5;
+    }
+
+    tbody tr.clickable:hover td,
+    tbody tr.clickable:focus td {
+        background: transparent;
+    }
+
     .fee {
         grid-template-columns: 1fr;
     }
@@ -575,6 +713,12 @@ tbody tr.clickable:focus td {
 
     .timeline .chip {
         flex-basis: auto;
+    }
+
+    .quote-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
     }
 }
 

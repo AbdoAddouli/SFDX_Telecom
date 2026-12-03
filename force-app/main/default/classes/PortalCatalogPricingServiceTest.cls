@@ -92,6 +92,7 @@ private class PortalCatalogPricingServiceTest {
         System.assert(!result.plans.isEmpty(), 'Portal plans should be returned.');
         System.assert(!result.devices.isEmpty(), 'Portal devices should be returned.');
         System.assertEquals(3, result.commitments.size(), 'Three commitments should be offered.');
+        System.assertEquals(UserInfo.getDefaultCurrency(), result.currencyCode, 'Currency should come from the org.');
         System.assertNotEquals(null, result.price, 'Selected plan should be priced.');
         System.assertEquals(mobile.Id, result.price.productId);
         System.assertEquals(100.00, result.price.monthlyTotal);

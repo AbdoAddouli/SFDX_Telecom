@@ -34,16 +34,19 @@ export default class PortalRequestForm extends LightningElement {
     logoFailedOver = false;
     logoBroken = false;
     showValidation = false;
+    isSubmitting = false;
 
     plans = [];
     devices = [];
     commitments = [];
     price = null;
+    currencyCode = 'USD';
     catalogLoading = false;
     catalogError = '';
     customerMessage = '';
 
     connectedCallback() {
+        this.isSubmitting = false;
         if (this.requestType === 'NewSubscription') {
             this.loadCatalog();
         }
@@ -78,7 +81,9 @@ export default class PortalRequestForm extends LightningElement {
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
             this.handleTypeTile(event);
+            return;
         }
+        this.moveRadioFocus(event, '.option[role="radio"]');
     }
 
     get showLogo() {
@@ -132,7 +137,7 @@ export default class PortalRequestForm extends LightningElement {
             detail: planDetail(plan),
             price: plan.previewPrice === null || plan.previewPrice === undefined
                 ? 'Price on request'
-                : formatCurrency(plan.previewPrice),
+                : formatCurrency(plan.previewPrice, this.currencyCode),
             blocked: Boolean(plan.activationBlocked),
             selected: plan.productId === this.selectedProduct,
             cssClass: plan.productId === this.selectedProduct
@@ -148,6 +153,23 @@ export default class PortalRequestForm extends LightningElement {
         }));
     }
 
+    get commitmentLabel() {
+        const match = this.commitments.find((item) => item.code === this.commitmentCode);
+        return match ? match.label : commitmentLabel(this.commitmentCode);
+    }
+
+    get effectiveDateLabel() {
+        return this.requestType === 'Cancellation'
+            ? 'Requested cancellation date'
+            : 'Preferred effective date (optional)';
+    }
+
+    get effectiveDateHelp() {
+        return this.requestType === 'Cancellation'
+            ? 'Cancellations require at least 30 days’ notice. Any fee will be confirmed before processing.'
+            : 'We’ll confirm the date with you.';
+    }
+
     get deviceOptions() {
         const options = this.devices.map((device) => ({
             label: device.name,
@@ -161,29 +183,15 @@ export default class PortalRequestForm extends LightningElement {
     }
 
     get monthlyTotalText() {
-        return formatCurrency(this.price ? this.price.monthlyTotal : 0);
+        return formatCurrency(this.price ? this.price.monthlyTotal : 0, this.currencyCode);
     }
 
     get listPriceText() {
-        return formatCurrency(this.price ? this.price.listPrice : 0);
+        return formatCurrency(this.price ? this.price.listPrice : 0, this.currencyCode);
     }
 
     get adjustmentText() {
-        return formatCurrency(this.price ? this.price.adjustmentTotal : 0);
-    }
-
-    get priceRules() {
-        return this.price && Array.isArray(this.price.appliedRules)
-            ? this.price.appliedRules
-            : [];
-    }
-
-    get priceRulesText() {
-        return this.priceRules.join(' · ');
-    }
-
-    get hasPriceRules() {
-        return this.priceRules.length > 0;
+        return formatCurrency(this.price ? this.price.adjustmentTotal : 0, this.currencyCode);
     }
 
     get priceWarnings() {
@@ -240,6 +248,7 @@ export default class PortalRequestForm extends LightningElement {
             this.devices = asArray(result.devices);
             this.commitments = asArray(result.commitments);
             this.price = result.price || null;
+            this.currencyCode = result.currencyCode || 'USD';
             this.customerMessage = result.message || '';
 
             if (this.selectedDevice
@@ -287,7 +296,44 @@ export default class PortalRequestForm extends LightningElement {
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
             this.handlePlanTile(event);
+            return;
         }
+        this.moveRadioFocus(event, '.plan-card[role="radio"]');
+    }
+
+    moveRadioFocus(event, selector) {
+        const key = event.key;
+        if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(key)) {
+            return;
+        }
+        const tiles = Array.from(this.template.querySelectorAll(selector));
+        const currentIndex = tiles.indexOf(event.currentTarget);
+        if (currentIndex < 0 || tiles.length === 0) {
+            return;
+        }
+        event.preventDefault();
+        let nextIndex;
+        if (key === 'Home') {
+            nextIndex = 0;
+        } else if (key === 'End') {
+            nextIndex = tiles.length - 1;
+        } else {
+            const step = key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1;
+            nextIndex = (currentIndex + step + tiles.length) % tiles.length;
+        }
+        const nextTile = tiles[nextIndex];
+        const attribute = nextTile.dataset.id ? 'data-id' : 'data-value';
+        const value = attribute === 'data-id' ? nextTile.dataset.id : nextTile.dataset.value;
+        nextTile.focus();
+        nextTile.click();
+        setTimeout(() => {
+            const refreshed = value
+                ? this.template.querySelector(`${selector}[${attribute}="${value}"]`)
+                : null;
+            if (refreshed) {
+                refreshed.focus();
+            }
+        }, 0);
     }
 
     handleDeviceChange(event) {
@@ -331,7 +377,7 @@ export default class PortalRequestForm extends LightningElement {
             errors.push('Select a request type.');
         }
         if (this.requestType !== 'Info' && this.requestType !== 'NewSubscription' && !this.subscriptionId) {
-            errors.push('Select the affected line.');
+            errors.push('Select the service line.');
         }
         if (this.showPlanPicker) {
             if (!this.selectedProduct) {
@@ -356,6 +402,7 @@ export default class PortalRequestForm extends LightningElement {
     handleSubmit() {
         if (this.formErrors.length) {
             this.showValidation = true;
+            this.focusValidation();
             return;
         }
         // Info and NewSubscription do not use a line. Send null rather than an
@@ -367,7 +414,17 @@ export default class PortalRequestForm extends LightningElement {
             this.clearDevice();
         }
         this.showValidation = false;
+        this.isSubmitting = true;
         this.dispatchEvent(new FlowNavigationNextEvent());
+    }
+
+    focusValidation() {
+        setTimeout(() => {
+            const summary = this.template.querySelector('.validation-summary');
+            if (summary) {
+                summary.focus();
+            }
+        }, 0);
     }
 
     clearSubscription() {
@@ -431,9 +488,32 @@ function planDetail(plan) {
     return displayText(plan.planType) || 'Fixed line';
 }
 
-function formatCurrency(value) {
+function formatCurrency(value, currencyCode) {
     const amount = typeof value === 'number' ? value : Number(value || 0);
-    return `€${amount.toFixed(2)}`;
+    const currency = currencyCode || 'USD';
+    try {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency,
+            currencyDisplay: 'code',
+            maximumFractionDigits: 2
+        }).format(amount);
+    } catch (error) {
+        return `${amount.toFixed(2)} ${currency}`;
+    }
+}
+
+function commitmentLabel(code) {
+    if (code === 'COMMIT12') {
+        return '12-month commitment';
+    }
+    if (code === 'COMMIT24') {
+        return '24-month commitment';
+    }
+    if (code === 'NOCOMMIT') {
+        return 'No commitment';
+    }
+    return 'Commitment to be confirmed';
 }
 
 function reduceError(error) {

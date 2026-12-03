@@ -57,16 +57,18 @@
                         </thead>
                         <tbody>
                             <template lwc:if={hasRows}>
-                                <tr for:each={rows} for:item="row" key={row.id} class="clickable" onclick={handleSelect} data-id={row.id}>
-                                    <td><strong>{row.number}</strong></td>
-                                    <td>{row.typeLabel}</td>
-                                    <td>{row.submitted}</td>
-                                    <td><span class={row.chipClass}>{row.statusLabel}</span></td>
-                                    <td><span class="fee-value">{row.feeLabel}</span></td>
+                                <tr for:each={rows} for:item="row" key={row.id} class="clickable"
+                                    tabindex="0" aria-label={row.title} onclick={handleSelect}
+                                    onkeydown={handleRowKey} data-id={row.id}>
+                                    <td data-label="Request"><strong>{row.number}</strong></td>
+                                    <td data-label="Type">{row.typeLabel}</td>
+                                    <td data-label="Submitted">{row.submitted}</td>
+                                    <td data-label="Status"><span class={row.chipClass}>{row.statusLabel}</span></td>
+                                    <td data-label="Fee"><span class="fee-value">{row.feeLabel}</span></td>
                                 </tr>
                             </template>
                             <template lwc:else>
-                                <tr><td colspan="5" class="muted">No requests have been submitted yet.</td></tr>
+                                <tr class="empty-row"><td colspan="5" class="muted">No requests have been submitted yet.</td></tr>
                             </template>
                         </tbody>
                     </table>
@@ -85,10 +87,23 @@
                     <ol class="timeline">
                         <li for:each={selected.steps} for:item="step" key={step.id} class={step.chipClass}>{step.label}</li>
                     </ol>
+                    <template lwc:if={selected.hasQuote}>
+                        <div class="quote">
+                            <div class="quote-head">
+                                <span>Quote at submission</span>
+                                <strong>{selected.quoteAmountLabel}<small>/month</small></strong>
+                            </div>
+                            <div class="quote-meta">
+                                <span>{selected.commitmentLabel}</span>
+                                <span>Stored with this request</span>
+                            </div>
+                            <p class="muted">This is the price calculated when you submitted the request. We’ll confirm it before activation.</p>
+                        </div>
+                    </template>
                     <div class="fee">
-                        <label for="fee">Early termination fee</label>
+                        <label for="fee">Early-termination fee</label>
                         <input id="fee" class="readonly" type="text" value={selected.feeLabel} readonly aria-readonly="true" />
-                        <p class="muted">Fees are set by ATS and cannot be edited.</p>
+                        <p class="muted">Fees are set by ATS and cannot be edited. If a fee applies, we’ll confirm it before processing.</p>
                     </div>
                 </section>
             </template>

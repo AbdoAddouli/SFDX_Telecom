@@ -19,6 +19,7 @@
             <property name="requestsUrl" type="String" label="Requests URL" role="inputOnly" />
             <property name="submitUrl" type="String" label="Submit URL" role="inputOnly" />
             <property name="logoUrl" type="String" label="Logo URL" role="inputOnly" />
+            <property name="currencyCode" type="String" label="Currency Code" default="USD" role="inputOnly" />
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

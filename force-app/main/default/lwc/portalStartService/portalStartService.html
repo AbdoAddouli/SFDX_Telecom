@@ -94,7 +94,7 @@
                 </template>
                 <template lwc:else>
                     <template lwc:if={errorMessage}>
-                        <div class="error-box">
+                        <div class="error-box" role="alert">
                             <span class="error-icon" aria-hidden="true">!</span>
                             <span>{errorMessage}</span>
                         </div>
@@ -124,7 +124,7 @@
                             <p class="price-disclaimer">Indicative price for a new Consumer plan with no commitment. Excludes taxes and fees. Final price depends on eligibility and options.</p>
                         </div>
                         <div class="price-note subtle" lwc:if={showPricingUnavailable}>
-                            Live pricing is temporarily unavailable. You can still submit your request and we’ll confirm the price.
+                            Pricing is temporarily unavailable. You can still submit your request and we’ll confirm the price.
                         </div>
 
                         <div class="notes">

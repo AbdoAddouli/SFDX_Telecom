@@ -4,7 +4,8 @@
     --ink-soft: #6f6256;
     --muted: #8b7d70;
     --orange: #ff7900;
-    --orange-dark: #d96500;
+    --orange-dark: #a94a00;
+    --orange-fill: #b34f00;
     --orange-soft: #fff2e3;
     --cream: #fbf7f2;
     --line: #eadfd5;
@@ -88,8 +89,15 @@
 
 .nav-link.on {
     color: #fff;
-    background: var(--orange);
-    box-shadow: 0 8px 18px -10px rgba(255, 121, 0, 0.85);
+    background: var(--orange-fill);
+    box-shadow: 0 8px 18px -10px rgba(179, 79, 0, 0.85);
+}
+
+.nav-link:focus-visible,
+.logout-link:focus-visible,
+.quick-link:focus-visible {
+    outline: 3px solid rgba(255, 121, 0, 0.48);
+    outline-offset: 2px;
 }
 
 .top-actions {
@@ -118,7 +126,7 @@
     flex: 0 0 34px;
     border-radius: 50%;
     color: #fff;
-    background: linear-gradient(135deg, #ffa73d, var(--orange));
+    background: linear-gradient(135deg, var(--orange-fill), #8f3d00);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.02em;

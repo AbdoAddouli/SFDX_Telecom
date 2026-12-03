@@ -14,8 +14,26 @@ const REQUEST_TYPE_LABELS = {
     NewSubscription: 'New subscription'
 };
 
-const STEPS = ['Submitted', 'Awaiting approval', 'Completed'];
-const COMPLETED_STATUSES = new Set(['Completed', 'Rejected', 'Cancelled']);
+const STEPS = ['Submitted', 'Under review', 'Completed'];
+const CLOSED_STATUSES = new Set(['Completed', 'Rejected', 'Cancelled']);
+const STATUS_LABELS = {
+    Draft: 'Draft',
+    Submitted: 'Submitted',
+    Eligibility_Checked: 'Eligibility checked',
+    Fee_Quoted: 'Fee quoted',
+    Awaiting_Approval: 'Under review',
+    Approved: 'Approved',
+    In_Fulfilment: 'In progress',
+    PendingActivation: 'Pending activation',
+    Completed: 'Completed',
+    Rejected: 'Closed',
+    Cancelled: 'Closed'
+};
+const COMMITMENT_LABELS = {
+    NOCOMMIT: 'No commitment',
+    COMMIT12: '12-month commitment',
+    COMMIT24: '24-month commitment'
+};
 
 export default class PortalRequests extends LightningElement {
     @api requests = [];
@@ -27,6 +45,7 @@ export default class PortalRequests extends LightningElement {
     @api submitUrl = '/submit-a-request';
     @api logoutUrl = '/secur/logout.jsp?retUrl=%2Flogin';
     @api logoUrl = CMS_LOGO_URL;
+    @api currencyCode = 'USD';
 
     logoFailedOver = false;
     logoBroken = false;
@@ -74,6 +93,11 @@ export default class PortalRequests extends LightningElement {
                 const status = displayText(field(record, 'Status__c'));
                 const subscriptionName = names.get(field(record, 'Subscription__c')) || '';
                 const fee = field(record, 'Calculated_Fee__c');
+                const quoteAmount = field(record, 'Quoted_Monthly_Amount__c');
+                const commitmentCode = displayText(field(record, 'Commitment_Option_Code__c'));
+                const hasQuote = quoteAmount !== null
+                    && quoteAmount !== undefined
+                    && quoteAmount !== '';
                 return {
                     id,
                     number: maskRequestNumber(displayText(field(record, 'Name'))),
@@ -83,7 +107,10 @@ export default class PortalRequests extends LightningElement {
                     status,
                     statusLabel: statusLabel(status),
                     chipClass: 'chip ' + statusClass(status),
-                    feeLabel: fee === null || fee === undefined ? 'Calculated by ATS' : formatCurrency(fee),
+                    feeLabel: formatFee(fee, this.currencyCode),
+                    hasQuote,
+                    quoteAmountLabel: hasQuote ? formatCurrency(quoteAmount, this.currencyCode) : '',
+                    commitmentLabel: hasQuote ? commitmentLabel(commitmentCode) : '',
                     title: `${REQUEST_TYPE_LABELS[type] || type || 'Request'}${subscriptionName ? ' · ' + subscriptionName : ''}`
                 };
             })
@@ -108,10 +135,19 @@ export default class PortalRequests extends LightningElement {
         if (!row) {
             return null;
         }
-        const completedIndex = COMPLETED_STATUSES.has(row.status) ? 2 : row.status === 'Awaiting_Approval' || row.status === 'Approved' || row.status === 'In_Fulfilment' ? 1 : 0;
+        const cancelled = row.status === 'Rejected' || row.status === 'Cancelled';
+        const labels = cancelled ? ['Submitted', 'Under review', 'Closed'] : STEPS;
+        const completedIndex = CLOSED_STATUSES.has(row.status)
+            ? 2
+            : row.status === 'Awaiting_Approval'
+                || row.status === 'Approved'
+                || row.status === 'In_Fulfilment'
+                || row.status === 'PendingActivation'
+                ? 1
+                : 0;
         return {
             ...row,
-            steps: STEPS.map((label, index) => ({
+            steps: labels.map((label, index) => ({
                 id: `step-${index}`,
                 label: `${index + 1} ${label}`,
                 chipClass: 'chip ' + (index <= completedIndex ? 'ok' : 'mut')
@@ -121,6 +157,13 @@ export default class PortalRequests extends LightningElement {
 
     handleSelect(event) {
         this.selectedId = event.currentTarget.dataset.id;
+    }
+
+    handleRowKey(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            this.handleSelect(event);
+        }
     }
 }
 
@@ -170,19 +213,44 @@ function formatDate(value) {
     return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
 }
 
-function formatCurrency(value) {
+function formatCurrency(value, currencyCode) {
     const amount = Number(value);
     if (Number.isNaN(amount)) {
         return displayText(value);
     }
-    return new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(amount);
+    const currency = currencyCode || 'USD';
+    try {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency,
+            currencyDisplay: 'code',
+            maximumFractionDigits: 2
+        }).format(amount);
+    } catch (error) {
+        return `${amount.toFixed(2)} ${currency}`;
+    }
+}
+
+function formatFee(value, currencyCode) {
+    if (value === null || value === undefined || value === '') {
+        return 'To be confirmed';
+    }
+    const amount = Number(value);
+    if (Number.isFinite(amount) && amount === 0) {
+        return 'No fee';
+    }
+    return formatCurrency(value, currencyCode);
+}
+
+function commitmentLabel(code) {
+    return COMMITMENT_LABELS[code] || 'Commitment to be confirmed';
 }
 
 function statusLabel(status) {
     if (!status) {
         return 'Unknown';
     }
-    return status.replace(/_/g, ' ');
+    return STATUS_LABELS[status] || status.replace(/_/g, ' ');
 }
 
 function statusClass(status) {

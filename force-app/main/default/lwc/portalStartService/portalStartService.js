@@ -183,8 +183,19 @@ export default class PortalStartService extends LightningElement {
 
     async handleSubmit() {
         this.errorMessage = '';
-        if (!this.fullName || !this.mobile || !this.email || !this.cityRegion || !this.desiredPlan) {
+        const invalidField = Array.from(this.template.querySelectorAll('lightning-input, lightning-combobox'))
+            .find((input) => {
+                try {
+                    return typeof input.reportValidity === 'function' && !input.reportValidity();
+                } catch (error) {
+                    return false;
+                }
+            });
+        if (!this.fullName || !this.mobile || !this.email || !this.cityRegion || !this.desiredPlan || invalidField) {
             this.errorMessage = 'Please complete all required fields.';
+            if (invalidField && typeof invalidField.focus === 'function') {
+                invalidField.focus();
+            }
             return;
         }
         this.isSubmitting = true;

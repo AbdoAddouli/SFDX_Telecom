@@ -504,7 +504,7 @@
   </screens>
   <screens>
     <name>Screen_Success</name>
-    <label>Request Created</label>
+    <label>Request Received</label>
     <locationX>1600</locationX>
     <locationY>300</locationY>
     <allowBack>false</allowBack>
@@ -512,27 +512,7 @@
     <allowPause>false</allowPause>
     <fields>
       <name>Success_Message</name>
-      <fieldText>{!Create_Request.message}</fieldText>
-      <fieldType>DisplayText</fieldType>
-    </fields>
-    <fields>
-      <name>Success_Request</name>
-      <fieldText>Request: {!Create_Request.requestId}</fieldText>
-      <fieldType>DisplayText</fieldType>
-    </fields>
-    <fields>
-      <name>Success_Case</name>
-      <fieldText>Case: {!Create_Request.caseId}</fieldText>
-      <fieldType>DisplayText</fieldType>
-    </fields>
-    <fields>
-      <name>Success_Status</name>
-      <fieldText>Status: {!Create_Request.status}</fieldText>
-      <fieldType>DisplayText</fieldType>
-    </fields>
-    <fields>
-      <name>Success_Fee</name>
-      <fieldText>Calculated Fee: {!Create_Request.fee}</fieldText>
+      <fieldText>Thanks — your request has been received. Our team will review it and contact you if we need anything else. You can follow progress under Track My Requests. No payment has been taken today.</fieldText>
       <fieldType>DisplayText</fieldType>
     </fields>
     <showFooter>true</showFooter>
@@ -540,7 +520,7 @@
   </screens>
   <screens>
     <name>Screen_Failed</name>
-    <label>Request Not Created</label>
+    <label>Request Not Submitted</label>
     <locationX>1600</locationX>
     <locationY>500</locationY>
     <allowBack>false</allowBack>
@@ -553,7 +533,7 @@
     </fields>
     <fields>
       <name>Failed_Guidance</name>
-      <fieldText>Review the values and retry. No request or Case was committed.</fieldText>
+      <fieldText>Check your details and try again. Nothing has been submitted.</fieldText>
       <fieldType>DisplayText</fieldType>
     </fields>
     <showFooter>true</showFooter>
@@ -561,7 +541,7 @@
   </screens>
   <screens>
     <name>Screen_Error</name>
-    <label>Intake Error</label>
+    <label>Something Went Wrong</label>
     <locationX>1400</locationX>
     <locationY>500</locationY>
     <allowBack>false</allowBack>
@@ -569,7 +549,7 @@
     <allowPause>false</allowPause>
     <fields>
       <name>Error_Message</name>
-      <fieldText>The intake request could not be completed. No changes were committed. Review the entries and retry.</fieldText>
+      <fieldText>We couldn’t complete your request. Nothing has been submitted. Please try again.</fieldText>
       <fieldType>DisplayText</fieldType>
     </fields>
     <showFooter>true</showFooter>
@@ -588,7 +568,7 @@
     </connector>
     <fields>
       <name>Validation_Message</name>
-      <fieldText>Confirm the details and select a line for every request type except Information and New subscription. No request was created.</fieldText>
+      <fieldText>Confirm the details and choose a service line for this request. Nothing has been submitted.</fieldText>
       <fieldType>DisplayText</fieldType>
     </fields>
     <showFooter>true</showFooter>
