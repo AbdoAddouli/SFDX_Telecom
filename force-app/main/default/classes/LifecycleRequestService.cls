@@ -28,6 +28,7 @@ public with sharing class LifecycleRequestService {
     public class RequestOutput {
         @InvocableVariable(label='Success') public Boolean success;
         @InvocableVariable(label='Request Id') public Id requestId;
+        @InvocableVariable(label='Request Number') public String requestNumber;
         @InvocableVariable(label='Case Id') public Id caseId;
         @InvocableVariable(label='Status') public String status;
         @InvocableVariable(label='Calculated Fee') public Decimal fee;

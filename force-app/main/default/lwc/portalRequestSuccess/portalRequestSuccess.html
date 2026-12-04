@@ -1,0 +1,93 @@
+<template>
+    <div class="portal">
+        <header class="top">
+            <div class="top-inner">
+                <a class="brand" href={homeUrl} aria-label="ALLO home">
+                    <template lwc:if={showLogo}>
+                        <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                    </template>
+                    <template lwc:else>ALLO</template>
+                </a>
+                <nav class="nav" aria-label="Portal">
+                    <a class="nav-link" href={homeUrl}>Home</a>
+                    <a class="nav-link" href={subscriptionsUrl}>My Subscriptions</a>
+                    <a class="nav-link" href={requestsUrl}>Track My Requests</a>
+                    <a class="nav-link on" href={submitUrl}>Submit a Request</a>
+                </nav>
+                <div class="top-actions">
+                    <template lwc:if={accountLabel}>
+                        <div class="user-chip" title={accountLabel}>
+                            <span class="avatar">{initials}</span>
+                            <span class="account">{accountLabel}</span>
+                        </div>
+                    </template>
+                    <a class="logout-link" href={logoutUrl}>Log out</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="success-shell">
+            <section class="success-card" aria-labelledby="success-title">
+                <div class="success-mark" aria-hidden="true">✓</div>
+                <span class="eyebrow">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    Request received
+                </span>
+                <h1 id="success-title">{greeting}</h1>
+                <p class="lede">
+                    We’ve received your request and sent it to the right team. Nothing else is needed from you right now.
+                </p>
+
+                <div class="chips" aria-label="Request summary">
+                    <template lwc:if={requestTypeLabel}>
+                        <span class="chip chip-strong">{requestTypeLabel}</span>
+                    </template>
+                    <template lwc:if={hasReference}>
+                        <span class="chip">{referenceLabel}</span>
+                    </template>
+                    <template lwc:if={statusLabel}>
+                        <span class="chip">{statusLabel}</span>
+                    </template>
+                    <span class="chip chip-payment">No payment today</span>
+                </div>
+
+                <div class="next-block">
+                    <span class="section-kicker">What happens next</span>
+                    <div class="next-grid">
+                        <article class="next-step">
+                            <span class="step-index" aria-hidden="true">1</span>
+                            <div>
+                                <strong>We review your request</strong>
+                                <p>Our team checks the details, availability and any applicable fees.</p>
+                            </div>
+                        </article>
+                        <article class="next-step">
+                            <span class="step-index" aria-hidden="true">2</span>
+                            <div>
+                                <strong>We confirm the outcome</strong>
+                                <p>If we need anything else, we’ll contact you using your account details.</p>
+                            </div>
+                        </article>
+                        <article class="next-step">
+                            <span class="step-index" aria-hidden="true">3</span>
+                            <div>
+                                <strong>You track progress</strong>
+                                <p>Follow the request under Track My Requests at any time.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a class="primary-action" href={trackUrl}>View this request</a>
+                    <a class="secondary-action" href={homeUrl}>Back to home</a>
+                    <a class="text-link" href={submitUrl}>Submit another request</a>
+                </div>
+
+                <p class="fine-print">
+                    No payment has been taken today. Any fees or effective dates are confirmed during review.
+                </p>
+            </section>
+        </main>
+    </div>
+</template>

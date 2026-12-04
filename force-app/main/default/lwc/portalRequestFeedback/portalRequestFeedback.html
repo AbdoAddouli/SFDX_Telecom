@@ -1,0 +1,67 @@
+<template>
+    <div class="portal">
+        <header class="top">
+            <div class="top-inner">
+                <a class="brand" href={homeUrl} aria-label="ALLO home">
+                    <template lwc:if={showLogo}>
+                        <img class="brand-logo" src={logoSrc} alt="ALLO" onerror={handleLogoError} />
+                    </template>
+                    <template lwc:else>ALLO</template>
+                </a>
+                <nav class="nav" aria-label="Portal">
+                    <a class="nav-link" href={homeUrl}>Home</a>
+                    <a class="nav-link" href={subscriptionsUrl}>My Subscriptions</a>
+                    <a class="nav-link" href={requestsUrl}>Track My Requests</a>
+                    <a class="nav-link on" href={submitUrl}>Submit a Request</a>
+                </nav>
+                <div class="top-actions">
+                    <template lwc:if={accountLabel}>
+                        <div class="user-chip" title={accountLabel}>
+                            <span class="avatar">{initials}</span>
+                            <span class="account">{accountLabel}</span>
+                        </div>
+                    </template>
+                    <a class="logout-link" href={logoutUrl}>Log out</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="feedback-shell">
+            <section class={cardClass} aria-labelledby="feedback-title">
+                <div class="feedback-mark" aria-hidden="true">{copy.icon}</div>
+                <span class="eyebrow">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    {copy.eyebrow}
+                </span>
+                <h1 id="feedback-title">{displayTitle}</h1>
+                <p class="lede">{displayMessage}</p>
+
+                <template lwc:if={showDetail}>
+                    <div class="detail-box">
+                        <span class="detail-label">Details</span>
+                        <p>{displayDetail}</p>
+                    </div>
+                </template>
+
+                <div class="chips" aria-label="Request status">
+                    <span class="chip chip-status">Nothing submitted</span>
+                    <span class="chip chip-payment">No payment taken</span>
+                </div>
+
+                <div class="actions">
+                    <template lwc:if={primaryIsFlowNext}>
+                        <button type="button" class="primary-action" onclick={handlePrimary}>
+                            {primaryLabel}
+                        </button>
+                    </template>
+                    <template lwc:else>
+                        <a class="primary-action" href={primaryHref}>{primaryLabel}</a>
+                    </template>
+                    <a class="secondary-action" href={secondaryHref}>{secondaryLabel}</a>
+                </div>
+
+                <p class="fine-print">{footnote}</p>
+            </section>
+        </main>
+    </div>
+</template>

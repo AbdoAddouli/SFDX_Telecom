@@ -26,7 +26,7 @@
             </div>
         </header>
 
-        <main class="form-shell">
+        <main class={formShellClass}>
             <section class="hero">
                 <div class="hero-copy">
                     <span class="eyebrow">
@@ -51,7 +51,8 @@
             <section class="card">
                 <div class="step-head"><span class="step-num">1</span><h2>What would you like to do?</h2></div>
                 <p class="step-desc">Pick the request type that best matches your change.</p>
-                <div class="options-grid" role="radiogroup" aria-label="Request type">
+                <div class={requestTypeGroupClass} role="radiogroup" aria-label="Request type"
+                     aria-invalid={hasRequestTypeError} onfocusout={handleTypeFocusOut}>
                     <template for:each={typeTiles} for:item="tile" key={tile.value}>
                         <div key={tile.value} class={tile.cssClass} role="radio" tabindex="0"
                              aria-checked={tile.selected} data-value={tile.value}
@@ -61,24 +62,63 @@
                         </div>
                     </template>
                 </div>
+                <template lwc:if={requestTypeError}>
+                    <p class="field-error" data-field="requestType" role="alert">{requestTypeError}</p>
+                </template>
             </section>
 
-            <section class="card">
+            <section class="card field-card">
                 <div class="step-head"><span class="step-num">2</span><h2>Service line</h2></div>
                 <p class="step-desc">Choose the line this request applies to. For cancellations, add the date you’d like it to take effect.</p>
-                <div class="grid">
-                    <lightning-select
-                        label="Line"
-                        options={subscriptionOptions}
-                        value={subscriptionId}
-                        onchange={handleSubscriptionChange}>
-                    </lightning-select>
-                    <lightning-input
-                        type="date"
-                        label={effectiveDateLabel}
-                        value={cancellationEffectiveDate}
-                        onchange={handleDateChange}>
-                    </lightning-input>
+                <div class={formGridClass}>
+                    <div class={lineFieldClass}>
+                        <label class="native-label" for="service-line">Line</label>
+                        <select id="service-line" class="native-select"
+                                value={subscriptionId}
+                                required={requiresSubscription}
+                                aria-invalid={hasSubscriptionError}
+                                onchange={handleSubscriptionChange}
+                                onblur={handleSubscriptionBlur}>
+                            <template for:each={subscriptionOptions} for:item="option">
+                                <option key={option.value} value={option.value}>{option.label}</option>
+                            </template>
+                        </select>
+                        <template lwc:if={subscriptionError}>
+                            <p class="field-error" data-field="subscription" role="alert">{subscriptionError}</p>
+                        </template>
+                    </div>
+                    <div class={dateFieldClass}>
+                        <label class="native-label" for="effective-date">{effectiveDateLabel}</label>
+                        <input id="effective-date" class="native-input" type="date"
+                               value={cancellationEffectiveDate}
+                               min={minCancellationDate}
+                               required={isCancellation}
+                               aria-invalid={hasCancellationDateError}
+                               onchange={handleDateChange}
+                               onblur={handleDateBlur} />
+                        <template lwc:if={cancellationDateError}>
+                            <p class="field-error" data-field="cancellationDate" role="alert">{cancellationDateError}</p>
+                        </template>
+                    </div>
+                    <template lwc:if={isCancellation}>
+                        <div class={reasonFieldClass}>
+                            <label class="native-label" for="cancellation-reason">Cancellation reason</label>
+                            <select id="cancellation-reason" class="native-select"
+                                    value={cancellationReason}
+                                    required={isCancellation}
+                                    aria-invalid={hasCancellationReasonError}
+                                    onchange={handleCancellationReasonChange}
+                                    onblur={handleReasonBlur}>
+                                <option value="">Select a reason</option>
+                                <template for:each={cancellationReasonOptions} for:item="option">
+                                    <option key={option.value} value={option.value}>{option.label}</option>
+                                </template>
+                            </select>
+                            <template lwc:if={cancellationReasonError}>
+                                <p class="field-error" data-field="cancellationReason" role="alert">{cancellationReasonError}</p>
+                            </template>
+                        </div>
+                    </template>
                 </div>
                 <p class="field-help">{effectiveDateHelp}</p>
                 <template lwc:if={showNewSubNote}>
@@ -88,9 +128,16 @@
             </section>
 
             <template lwc:if={showPlanPicker}>
-                <section class="card plan-picker" aria-busy={catalogLoading}>
-                    <div class="step-head"><span class="step-num">3</span><h2>Choose your plan</h2><span class="chip">Indicative pricing</span></div>
-                    <p class="step-desc">Pick a plan, commitment and optional device. Prices are calculated from your account details and plan choice.</p>
+                <section class="card plan-picker" aria-busy={catalogLoading} tabindex="-1">
+                    <div class="step-head"><span class="step-num">3</span><h2>{planPickerTitle}</h2><span class="chip">Indicative pricing</span></div>
+                    <p class="step-desc">{planPickerDesc}</p>
+                    <template lwc:if={showCurrentPlanChip}>
+                        <div class="current-plan">
+                            <span class="current-plan-label">Your current plan</span>
+                            <strong>{currentPlanSummary}</strong>
+                            <span class="current-plan-note">Not shown in the list below.</span>
+                        </div>
+                    </template>
 
                     <template lwc:if={catalogLoading}>
                         <p class="muted">Loading available plans…</p>
@@ -100,21 +147,35 @@
                     </template>
 
                     <div class="grid">
-                        <lightning-combobox
-                            label="Commitment"
-                            options={commitmentOptions}
-                            value={commitmentCode}
-                            onchange={handleCommitmentChange}>
-                        </lightning-combobox>
-                        <lightning-combobox
-                            label="Device (optional)"
-                            options={deviceOptions}
-                            value={selectedDevice}
-                            onchange={handleDeviceChange}>
-                        </lightning-combobox>
+                        <div class={commitmentFieldClass}>
+                            <lightning-combobox
+                                label="Commitment"
+                                options={commitmentOptions}
+                                value={commitmentCode}
+                                aria-invalid={hasCommitmentError}
+                                onchange={handleCommitmentChange}
+                                onblur={handleCommitmentBlur}>
+                            </lightning-combobox>
+                            <template lwc:if={commitmentError}>
+                                <p class="field-error" data-field="commitment" role="alert">{commitmentError}</p>
+                            </template>
+                        </div>
+                        <div class="combobox-field">
+                            <lightning-combobox
+                                label="Device (optional)"
+                                options={deviceOptions}
+                                value={selectedDevice}
+                                onchange={handleDeviceChange}>
+                            </lightning-combobox>
+                        </div>
                     </div>
+                    <p class="field-help">{deviceHelp}</p>
+                    <template lwc:if={hasBlockedPlans}>
+                        <p class="field-help">Plans marked “Availability to be confirmed” can still be requested. We’ll confirm coverage before activation.</p>
+                    </template>
 
-                    <div class="plan-grid" role="radiogroup" aria-label="Plan">
+                    <div class={planGridClass} role="radiogroup" aria-label={planPickerTitle}
+                         aria-invalid={hasPlanError} onfocusout={handlePlanFocusOut}>
                         <template for:each={planCards} for:item="plan" key={plan.value}>
                             <div key={plan.value} class={plan.cssClass} role="radio" tabindex="0"
                                  aria-checked={plan.selected} data-id={plan.value}
@@ -123,14 +184,44 @@
                                 <small class="plan-detail">{plan.detail}</small>
                                 <span class="plan-price">{plan.price}</span>
                                 <template lwc:if={plan.blocked}>
-                                    <small class="plan-blocked">Availability to be confirmed</small>
+                                    <small class="plan-blocked">{plan.blockedText}</small>
                                 </template>
                             </div>
                         </template>
                     </div>
+                    <template lwc:if={planError}>
+                        <p class="field-error" data-field="plan" role="alert">{planError}</p>
+                    </template>
+
+                    <template lwc:if={showPlanSelectionPrompt}>
+                        <div class="price-empty">Select a plan to see your monthly price.</div>
+                    </template>
+                    <template lwc:if={showNoPlansAvailable}>
+                        <div class="price-empty">No other plans are currently available for this line. Contact us and we’ll help.</div>
+                    </template>
 
                     <template lwc:if={showPrice}>
                         <div class="price-panel" aria-live="polite" aria-atomic="true">
+                            <template lwc:if={showChangeSummary}>
+                                <div class="change-summary">
+                                    <div class="change-row">
+                                        <div class="change-block">
+                                            <span class="change-label">Current</span>
+                                            <strong>{currentPlanSummary}</strong>
+                                        </div>
+                                        <span class="change-arrow" aria-hidden="true">→</span>
+                                        <div class="change-block">
+                                            <span class="change-label">New</span>
+                                            <strong>{newPlanSummary}</strong>
+                                        </div>
+                                    </div>
+                                    <div class="change-meta">
+                                        <span>Monthly change: <strong class="change-diff">{monthlyDifferenceText}</strong></span>
+                                        <span>Effective: {selectedEffectiveDateText}</span>
+                                    </div>
+                                    <p class="price-note">Your current plan stays active until this change is approved and the effective date arrives.</p>
+                                </div>
+                            </template>
                             <div class="price-head">
                                 <span>{selectedPlanName}</span>
                                 <strong>{monthlyTotalText}<small>/month</small></strong>
@@ -140,13 +231,24 @@
                                 <span>Discounts {adjustmentText}</span>
                                 <span>{commitmentLabel}</span>
                             </div>
+                            <div class="commitment-compare">
+                                <span class="change-label">Monthly price by commitment</span>
+                                <div class="commitment-options">
+                                    <template for:each={commitmentComparison} for:item="option" key={option.code}>
+                                        <div key={option.code} class={option.cssClass}>
+                                            <span>{option.label}</span>
+                                            <strong>{option.priceText}</strong>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
                             <template lwc:if={hasPriceWarnings}>
                                 <p class="price-note">Note: {priceWarningsText}</p>
                             </template>
                             <template lwc:if={hasPriceBlocking}>
                                 <div class="errors" role="alert">Not available: {priceBlockingText}</div>
                             </template>
-                            <p class="price-note">Indicative price. Taxes and one-off fees are confirmed before activation.</p>
+                            <p class="price-note">Indicative monthly price. Taxes and one-off fees are excluded and confirmed before activation.</p>
                         </div>
                     </template>
                     <template lwc:if={customerMessage}>
@@ -159,10 +261,10 @@
                 <div class="step-head"><span class="step-num">4</span><h2>Details</h2></div>
                 <p class="step-desc">Add any context that helps us handle your request.</p>
                 <lightning-textarea
-                    label="Reason"
+                    label={commentLabel}
                     value={customerComment}
                     onchange={handleCommentChange}
-                    placeholder="Tell us why you are making this request">
+                    placeholder="Tell us more about your request">
                 </lightning-textarea>
                 <p class="muted">Do not include passwords, payment card numbers or other sensitive data.</p>
             </section>
@@ -179,17 +281,15 @@
             </section>
 
             <section class="confirm">
-                <lightning-input
-                    type="checkbox"
-                    label="I confirm the details above are correct."
-                    checked={confirmation}
-                    onchange={handleConfirmationChange}>
-                </lightning-input>
-                <template lwc:if={showValidation}>
+                <div class="confirm-copy">
+                    <strong>Ready to review?</strong>
+                    <p class="muted">We’ll show a summary of your request before anything is submitted.</p>
+                </div>
+                <template lwc:if={showValidationSummary}>
                     <div class="errors validation-summary" role="alert" tabindex="-1">
-                        <strong>Please check the following before submitting:</strong>
+                        <strong>Please fix the highlighted fields before reviewing:</strong>
                         <ul>
-                            <template for:each={formErrors} for:item="error" key={error}>
+                            <template for:each={coreFormErrors} for:item="error" key={error}>
                                 <li key={error}>{error}</li>
                             </template>
                         </ul>
@@ -197,13 +297,98 @@
                 </template>
                 <div class="submit-row">
                     <p class="muted">You can track progress under Track My Requests.</p>
-                    <button type="button" class="submit-btn" onclick={handleSubmit}
+                    <button type="button" class="submit-btn review-trigger" onclick={handleOpenReview}
                             disabled={isSubmitting} aria-busy={isSubmitting}>
-                        <template lwc:if={isSubmitting}>Submitting…</template>
-                        <template lwc:else>Submit request</template>
+                        Review request
                     </button>
                 </div>
             </section>
         </main>
+
+        <template lwc:if={showSummaryBar}>
+            <div class="summary-dock-wrap">
+                <div class="summary-dock" role="region" aria-label="Request summary">
+                    <div class="summary-dock-top">
+                        <div class="summary-dock-copy">
+                            <span class="summary-eyebrow">{requestTypeLabel}</span>
+                            <strong class="summary-title">{summaryTitle}</strong>
+                            <span class="summary-sub">{summarySubtitle}</span>
+                        </div>
+                        <div class="summary-dock-metrics" aria-live="polite">
+                            <strong class="summary-price">{summaryPriceText}</strong>
+                            <span class={summaryStatusClass}>{summaryStatusText}</span>
+                        </div>
+                        <div class="summary-dock-actions">
+                            <button type="button" class="summary-expand"
+                                    aria-expanded={summaryExpanded} aria-controls="summary-details"
+                                    onclick={handleToggleSummary}>
+                                {summaryToggleLabel}
+                            </button>
+                            <button type="button" class="submit-btn summary-review review-trigger"
+                                    onclick={handleOpenReview} disabled={isSubmitting}
+                                    aria-busy={isSubmitting}>
+                                Review request
+                            </button>
+                        </div>
+                    </div>
+                    <template lwc:if={summaryExpanded}>
+                        <div class="summary-details" id="summary-details">
+                            <template for:each={summaryDetails} for:item="detail">
+                                <div class="summary-detail" key={detail.label}>
+                                    <span>{detail.label}</span>
+                                    <strong>{detail.value}</strong>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <template lwc:if={showReview}>
+            <div class="review-backdrop" onclick={handleReviewBackdrop}
+                 onkeydown={handleReviewKeydown}>
+                <div class="review-modal" role="dialog" aria-modal="true"
+                     aria-labelledby="review-title" tabindex="-1" onclick={handleModalClick}>
+                    <div class="review-head">
+                        <div>
+                            <span class="review-eyebrow">Final check</span>
+                            <h2 id="review-title">Review your request</h2>
+                            <p>Check the details before submitting. Nothing has been sent yet.</p>
+                        </div>
+                        <button type="button" class="review-close" aria-label="Close review"
+                                onclick={handleCloseReview}>×</button>
+                    </div>
+                    <div class="review-grid">
+                        <template for:each={reviewDetails} for:item="detail">
+                            <div class="review-item" key={detail.label}>
+                                <span>{detail.label}</span>
+                                <strong>{detail.value}</strong>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="review-next">
+                        <strong>What happens next</strong>
+                        <p>We’ll confirm availability, any fees, and the effective date. You can follow progress under Track My Requests.</p>
+                    </div>
+                    <div class="review-confirm">
+                        <lightning-input
+                            type="checkbox"
+                            label="I confirm the details above are correct."
+                            checked={confirmation}
+                            onchange={handleConfirmationChange}>
+                        </lightning-input>
+                    </div>
+                    <div class="review-actions">
+                        <button type="button" class="ghost-btn" onclick={handleCloseReview}>Back to edit</button>
+                        <button type="button" class="submit-btn" onclick={handleSubmit}
+                                disabled={reviewSubmitDisabled} aria-busy={isSubmitting}>
+                            <template lwc:if={isSubmitting}>Submitting…</template>
+                            <template lwc:else>Submit request</template>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
     </div>
 </template>

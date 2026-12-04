@@ -38,6 +38,7 @@ public with sharing class PortalCatalogPricingService {
     public class CommitmentView {
         @AuraEnabled public String code { get; set; }
         @AuraEnabled public String label { get; set; }
+        @AuraEnabled public Decimal monthlyTotal { get; set; }
     }
 
     public class PriceView {
@@ -135,8 +136,52 @@ public with sharing class PortalCatalogPricingService {
                 commitmentCode,
                 context.segment
             );
+            for (CommitmentView option : result.commitments) {
+                if (option.code == result.price.commitmentCode) {
+                    option.monthlyTotal = result.price.monthlyTotal;
+                } else {
+                    option.monthlyTotal = commitmentMonthlyTotal(
+                        selectedPlan,
+                        selectedDevice,
+                        option.code,
+                        context.segment
+                    );
+                }
+            }
         }
         return result;
+    }
+
+    private static Decimal commitmentMonthlyTotal(
+        PlanView plan,
+        DeviceView device,
+        String commitmentCode,
+        String segment
+    ) {
+        if (!isPlanOfferedForCommitment(plan, commitmentCode)) {
+            return null;
+        }
+        return buildPrice(plan, device, commitmentCode, segment).monthlyTotal;
+    }
+
+    private static Boolean isPlanOfferedForCommitment(
+        PlanView plan,
+        String commitmentCode
+    ) {
+        List<String> offerTypes = String.isBlank(plan.planType)
+            ? OFFER_TYPES
+            : new List<String>{ plan.planType };
+        for (String offerType : offerTypes) {
+            for (
+                CatalogQueryService.ProductView view :
+                CatalogQueryService.getPlans(offerType, commitmentCode)
+            ) {
+                if (view.productId == plan.productId) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static PriceView buildPrice(

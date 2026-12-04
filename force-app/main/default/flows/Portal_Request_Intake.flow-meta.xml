@@ -252,6 +252,48 @@
       </connector>
     </rules>
     <rules>
+      <name>PlanChange_Valid</name>
+      <conditionLogic>and</conditionLogic>
+      <conditions>
+        <leftValueReference>portalConfirmation</leftValueReference>
+        <operator>EqualTo</operator>
+        <rightValue>
+          <booleanValue>true</booleanValue>
+        </rightValue>
+      </conditions>
+      <conditions>
+        <leftValueReference>portalRequestType</leftValueReference>
+        <operator>EqualTo</operator>
+        <rightValue>
+          <stringValue>PlanChange</stringValue>
+        </rightValue>
+      </conditions>
+      <conditions>
+        <leftValueReference>portalSubscriptionId</leftValueReference>
+        <operator>IsNull</operator>
+        <rightValue>
+          <booleanValue>false</booleanValue>
+        </rightValue>
+      </conditions>
+      <conditions>
+        <leftValueReference>portalSelectedProduct</leftValueReference>
+        <operator>IsNull</operator>
+        <rightValue>
+          <booleanValue>false</booleanValue>
+        </rightValue>
+      </conditions>
+      <conditions>
+        <leftValueReference>portalCommitmentCode</leftValueReference>
+        <operator>IsNull</operator>
+        <rightValue>
+          <booleanValue>false</booleanValue>
+        </rightValue>
+      </conditions>
+      <connector>
+        <targetReference>Create_Request</targetReference>
+      </connector>
+    </rules>
+    <rules>
       <name>Other_Valid</name>
       <conditionLogic>and</conditionLogic>
       <conditions>
@@ -269,6 +311,13 @@
         </rightValue>
       </conditions>
       <conditions>
+        <leftValueReference>portalRequestType</leftValueReference>
+        <operator>NotEqualTo</operator>
+        <rightValue>
+          <stringValue>PlanChange</stringValue>
+        </rightValue>
+      </conditions>
+      <conditions>
         <leftValueReference>portalSubscriptionId</leftValueReference>
         <operator>IsNull</operator>
         <rightValue>
@@ -280,7 +329,7 @@
       </connector>
     </rules>
   </decisions>
-  <description>E7 portal intake. Uses the shared lifecycle intake with Channel = Portal, derives AccountId and ContactId server-side from the logged-in portal user, honours Portal_Requests_Enabled__c, and renders the form with a Flow-screen LWC. New subscriptions use a read-only server pricing facade; all stored prices are recomputed by PricingService at write time.</description>
+  <description>E7 portal intake. Uses the shared lifecycle intake with Channel = Portal, derives AccountId and ContactId server-side from the logged-in portal user, honours Portal_Requests_Enabled__c, and renders the form with a Flow-screen LWC. New subscriptions and plan changes use a read-only server pricing facade; all stored prices are recomputed by PricingService at write time.</description>
   <interviewLabel>Portal Request Intake {!$Flow.CurrentDateTime}</interviewLabel>
   <label>Portal Request Intake</label>
   <processMetadataValues>
@@ -362,12 +411,32 @@
     <allowFinish>true</allowFinish>
     <allowPause>false</allowPause>
     <fields>
-      <name>Disabled_Message</name>
-      <fieldText>Portal requests are temporarily disabled. No request or Case was created. Contact operations if you need assistance.</fieldText>
-      <fieldType>DisplayText</fieldType>
+      <name>Disabled_Feedback</name>
+      <fieldText>Portal requests unavailable</fieldText>
+      <fieldType>ComponentInstance</fieldType>
+      <extensionName>c:portalRequestFeedback</extensionName>
+      <inputParameters>
+        <name>variant</name>
+        <value>
+          <stringValue>disabled</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>title</name>
+        <value>
+          <stringValue>Portal Requests Unavailable</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>message</name>
+        <value>
+          <stringValue>Portal requests are temporarily disabled. No request or Case was created. Contact operations if you need assistance.</stringValue>
+        </value>
+      </inputParameters>
+      <isVisible>true</isVisible>
     </fields>
-    <showFooter>true</showFooter>
-    <showHeader>true</showHeader>
+    <showFooter>false</showFooter>
+    <showHeader>false</showHeader>
   </screens>
   <screens>
     <name>Screen_No_Customer</name>
@@ -378,12 +447,32 @@
     <allowFinish>true</allowFinish>
     <allowPause>false</allowPause>
     <fields>
-      <name>No_Customer_Message</name>
-      <fieldText>Your login is not linked to a customer contact. Ask operations to link your portal user before submitting a request.</fieldText>
-      <fieldType>DisplayText</fieldType>
+      <name>No_Customer_Feedback</name>
+      <fieldText>Customer not linked</fieldText>
+      <fieldType>ComponentInstance</fieldType>
+      <extensionName>c:portalRequestFeedback</extensionName>
+      <inputParameters>
+        <name>variant</name>
+        <value>
+          <stringValue>noCustomer</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>title</name>
+        <value>
+          <stringValue>Customer Not Linked</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>message</name>
+        <value>
+          <stringValue>Your login is not linked to a customer contact. Ask operations to link your portal user before submitting a request.</stringValue>
+        </value>
+      </inputParameters>
+      <isVisible>true</isVisible>
     </fields>
-    <showFooter>true</showFooter>
-    <showHeader>true</showHeader>
+    <showFooter>false</showFooter>
+    <showHeader>false</showHeader>
   </screens>
   <screens>
     <name>Screen_Intake</name>
@@ -511,12 +600,44 @@
     <allowFinish>true</allowFinish>
     <allowPause>false</allowPause>
     <fields>
-      <name>Success_Message</name>
-      <fieldText>Thanks — your request has been received. Our team will review it and contact you if we need anything else. You can follow progress under Track My Requests. No payment has been taken today.</fieldText>
-      <fieldType>DisplayText</fieldType>
+      <name>Success_View</name>
+      <fieldText>Request received</fieldText>
+      <fieldType>ComponentInstance</fieldType>
+      <extensionName>c:portalRequestSuccess</extensionName>
+      <inputParameters>
+        <name>requestType</name>
+        <value>
+          <elementReference>portalRequestType</elementReference>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>requestId</name>
+        <value>
+          <elementReference>Create_Request.requestId</elementReference>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>requestNumber</name>
+        <value>
+          <elementReference>Create_Request.requestNumber</elementReference>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>status</name>
+        <value>
+          <elementReference>Create_Request.status</elementReference>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>contactName</name>
+        <value>
+          <elementReference>Get_Customer_Contact.Name</elementReference>
+        </value>
+      </inputParameters>
+      <isVisible>true</isVisible>
     </fields>
-    <showFooter>true</showFooter>
-    <showHeader>true</showHeader>
+    <showFooter>false</showFooter>
+    <showHeader>false</showHeader>
   </screens>
   <screens>
     <name>Screen_Failed</name>
@@ -527,17 +648,44 @@
     <allowFinish>true</allowFinish>
     <allowPause>false</allowPause>
     <fields>
-      <name>Failed_Message</name>
-      <fieldText>{!Create_Request.message}</fieldText>
-      <fieldType>DisplayText</fieldType>
+      <name>Failed_Feedback</name>
+      <fieldText>Request not submitted</fieldText>
+      <fieldType>ComponentInstance</fieldType>
+      <extensionName>c:portalRequestFeedback</extensionName>
+      <inputParameters>
+        <name>variant</name>
+        <value>
+          <stringValue>failed</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>title</name>
+        <value>
+          <stringValue>Request Not Submitted</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>message</name>
+        <value>
+          <stringValue>Check your details and try again. Nothing has been submitted.</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>detail</name>
+        <value>
+          <elementReference>Create_Request.message</elementReference>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>contactName</name>
+        <value>
+          <elementReference>Get_Customer_Contact.Name</elementReference>
+        </value>
+      </inputParameters>
+      <isVisible>true</isVisible>
     </fields>
-    <fields>
-      <name>Failed_Guidance</name>
-      <fieldText>Check your details and try again. Nothing has been submitted.</fieldText>
-      <fieldType>DisplayText</fieldType>
-    </fields>
-    <showFooter>true</showFooter>
-    <showHeader>true</showHeader>
+    <showFooter>false</showFooter>
+    <showHeader>false</showHeader>
   </screens>
   <screens>
     <name>Screen_Error</name>
@@ -548,12 +696,38 @@
     <allowFinish>true</allowFinish>
     <allowPause>false</allowPause>
     <fields>
-      <name>Error_Message</name>
-      <fieldText>We couldn’t complete your request. Nothing has been submitted. Please try again.</fieldText>
-      <fieldType>DisplayText</fieldType>
+      <name>Error_Feedback</name>
+      <fieldText>Something went wrong</fieldText>
+      <fieldType>ComponentInstance</fieldType>
+      <extensionName>c:portalRequestFeedback</extensionName>
+      <inputParameters>
+        <name>variant</name>
+        <value>
+          <stringValue>error</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>title</name>
+        <value>
+          <stringValue>Something Went Wrong</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>message</name>
+        <value>
+          <stringValue>We couldn’t complete your request. Nothing has been submitted. Please try again.</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>contactName</name>
+        <value>
+          <elementReference>Get_Customer_Contact.Name</elementReference>
+        </value>
+      </inputParameters>
+      <isVisible>true</isVisible>
     </fields>
-    <showFooter>true</showFooter>
-    <showHeader>true</showHeader>
+    <showFooter>false</showFooter>
+    <showHeader>false</showHeader>
   </screens>
   <screens>
     <name>Screen_Validation_Error</name>
@@ -567,12 +741,38 @@
       <targetReference>Screen_Intake</targetReference>
     </connector>
     <fields>
-      <name>Validation_Message</name>
-      <fieldText>Confirm the details and choose a service line for this request. Nothing has been submitted.</fieldText>
-      <fieldType>DisplayText</fieldType>
+      <name>Validation_Feedback</name>
+      <fieldText>Check your request</fieldText>
+      <fieldType>ComponentInstance</fieldType>
+      <extensionName>c:portalRequestFeedback</extensionName>
+      <inputParameters>
+        <name>variant</name>
+        <value>
+          <stringValue>validation</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>title</name>
+        <value>
+          <stringValue>Check Your Request</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>message</name>
+        <value>
+          <stringValue>Confirm the details, choose a service line and, for a plan change, choose the plan you want to move to. Nothing has been submitted.</stringValue>
+        </value>
+      </inputParameters>
+      <inputParameters>
+        <name>contactName</name>
+        <value>
+          <elementReference>Get_Customer_Contact.Name</elementReference>
+        </value>
+      </inputParameters>
+      <isVisible>true</isVisible>
     </fields>
-    <showFooter>true</showFooter>
-    <showHeader>true</showHeader>
+    <showFooter>false</showFooter>
+    <showHeader>false</showHeader>
   </screens>
   <start>
     <locationX>50</locationX>

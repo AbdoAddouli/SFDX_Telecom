@@ -18,6 +18,7 @@ public with sharing class PlanChangeRepository {
                     Subscription__c,
                     Impacted_Engagement__c,
                     Fee_Breakdown__c,
+                    Quoted_Monthly_Amount__c,
                     Resolution_Summary__c
                 FROM Customer_Request__c
                 WHERE Id IN :requestIds

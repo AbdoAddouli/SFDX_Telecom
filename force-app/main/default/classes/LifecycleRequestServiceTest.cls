@@ -21,12 +21,14 @@ private class LifecycleRequestServiceTest {
         System.assertNotEquals(null, output.caseId);
         System.assertEquals('Awaiting_Approval', output.status);
         System.assertEquals(35.99, output.fee);
+        System.assertNotEquals(null, output.requestNumber);
 
         Customer_Request__c request = [
-            SELECT Id, Case__c, Impacted_Engagement__c, Calculated_Fee__c, Status__c
+            SELECT Id, Name, Case__c, Impacted_Engagement__c, Calculated_Fee__c, Status__c
             FROM Customer_Request__c
             WHERE Id = :output.requestId
         ];
+        System.assertEquals(request.Name, output.requestNumber);
         System.assertEquals(output.caseId, request.Case__c);
         System.assertEquals(fixture.engagement.Id, request.Impacted_Engagement__c);
         System.assertEquals(35.99, request.Calculated_Fee__c);
@@ -41,7 +43,7 @@ private class LifecycleRequestServiceTest {
 
         Test.startTest();
         LifecycleRequestService.RequestOutput output = create(
-            input('PlanChange', fixture, 'Advisor', false, null)
+            input('Suspension', fixture, 'Advisor', false, null)
         );
         Test.stopTest();
 
@@ -56,6 +58,98 @@ private class LifecycleRequestServiceTest {
         ];
         System.assertNotEquals(null, request.Approved_By__c);
         System.assertNotEquals(null, request.Approved_On__c);
+    }
+
+    @IsTest
+    static void planChangeRequiresSelectedPlan() {
+        Fixture fixture = createFixture(0, 24);
+        LifecycleRequestService.RequestInput input =
+            input('PlanChange', fixture, 'Portal', false, null);
+        input.requestedProduct = '';
+        input.deviceProduct = '';
+        input.commitmentOption = '';
+
+        Test.startTest();
+        LifecycleRequestService.RequestOutput output = create(input);
+        Test.stopTest();
+
+        System.assertEquals(false, output.success);
+        System.assert(
+            output.message.toLowerCase().contains('plan'),
+            output.message
+        );
+        System.assertEquals(0, [SELECT COUNT() FROM Customer_Request__c]);
+    }
+
+    @IsTest
+    static void planChangeStoresSelectedPlanAndServerQuote() {
+        Fixture fixture = createFixture(0, 24);
+
+        Pricebook2 pricebook = new Pricebook2(
+            Name = 'Lifecycle Plan Change Test Pricebook',
+            IsActive = true
+        );
+        insert pricebook;
+        Product2 plan = new Product2(
+            Name = 'Lifecycle Plan Change Plan',
+            Family = 'TELCO_MOBILE',
+            Plan_Type__c = 'Mobile',
+            Data_GB__c = 20,
+            Recurring__c = true,
+            Requires_Commitment__c = false,
+            IsActive = true,
+            Is_Active__c = true,
+            ATS_Product_Code__c = 'LIFECYCLE_PLAN_CHANGE_TEST'
+        );
+        insert plan;
+        Id standardPricebookId = Test.getStandardPricebookId();
+        insert new List<PricebookEntry>{
+            new PricebookEntry(
+                Pricebook2Id = standardPricebookId,
+                Product2Id = plan.Id,
+                UnitPrice = 24.99,
+                IsActive = true,
+                UseStandardPrice = false
+            ),
+            new PricebookEntry(
+                Pricebook2Id = pricebook.Id,
+                Product2Id = plan.Id,
+                UnitPrice = 24.99,
+                IsActive = true,
+                UseStandardPrice = false
+            )
+        };
+
+        LifecycleRequestService.RequestInput input =
+            input('PlanChange', fixture, 'Portal', false, null);
+        input.requestedProduct = plan.Id;
+        input.commitmentOption = 'COMMIT12';
+
+        Test.startTest();
+        LifecycleRequestService.RequestOutput output = create(input);
+        Test.stopTest();
+
+        System.assertEquals(true, output.success, output.message);
+        Customer_Request__c request = [
+            SELECT Requested_Product__c, Commitment_Option_Code__c,
+                Quoted_Monthly_Amount__c, Price_Breakdown__c
+            FROM Customer_Request__c
+            WHERE Id = :output.requestId
+        ];
+        Decimal expected = PricingService.price(
+            plan.Id,
+            'COMMIT12',
+            fixture.account.Segment__c,
+            Date.today(),
+            new Set<String>()
+        ).finalPrice;
+        System.assertEquals(plan.Id, request.Requested_Product__c);
+        System.assertEquals('COMMIT12', request.Commitment_Option_Code__c);
+        System.assertEquals(expected, request.Quoted_Monthly_Amount__c);
+        System.assert(
+            request.Price_Breakdown__c.contains('Server-computed'),
+            'Stored breakdown should be server-generated.'
+        );
     }
 
     @IsTest
@@ -95,6 +189,58 @@ private class LifecycleRequestServiceTest {
 
         System.assertEquals(false, output.success);
         System.assert(output.message.contains('Goodwill justification'));
+        System.assertEquals(0, [SELECT COUNT() FROM Customer_Request__c]);
+    }
+
+    @IsTest
+    static void cancellationRequiresAValidPicklistReason() {
+        Fixture fixture = createFixture(-18, 6);
+        LifecycleRequestService.RequestInput input =
+            input('Cancellation', fixture, 'Portal', false, null);
+        input.cancellationReason = 'Moving soon';
+
+        Test.startTest();
+        LifecycleRequestService.RequestOutput output = create(input);
+        Test.stopTest();
+
+        System.assertEquals(false, output.success);
+        System.assert(output.message.contains('valid cancellation reason'));
+        System.assertEquals(0, [SELECT COUNT() FROM Customer_Request__c]);
+    }
+
+    @IsTest
+    static void cancellationReasonAcceptsCaseAndWhitespaceVariants() {
+        Fixture fixture = createFixture(-18, 6);
+        LifecycleRequestService.RequestInput input =
+            input('Cancellation', fixture, 'Portal', false, null);
+        input.cancellationReason = ' service_quality ';
+
+        Test.startTest();
+        LifecycleRequestService.RequestOutput output = create(input);
+        Test.stopTest();
+
+        System.assertEquals(true, output.success, output.message);
+        Customer_Request__c request = [
+            SELECT Cancellation_Reason__c
+            FROM Customer_Request__c
+            WHERE Id = :output.requestId
+        ];
+        System.assertEquals('Service_Quality', request.Cancellation_Reason__c);
+    }
+
+    @IsTest
+    static void cancellationRejectsDatesInsideTheNoticePeriod() {
+        Fixture fixture = createFixture(-18, 6);
+        LifecycleRequestService.RequestInput input =
+            input('Cancellation', fixture, 'Portal', false, null);
+        input.cancellationEffectiveDate = Date.today().addDays(29);
+
+        Test.startTest();
+        LifecycleRequestService.RequestOutput output = create(input);
+        Test.stopTest();
+
+        System.assertEquals(false, output.success);
+        System.assert(output.message.contains('at least 30 days'));
         System.assertEquals(0, [SELECT COUNT() FROM Customer_Request__c]);
     }
 

@@ -106,18 +106,20 @@ private class PlanChangeServiceTest {
         intakeInput.contactId = fixture.contact.Id;
         intakeInput.subscriptionId = fixture.subscription.Id;
         intakeInput.channel = 'Advisor';
+        intakeInput.requestedProduct = fixture.targetProduct.Id;
         Id requestId = LifecycleRequestService.createRequests(
             new List<LifecycleRequestService.RequestInput>{ intakeInput }
         )[0].requestId;
 
         Customer_Request__c request = [
-            SELECT Id, Status__c, Requested_Product__c, Fee_Breakdown__c
+            SELECT Id, Status__c, Requested_Product__c, Fee_Breakdown__c,
+                Quoted_Monthly_Amount__c
             FROM Customer_Request__c
             WHERE Id = :requestId
         ];
         request.Status__c = 'Approved';
         request.Requested_Product__c = fixture.targetProduct.Id;
-        request.Fee_Breakdown__c = 'New monthly amount: 59.99';
+        request.Quoted_Monthly_Amount__c = 59.99;
         update request;
 
         PlanChangeService.ApprovalInput approval = new PlanChangeService.ApprovalInput();
@@ -144,6 +146,12 @@ private class PlanChangeServiceTest {
                 WHERE Parent_Subscription__c = :fixture.subscription.Id
             ]
         );
+        Subscription__c newLine = [
+            SELECT Monthly_Amount__c
+            FROM Subscription__c
+            WHERE Parent_Subscription__c = :fixture.subscription.Id
+        ];
+        System.assertEquals(59.99, newLine.Monthly_Amount__c);
     }
 
     private static PlanChangeService.PlanChangeInput input(Fixture fixture) {

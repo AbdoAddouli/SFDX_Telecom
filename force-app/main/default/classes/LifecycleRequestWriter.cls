@@ -29,12 +29,10 @@ public with sharing class LifecycleRequestWriter {
                 item.caseRecord.Request_Link__c = item.request.Id;
                 casesToLink.add(item.caseRecord);
             }
-            if (item.engagement != null) {
-                if (item.input.goodwillWaiver == true) {
-                    item.engagement.Goodwill_Waiver__c = true;
-                    item.engagement.Goodwill_Justification__c =
-                        item.input.goodwillJustification;
-                }
+            if (item.engagement != null && item.input.goodwillWaiver == true) {
+                item.engagement.Goodwill_Waiver__c = true;
+                item.engagement.Goodwill_Justification__c =
+                    item.input.goodwillJustification;
                 engagements.add(item.engagement);
             }
         }

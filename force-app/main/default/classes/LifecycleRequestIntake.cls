@@ -64,8 +64,21 @@ public with sharing class LifecycleRequestIntake {
                 LifecycleRequestBuilder.prepare(item, threshold, today);
             }
             LifecycleRequestWriter.write(items);
+            List<Id> requestIds = new List<Id>();
+            for (LifecycleRequestItem item : items) {
+                requestIds.add(item.request.Id);
+            }
+            Map<Id, String> requestNumbers = new Map<Id, String>();
+            for (Customer_Request__c request : [
+                SELECT Id, Name
+                FROM Customer_Request__c
+                WHERE Id IN :requestIds
+            ]) {
+                requestNumbers.put(request.Id, request.Name);
+            }
             for (LifecycleRequestItem item : items) {
                 item.output.requestId = item.request.Id;
+                item.output.requestNumber = requestNumbers.get(item.request.Id);
                 item.output.caseId =
                     item.caseRecord == null ? null : item.caseRecord.Id;
                 item.output.fee = item.fee;
@@ -73,10 +86,30 @@ public with sharing class LifecycleRequestIntake {
             }
         } catch (Exception exceptionRecord) {
             Database.rollback(savepoint);
+            System.debug(
+                LoggingLevel.ERROR,
+                'Lifecycle request creation failed: ' +
+                    exceptionRecord.getTypeName() + ' - ' +
+                    exceptionRecord.getMessage() + '\n' +
+                    exceptionRecord.getStackTraceString()
+            );
+            String userMessage = 'The request could not be created. Review the entries and retry.';
+            if (exceptionRecord instanceof DmlException) {
+                DmlException dmle = (DmlException) exceptionRecord;
+                if (dmle.getNumDml() > 0) {
+                    String msg = dmle.getDmlMessage(0);
+                    if (String.isNotBlank(msg)) {
+                        userMessage = msg;
+                    }
+                } else if (String.isNotBlank(dmle.getMessage())) {
+                    userMessage = dmle.getMessage();
+                }
+            } else if (String.isNotBlank(exceptionRecord.getMessage())) {
+                // Some validation errors surface as plain Exceptions
+                userMessage = exceptionRecord.getMessage();
+            }
             for (LifecycleRequestService.RequestOutput output : outputs) {
-                output.failed(
-                    'The request could not be created. Review the entries and retry.'
-                );
+                output.failed(userMessage);
             }
         }
         return outputs;

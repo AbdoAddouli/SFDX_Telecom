@@ -92,6 +92,11 @@ private class PortalCatalogPricingServiceTest {
         System.assert(!result.plans.isEmpty(), 'Portal plans should be returned.');
         System.assert(!result.devices.isEmpty(), 'Portal devices should be returned.');
         System.assertEquals(3, result.commitments.size(), 'Three commitments should be offered.');
+        System.assertEquals(
+            100.00,
+            commitmentByCode(result.commitments, 'NOCOMMIT').monthlyTotal,
+            'The portal should quote the selected plan for each commitment option.'
+        );
         System.assertEquals(UserInfo.getDefaultCurrency(), result.currencyCode, 'Currency should come from the org.');
         System.assertNotEquals(null, result.price, 'Selected plan should be priced.');
         System.assertEquals(mobile.Id, result.price.productId);
@@ -138,6 +143,15 @@ private class PortalCatalogPricingServiceTest {
             'COMMIT12',
             withCommitment.price.commitmentCode,
             'Normalized commitment should be echoed by the server.'
+        );
+        System.assert(
+            commitmentByCode(withCommitment.commitments, 'COMMIT12').monthlyTotal > 0,
+            'The selected commitment should show its monthly total.'
+        );
+        System.assertEquals(
+            null,
+            commitmentByCode(withCommitment.commitments, 'NOCOMMIT').monthlyTotal,
+            'A commitment-only plan must not show a no-commitment price.'
         );
     }
 
@@ -233,6 +247,18 @@ private class PortalCatalogPricingServiceTest {
             );
         }
         Test.stopTest();
+    }
+
+    private static PortalCatalogPricingService.CommitmentView commitmentByCode(
+        List<PortalCatalogPricingService.CommitmentView> commitments,
+        String code
+    ) {
+        for (PortalCatalogPricingService.CommitmentView option : commitments) {
+            if (option.code == code) {
+                return option;
+            }
+        }
+        return null;
     }
 
     private static PricebookEntry entry(

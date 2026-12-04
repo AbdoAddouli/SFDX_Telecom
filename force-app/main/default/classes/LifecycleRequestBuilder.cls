@@ -31,7 +31,8 @@ public with sharing class LifecycleRequestBuilder {
         Decimal quotedMonthlyAmount;
         String commitmentCode;
         String priceBreakdown;
-        if (input.requestType == LifecycleRequestPolicy.TYPE_NEW_SUBSCRIPTION
+        if ((input.requestType == LifecycleRequestPolicy.TYPE_NEW_SUBSCRIPTION
+                || input.requestType == LifecycleRequestPolicy.TYPE_PLAN_CHANGE)
             && String.isNotBlank(input.requestedProduct)) {
             commitmentCode = PricingScope.normalizeCommitment(
                 input.commitmentOption
@@ -52,6 +53,13 @@ public with sharing class LifecycleRequestBuilder {
         }
 
         String status = resolveStatus(input, fee, threshold);
+        // Guardrail: org validation rule blocks Approved/Awaiting when Cancellation date is < 30 days.
+        if (input.requestType == 'Cancellation'
+            && input.cancellationEffectiveDate != null
+            && input.cancellationEffectiveDate < CancellationPolicy.earliestEffectiveDate(today)
+            && status != LifecycleRequestPolicy.STATUS_AWAITING) {
+            status = LifecycleRequestPolicy.STATUS_AWAITING;
+        }
         Id approvedBy;
         Datetime approvedOn;
         if (status == LifecycleRequestPolicy.STATUS_APPROVED) {
@@ -66,7 +74,9 @@ public with sharing class LifecycleRequestBuilder {
             Impacted_Engagement__c = item.engagement == null ? null : item.engagement.Id,
             Request_Type__c = input.requestType,
             Channel__c = input.channel,
-            Requested_Product__c = input.requestedProduct,
+            // Flow String variables arrive as '' when no plan is selected.
+            // Never assign a raw String to a Lookup (Id) field.
+            Requested_Product__c = parseProductId(input.requestedProduct),
             Commitment_Option_Code__c = commitmentCode,
             Quoted_Monthly_Amount__c = quotedMonthlyAmount,
             Price_Breakdown__c = priceBreakdown == null

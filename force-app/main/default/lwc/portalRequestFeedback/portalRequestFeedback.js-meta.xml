@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Portal Request Feedback</masterLabel>
+    <description>Themed validation, failure and availability screen for the authenticated portal request flow.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="variant" type="String" label="Variant" role="inputOnly" />
+            <property name="title" type="String" label="Title" role="inputOnly" />
+            <property name="message" type="String" label="Message" role="inputOnly" />
+            <property name="detail" type="String" label="Detail" role="inputOnly" />
+            <property name="contactName" type="String" label="Contact Name" role="inputOnly" />
+            <property name="homeUrl" type="String" label="Home URL" role="inputOnly" />
+            <property name="subscriptionsUrl" type="String" label="Subscriptions URL" role="inputOnly" />
+            <property name="requestsUrl" type="String" label="Requests URL" role="inputOnly" />
+            <property name="submitUrl" type="String" label="Submit URL" role="inputOnly" />
+            <property name="logoutUrl" type="String" label="Logout URL" role="inputOnly" />
+            <property name="logoUrl" type="String" label="Logo URL" role="inputOnly" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

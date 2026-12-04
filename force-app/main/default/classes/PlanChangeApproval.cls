@@ -68,9 +68,12 @@ public with sharing class PlanChangeApproval {
                 continue;
             }
 
-            Decimal quotedAmount = PlanChangeValidator.parseQuotedAmount(
-                request.Fee_Breakdown__c
-            );
+            Decimal quotedAmount = request.Quoted_Monthly_Amount__c;
+            if (quotedAmount == null) {
+                quotedAmount = PlanChangeValidator.parseQuotedAmount(
+                    request.Fee_Breakdown__c
+                );
+            }
             if (request.Status__c != PlanChangePolicy.STATUS_APPROVED
                 || quotedAmount == null
                 || request.Requested_Product__c == null) {

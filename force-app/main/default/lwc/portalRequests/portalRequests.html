@@ -57,9 +57,9 @@
                         </thead>
                         <tbody>
                             <template lwc:if={hasRows}>
-                                <tr for:each={rows} for:item="row" key={row.id} class="clickable"
-                                    tabindex="0" aria-label={row.title} onclick={handleSelect}
-                                    onkeydown={handleRowKey} data-id={row.id}>
+                                <tr for:each={rows} for:item="row" key={row.id} class={row.rowClass}
+                                    tabindex="0" aria-label={row.title} aria-current={row.ariaCurrent}
+                                    onclick={handleSelect} onkeydown={handleRowKey} data-id={row.id}>
                                     <td data-label="Request"><strong>{row.number}</strong></td>
                                     <td data-label="Type">{row.typeLabel}</td>
                                     <td data-label="Submitted">{row.submitted}</td>
@@ -81,6 +81,9 @@
                         <div>
                             <span class="section-kicker">Request details</span>
                             <h2>{selected.title}</h2>
+                            <template lwc:if={showDeepLinkNote}>
+                                <span class="linked-note">Showing the request you just submitted</span>
+                            </template>
                         </div>
                         <span class={selected.chipClass}>{selected.statusLabel}</span>
                     </div>

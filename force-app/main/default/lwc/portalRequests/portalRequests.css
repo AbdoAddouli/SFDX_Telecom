@@ -360,6 +360,19 @@ tbody tr.clickable:focus td {
     background: #fffaf5;
 }
 
+tbody tr.clickable.row-selected td {
+    background: #fff3e8;
+}
+
+tbody tr.clickable.row-selected td:first-child {
+    box-shadow: inset 3px 0 0 var(--orange);
+}
+
+tbody tr.clickable.row-selected:hover td,
+tbody tr.clickable.row-selected:focus td {
+    background: #ffeeda;
+}
+
 .fee-value {
     color: var(--ink-soft);
     font-weight: 650;
@@ -387,11 +400,27 @@ tbody tr.clickable:focus td {
 
 .detail {
     padding: 24px;
+    scroll-margin-top: 96px;
     animation: rise 520ms 100ms ease both;
 }
 
 .detail-head .chip {
     margin-bottom: 2px;
+}
+
+.linked-note {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    margin-top: 8px;
+    padding: 0 10px;
+    border: 1px solid #f0d7bf;
+    border-radius: 999px;
+    color: var(--orange-dark);
+    background: #fff8ef;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.02em;
 }
 
 .quote {

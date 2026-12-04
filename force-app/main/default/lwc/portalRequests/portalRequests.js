@@ -1,4 +1,5 @@
-import { LightningElement, api } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
+import { CurrentPageReference } from 'lightning/navigation';
 import CMS_LOGO_URL from '@salesforce/label/c.Allo_Portal_LogoUrl';
 import LOGO_FALLBACK from '@salesforce/resourceUrl/alloLogo';
 
@@ -79,6 +80,53 @@ export default class PortalRequests extends LightningElement {
     }
 
     selectedId;
+    deepLinkId = '';
+    deepLinkScrolled = false;
+
+    @wire(CurrentPageReference)
+    wiredPageReference(pageReference) {
+        if (!pageReference) {
+            return;
+        }
+        const state = pageReference.state || {};
+        this.applyDeepLink(state.requestId || state.c__requestId || '');
+    }
+
+    connectedCallback() {
+        this.applyDeepLink(readQueryParam('requestId'));
+    }
+
+    applyDeepLink(requestId) {
+        const value = (requestId || '').trim();
+        if (!value) {
+            return;
+        }
+        this.deepLinkId = value;
+        if (!this.selectedId) {
+            this.selectedId = value;
+        }
+    }
+
+    renderedCallback() {
+        if (this.deepLinkScrolled || !this.deepLinkId) {
+            return;
+        }
+        if (!this.rows.some((row) => row.id === this.deepLinkId)) {
+            return;
+        }
+        const detail = this.template.querySelector('.detail');
+        if (!detail) {
+            return;
+        }
+        this.deepLinkScrolled = true;
+        if (typeof detail.scrollIntoView === 'function') {
+            detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    get showDeepLinkNote() {
+        return Boolean(this.deepLinkId && this.selected && this.selected.id === this.deepLinkId);
+    }
 
     get rows() {
         const names = new Map();
@@ -111,7 +159,9 @@ export default class PortalRequests extends LightningElement {
                     hasQuote,
                     quoteAmountLabel: hasQuote ? formatCurrency(quoteAmount, this.currencyCode) : '',
                     commitmentLabel: hasQuote ? commitmentLabel(commitmentCode) : '',
-                    title: `${REQUEST_TYPE_LABELS[type] || type || 'Request'}${subscriptionName ? ' · ' + subscriptionName : ''}`
+                    title: `${REQUEST_TYPE_LABELS[type] || type || 'Request'}${subscriptionName ? ' · ' + subscriptionName : ''}`,
+                    rowClass: `clickable${this.selectedId === id ? ' row-selected' : ''}`,
+                    ariaCurrent: this.selectedId === id ? 'true' : null
                 };
             })
             .sort((a, b) => (toDate(field(this.requestById(b.id), 'CreatedDate')) || 0) - (toDate(field(this.requestById(a.id), 'CreatedDate')) || 0));
@@ -164,6 +214,17 @@ export default class PortalRequests extends LightningElement {
             event.preventDefault();
             this.handleSelect(event);
         }
+    }
+}
+
+function readQueryParam(name) {
+    try {
+        if (typeof window === 'undefined' || !window.location) {
+            return '';
+        }
+        return new URLSearchParams(window.location.search).get(name) || '';
+    } catch (error) {
+        return '';
     }
 }
 

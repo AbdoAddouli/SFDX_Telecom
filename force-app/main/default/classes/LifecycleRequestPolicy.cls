@@ -4,6 +4,7 @@
 public with sharing class LifecycleRequestPolicy {
     public static final String TYPE_INFO = 'Info';
     public static final String TYPE_NEW_SUBSCRIPTION = 'NewSubscription';
+    public static final String TYPE_PLAN_CHANGE = 'PlanChange';
     public static final String TYPE_UNFREEZE = 'Unfreeze';
     public static final String TYPE_RENEWAL = 'Renewal';
     public static final String STATUS_COMPLETED = 'Completed';
@@ -12,7 +13,7 @@ public with sharing class LifecycleRequestPolicy {
 
     public static final Set<String> VALID_TYPES = new Set<String>{
         TYPE_NEW_SUBSCRIPTION,
-        'PlanChange',
+        TYPE_PLAN_CHANGE,
         'Cancellation',
         'EquipmentSwap',
         'Suspension',
