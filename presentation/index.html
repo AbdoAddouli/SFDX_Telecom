@@ -615,15 +615,15 @@
             <div class="gap-card-head">
               <span class="gap-tag next">Next</span>
               <span class="gap-effort" title="Estimated effort">L</span>
-              <h3>Agentforce: from design to a working agent</h3>
+              <h3>Agentforce: finish the internal agent and add the portal agent</h3>
             </div>
-            <p class="gap-why">The internal "Allo Internal Agent" strategy, topics and prompts were designed in discussion, but no Agentforce metadata, topics, actions or org configuration has been built.</p>
+            <p class="gap-why">The internal <b>Allo Internal Agent</b> now exists in the repo (<code>AiAuthoringBundle</code>: <code>Allo_internal_agent_1</code>/<code>_2</code>, router + six subagents) and is guidance-only. It has no wired actions, no evaluation tests, and no customer-facing counterpart yet.</p>
             <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
             <div class="gap-fix" hidden>
               <ul>
-                <li>Build the internal agent first (console), then a separate portal agent with its own permissions.</li>
-                <li>Add actions that wrap existing services — never duplicate pricing logic.</li>
-                <li>Test with the advisor persona before exposing anything to customers.</li>
+                <li>Wire read-only actions to existing services (context, status, intake) — never duplicate pricing logic.</li>
+                <li>Add evaluation and preview tests with the advisor persona.</li>
+                <li>Build the portal agent only after the portal user, IDOR/FLS and publish gates are closed.</li>
               </ul>
             </div>
           </article>

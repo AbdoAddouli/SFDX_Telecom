@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows custom permissions for Agentforce Agent : Allo_internal_agent&apos;s agent user : allo_internal_agent@00dbm000014hqqr142310167.ext.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allo_internal_agent955131374 Permissions</label>
+    <license>Einstein Agent</license>
+</PermissionSet>

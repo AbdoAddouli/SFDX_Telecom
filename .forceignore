@@ -1,6 +1,10 @@
 # UC-FND-01 - generated pricing exports are never deployed.
 pricing-export/**
 
+# Agentforce generates these permission sets per org; keep them retrieved but out of deploys.
+force-app/main/default/permissionsets/Allo_internal_agent955131374_Permissions.permissionset-meta.xml
+force-app/main/default/permissionsets/NextGen_1bYbm000000uyntEAA_Permissions.permissionset-meta.xml
+
 # Local scratch - never part of a deploy
 .sf/**
 .localdevserver/**

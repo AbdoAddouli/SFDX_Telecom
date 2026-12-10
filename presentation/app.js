@@ -79,6 +79,7 @@
     ],
     gaps: [
       'This is the honest open-items list from the repo review, not a sales slide. Filter by Gates, Next or Docs, then expand a card for the closing steps.',
+      'The internal Allo Internal Agent is now retrieved into source (AiAuthoringBundle); the remaining agent work is actions, evaluation tests and the portal-facing agent.',
       'Six gates block go-live: publish the portal pages, create a portal user, add IDOR/FLS tests, connect real BSS, build equipment swap, and re-run the full suite.',
       'Docs and hygiene are quick wins: fix the E7 status drift, add DEPLOYMENT/ASSUMPTIONS/LICENSE/CONTRIBUTING/SECURITY, and archive the ~70 root debug JSON files.',
       'Copy open items pastes only the visible backlog as text so it can go straight into a tracker.'

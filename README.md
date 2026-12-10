@@ -37,10 +37,10 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 
 ### Recent notable work (changelog-style)
 
+- **Agentforce — Allo Internal Agent**: retrieved the **employee agent** authored in the dev org into `force-app/main/default/aiAuthoringBundles/` (`Allo_internal_agent_1` and `Allo_internal_agent_2`; router + six subagents, guidance-only, no actions wired). See [`docs/AGENTFORCE.md`](docs/AGENTFORCE.md) for the full inventory, org-specific values and re-retrieval steps.
 - **Allos portal logo**: made the **ALLO** logo larger and consistent across portal LWCs (home, subscriptions, requests, request form, feedback, success, start service, login shell) with responsive tweaks; deployed to the connected dev org.
 - **Portal request experience**: iterative polish including **inline validation** improvements (per commit history, e.g. *“Polish portal request flow and add inline validation”*).
 - **Interactive presentation**: added a **Technical blueprint** slide with generated metadata view (`presentation/technical-data.js`, `presentation/technical.js`), updated navigation/notes/styles, and wired scripts into `presentation/index.html`.
-- **Agentforce (guidance)**: documented options for an **internal** vs **portal** Agentforce agent strategy in project discussions (no org automation in this repo beyond metadata).
 
 - **Gaps & next steps slide**: a filterable backlog (Gates / Next / Docs & hygiene) with expandable closing steps and a **Copy open items** action, so the honest open-items review lives in the deck itself.
 - **GitHub Pages**: the repo root is now a landing page (walkthrough, docs hub, board, team), with the deck and docs served as static paths; portal wireframes moved to `docs/wireframes/`.
@@ -58,6 +58,7 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 | Advisor wizard + quote/activation path | Implemented; continue hardening per `IMPLEMENTATION_PLAN.md` |
 | Lifecycle (cancellation, suspension, portability, renewals, etc.) | In progress across epics; see `IMPLEMENTATION_PLAN.md` and `use-cases/` |
 | Experience Cloud portal (Allos) | Active development: key LWCs and flows present; publish/assignment/test hardening ongoing |
+| Agentforce (internal agent) | **Allo Internal Agent** retrieved into source (`AiAuthoringBundle`); guidance-only, no actions/evaluations yet, generated agent permission sets excluded from deploy |
 | Real BSS callouts / reconciliation | Partial — simulated gateway today; real integration pending credentials/endpoints |
 | CI | GitHub Actions: metadata XML/JSON validation; optional org validation when `SFDX_AUTH_URL` secret is configured |
 
@@ -73,7 +74,8 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 | Flows (`.flow-meta.xml`) | 13 |
 | LWC bundles (`lwc/*`) | 10 |
 | Triggers | 8 |
-| Permission sets | 8 |
+| Permission sets | 10 (8 project + 2 Agentforce-generated, excluded from deploy) |
+| Agent authoring bundles (`aiAuthoringBundles/*`) | 2 |
 
 ---
 
@@ -85,6 +87,7 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 | [`BUSINESS_PROCESS.md`](BUSINESS_PROCESS.md) | Business processes and flows |
 | [`DATA_MODEL.md`](DATA_MODEL.md) | Data model specification |
 | [`TECHNICAL_DOCUMENTATION.md`](TECHNICAL_DOCUMENTATION.md) | Component-level technical reference |
+| [`docs/AGENTFORCE.md`](docs/AGENTFORCE.md) | Allo Internal Agent: design, retrieved files, org-specific values, re-retrieval |
 | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | Phased plan and gates |
 | [`presentation/README.md`](presentation/README.md) | How to run the slide deck |
 | [`use-cases/`](use-cases/) | Use-case catalogue and status |
@@ -137,11 +140,12 @@ For full diagrams and component detail, see [`ARCHITECTURE.md`](ARCHITECTURE.md)
 
 ```text
 force-app/main/default/
+├── aiAuthoringBundles/ Agentforce agents (.agent files)
 ├── classes/          Apex (services, controllers, tests, jobs, …)
 ├── flows/            Record/screen/autolaunched flows
 ├── lwc/              Lightning Web Components (advisor + portal*)
 ├── objects/          Custom objects, fields, metadata types (as in repo)
-├── permissionsets/   Persona permission sets
+├── permissionsets/   Persona permission sets (+ Agentforce-generated sets, not deployed)
 ├── triggers/
 └── …                 layouts, labels, custom metadata, etc.
 
