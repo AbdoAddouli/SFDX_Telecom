@@ -86,10 +86,69 @@
         <p class="footnote">Constraint: no Revenue Cloud Advanced licence in the target org — commercial rules are custom metadata evaluated by Apex.</p>
       </section>
 
-      <!-- 03 BUSINESS PROCESS -->
+      <!-- 03 TECHNICAL BLUEPRINT -->
+      <section class="slide" data-id="technical" data-title="Technical blueprint">
+        <div class="slide-head">
+          <div class="eyebrow">03 · TECHNICAL BLUEPRINT</div>
+          <h1>Every class, every flow, every wire</h1>
+          <p class="lede">Explore the implementation behind the architecture: <b>192 Apex classes</b>, <b>13 Flows</b>, <b>10 LWCs</b> and <b>8 triggers</b>. Click a class to see what it calls and what calls it, then trace a request from the browser to the BSS boundary.</p>
+        </div>
+        <div class="tech-stats" id="techStats"></div>
+        <div class="tech-toolbar" id="techTabs" role="tablist" aria-label="Technical views">
+          <button class="chip on" data-tech-tab="atlas" type="button" role="tab" aria-selected="true">Class atlas</button>
+          <button class="chip" data-tech-tab="flows" type="button" role="tab">Flows</button>
+          <button class="chip" data-tech-tab="lwcs" type="button" role="tab">LWCs</button>
+          <button class="chip" data-tech-tab="paths" type="button" role="tab">Request paths</button>
+        </div>
+
+        <div class="tech-panel" id="techAtlas">
+          <div class="tech-atlas-top">
+            <div class="tech-search-row">
+              <label class="tech-search"><span>Search</span><input id="techSearch" type="search" placeholder="CatalogQueryService, portal, BSS…" autocomplete="off"></label>
+              <label class="tech-select"><span>Domain</span><select id="techDomain"></select></label>
+              <label class="tech-select"><span>Role</span><select id="techRole"></select></label>
+              <label class="tech-check"><input id="techProdOnly" type="checkbox"> Production only</label>
+              <span class="tech-count" id="techCount"></span>
+            </div>
+            <div class="tech-hubs" id="techHubs"></div>
+          </div>
+          <div class="tech-atlas-layout">
+            <div class="tech-class-list" id="techClassList" aria-live="polite"></div>
+            <aside class="tech-class-detail" id="techClassDetail" aria-live="polite"></aside>
+          </div>
+        </div>
+
+        <div class="tech-panel" id="techFlows" hidden>
+          <div class="tech-split">
+            <div class="tech-card-list" id="techFlowList"></div>
+            <aside class="tech-class-detail" id="techFlowDetail" aria-live="polite"></aside>
+          </div>
+          <div class="tech-subhead">
+            <h3>Trigger fan-out</h3>
+            <p>Eight Apex triggers route domain events, CDC changes and platform events into the handlers below.</p>
+          </div>
+          <div class="tech-trigger-strip" id="techTriggers"></div>
+        </div>
+
+        <div class="tech-panel" id="techLwcs" hidden>
+          <div class="tech-split">
+            <div class="tech-card-list tech-card-list-compact" id="techLwcList"></div>
+            <aside class="tech-class-detail" id="techLwcDetail" aria-live="polite"></aside>
+          </div>
+        </div>
+
+        <div class="tech-panel" id="techPaths" hidden>
+          <div class="tech-path-list" id="techPathList"></div>
+          <div class="tech-path-detail" id="techPathDetail" aria-live="polite"></div>
+        </div>
+
+        <p class="footnote">Generated from <code>force-app/main/default</code>. Test classes are included but excluded from runtime dependency edges. Direct edges are shown; the detail panel computes the transitive impact radius.</p>
+      </section>
+
+      <!-- 04 BUSINESS PROCESS -->
       <section class="slide" data-id="business-process" data-title="Business process">
         <div class="slide-head">
-          <div class="eyebrow">03 · BUSINESS PROCESS</div>
+          <div class="eyebrow">04 · BUSINESS PROCESS</div>
           <h1>One value chain, seven controlled hand-offs</h1>
           <p class="lede">Acquire → Qualify → Quote → Order → Activate → Serve → Retain/Offboard. Click a stage to see its actors, rules and records, or play the chain end to end.</p>
         </div>
@@ -402,11 +461,13 @@
 
   <footer class="controls">
     <button id="prevBtn" type="button">← Previous</button>
-    <div class="counter"><span id="slideNow">1</span> / <span id="slideTotal">8</span> <small id="slideName">Executive overview</small></div>
+    <div class="counter"><span id="slideNow">1</span> / <span id="slideTotal">11</span> <small id="slideName">Executive overview</small></div>
     <button id="nextBtn" class="primary" type="button">Next →</button>
     <span class="hint">← → navigate · F present · N notes · T theme</span>
   </footer>
 </div>
+<script src="technical-data.js"></script>
+<script src="technical.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ h1,h2,p{margin:0}
 
 .top{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;background:#fff;border-bottom:3px solid #ff7900}
 .brand{font-weight:700;font-size:18px;color:#ff7900;text-decoration:none;display:flex;align-items:center;min-height:44px}
-.brand-logo{height:44px;width:auto;max-width:200px;object-fit:contain;display:block}
+.brand-logo{height:58px;width:auto;max-width:250px;object-fit:contain;display:block}
 .lang{min-height:44px;padding:0 12px;border:1px solid #252525;border-radius:8px;background:#fff;color:#252525;font-size:14px;cursor:pointer;font-weight:600}
 .lang:hover{background:#fff4e6}
 

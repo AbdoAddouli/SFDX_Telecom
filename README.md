@@ -4,165 +4,170 @@
 
 ### Salesforce Revenue, Catalogue, Subscription & Activation Platform
 
-Deployable Salesforce metadata for a telecom operator's catalogue, server-side pricing, fibre eligibility, five-step subscription wizard, atomic order activation, and BSS integration boundary.
+Deployable Salesforce metadata for a telecom operator’s catalogue, server-side pricing, fibre eligibility, advisor journey, activation, lifecycle flows, and an Experience Cloud **Allos portal** — built to be server-authoritative, auditable, and bulk-safe.
 
 [![Salesforce API](https://img.shields.io/badge/Salesforce%20API-68.0-00A1E0?logo=salesforce&logoColor=white)](https://developer.salesforce.com/)
-[![Apex](https://img.shields.io/badge/Apex-50%20classes-1798c1)](force-app/main/default/classes)
-[![Tests](https://img.shields.io/badge/tests-181%2F181-brightgreen)](force-app/main/default/classes)
+[![Source](https://img.shields.io/badge/source-force--app%2Fmain%2Fdefault-1798c1)](force-app/main/default)
+[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![Metadata](https://img.shields.io/badge/metadata-deployable-blueviolet)](force-app/main/default)
 
 </div>
 
 ---
 
-## Overview
+## What this repo is
 
-**SFDX Telecom** is built around a simple idea: a telecom catalogue and quote-to-activation flow should be **server-authoritative, auditable, deployable, and safe under bulk load**.
-
-The repository contains the deployable Salesforce source for:
-
-- mobile, fibre, and landline plans, devices, and commitment-aware configuration;
-- metadata-driven pricing rules and bundle adjustments;
-- fibre postcode eligibility and speed gating;
-- a five-step advisor subscription wizard with resumable state;
-- quote creation through `OfferBuilderService`;
-- quote-to-order hand-off and atomic order activation;
-- subscription lifecycle validation and MSISDN uniqueness;
-- BSS provisioning behind a replaceable gateway;
-- integration logging, batch activation, cleanup jobs, and permission-set security.
-
-The pricing model is implemented **without a Revenue Cloud Advanced licence**. Commercial rules live in custom metadata and are evaluated by a small, testable Apex pricing engine. No LWC calculates a price.
+**SFDX Telecom** is a working Salesforce (SFDX) implementation for a telecom operator: catalogue and pricing without a Revenue Cloud Advanced licence (custom metadata + Apex), guided selling, atomic quote-to-activation, subscription lifecycle tooling, integration boundaries, and a customer self-service **Experience Cloud portal (Allos)**. An interactive **HTML presentation** under [`presentation/`](presentation/) documents the solution (including a **Technical blueprint** generated from repo metadata).
 
 ---
 
-## Current Status
+## Highlights (what we’ve built)
 
-| Area | State |
+| Area | Highlights |
 |---|---|
-| Data model, security model, layouts, validation, seed catalogue | Complete |
-| Custom pricing engine, catalogue facade, fibre eligibility | Complete |
-| Quote builder and five-step subscription wizard | Complete |
-| Atomic activation, Flow entry point, idempotency, bulk proof | Complete |
-| Subscription state machine and MSISDN duplicate handling | Complete |
-| Renewal, cancellation, and remaining lifecycle jobs | In progress: penalty service, shared intake, scoped plan change, cancellation intake/fulfilment, reversible suspension, renewal management, and number portability complete; equipment swap remains |
-| Real BSS callout and reconciliation batch | Partial: simulated gateway in use |
-| Portal experience | Deferred: no Experience Cloud licence |
-| Non-admin CRUD/FLS hardening | Complete: advisor and manager activation permissions verified |
+| **Catalogue & pricing** | Metadata-driven rules (`Pricing_Rule__mdt`, `Config_Rule__mdt`, …), `PricingService` + bounded bulk pricing, **no pricing in LWCs**. One read facade: `CatalogQueryService`. |
+| **Fibre eligibility** | Postcode eligibility, speed gating, earliest activation rules via `EligibilityService` / repository patterns. |
+| **Advisor journey** | Five-step subscription wizard (LWC + Apex controller/state) with resumable state and quote/activation hand-off. |
+| **Commerce → activation** | `OfferBuilderService` for quotes; `ActivationService` (savepoint-guarded) with idempotency, BSS gateway boundary (`SimulatedBssProvisioningGateway` today), batch orchestration patterns. |
+| **Lifecycle** | Penalty/engagement services, shared intake patterns, plan change / cancellation / suspension / portability flows and services (per repo metadata and docs). |
+| **Experience Cloud — Allos portal** | LWCs under `force-app/main/default/lwc/portal*` (home, subscriptions, requests, request form/feedback/success/start service, login shell). Branding uses **ALLO** logo with CMS label + static resource fallback; **logo sizing refined** across portal screens (deployed to the dev org in this workstream). Inline validation and UX polish applied to request flows. |
+| **Integration & ops** | `Integration_Log__c`, platform events/outbox patterns in codebase, feature flags (`ATS_Feature_Flags__c`), permission sets for personas. |
+| **Documentation & demo** | `ARCHITECTURE.md`, `BUSINESS_PROCESS.md`, `DATA_MODEL.md`, `TECHNICAL_DOCUMENTATION.md`, `IMPLEMENTATION_PLAN.md`, and [`presentation/`](presentation/) (Executive → Technical blueprint → Business process → … → Proof). |
 
-Latest verified local Apex suite: **216/216 passing** (run `707bm00001Xgerz`), including `ActivationServiceTest` **26/26**, `SubscriptionWizardControllerTest` **21/21**, `ActivationPermissionSetTest` **5/5**, `EngagementPenaltyServiceTest` **4/4**, `LifecycleRequestServiceTest` **6/6**, `PlanChangeServiceTest` **3/3**, `CancellationServiceTest` **5/5**, `CancellationFulfilmentServiceTest` **7/7**, `SuspensionServiceTest` **7/7**, `RenewalServiceTest` **5/5**, `RenewalOutreachServiceTest` **4/4**, and `PortabilityServiceTest` **7/7**. Renewal targeted run: `707bm00001XdDLU`; portability targeted run: `707bm00001XfdGe`.
+### Recent notable work (changelog-style)
 
----
+- **Allos portal logo**: made the **ALLO** logo larger and consistent across portal LWCs (home, subscriptions, requests, request form, feedback, success, start service, login shell) with responsive tweaks; deployed to the connected dev org.
+- **Portal request experience**: iterative polish including **inline validation** improvements (per commit history, e.g. *“Polish portal request flow and add inline validation”*).
+- **Interactive presentation**: added a **Technical blueprint** slide with generated metadata view (`presentation/technical-data.js`, `presentation/technical.js`), updated navigation/notes/styles, and wired scripts into `presentation/index.html`.
+- **Agentforce (guidance)**: documented options for an **internal** vs **portal** Agentforce agent strategy in project discussions (no org automation in this repo beyond metadata).
 
-## Why This Project
-
-Most Salesforce telecom demos stop at a product picker. This project focuses on the harder parts:
-
-- **One catalogue read path** for every caller, so advisor and portal experiences cannot drift.
-- **Server-side pricing only** — clients render prices, they never calculate them.
-- **Metadata-driven commercial rules** — commitment constraints and pricing adjustments are configurable records, not hard-coded conditionals.
-- **Atomic activation** — local provisioning is savepoint-guarded and rolled back when BSS fails.
-- **Idempotent retries** — an already activated order is a no-op, and a retry cannot create a second Subscription or a second BSS call.
-- **Bulk-safe by design** — bounded pricing batches, a 10-order synchronous activation cap, and queueable fan-out for larger activation batches.
-- **Auditable outcomes** — price breakdowns name the rules that fired, failures are logged, and batch chunks share a correlation ID.
-- **Least-privilege security** — permission sets, user-mode reads, and no custom profiles.
+> For a precise history, see `git log` and the `presentation/` folder.
 
 ---
 
-## Architecture
+## Current status (high level)
+
+| Area | State (summary) |
+|---|---|
+| Data model, security model, layouts, validation, seed approach | Substantially in place (see metadata in repo) |
+| Pricing engine, catalogue facade, eligibility | Implemented in Apex/metadata patterns as designed |
+| Advisor wizard + quote/activation path | Implemented; continue hardening per `IMPLEMENTATION_PLAN.md` |
+| Lifecycle (cancellation, suspension, portability, renewals, etc.) | In progress across epics; see `IMPLEMENTATION_PLAN.md` and `use-cases/` |
+| Experience Cloud portal (Allos) | Active development: key LWCs and flows present; publish/assignment/test hardening ongoing |
+| Real BSS callouts / reconciliation | Partial — simulated gateway today; real integration pending credentials/endpoints |
+| CI | GitHub Actions: metadata XML/JSON validation; optional org validation when `SFDX_AUTH_URL` secret is configured |
+
+> **Tip:** counts below are **directory-based snapshots** (they change as you develop). For authoritative inventory, browse `force-app/main/default/`.
+>
+
+### Repo snapshot (from this tree)
+
+| Metric | Count (approx.) |
+|---|---:|
+| Apex classes (`.cls`) | 192 |
+| Apex test classes (`*Test.cls`) | 30 |
+| Flows (`.flow-meta.xml`) | 13 |
+| LWC bundles (`lwc/*`) | 10 |
+| Triggers | 8 |
+| Permission sets | 8 |
+
+---
+
+## Documentation map
+
+| Doc | Purpose |
+|---|---|
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Target architecture and design decisions |
+| [`BUSINESS_PROCESS.md`](BUSINESS_PROCESS.md) | Business processes and flows |
+| [`DATA_MODEL.md`](DATA_MODEL.md) | Data model specification |
+| [`TECHNICAL_DOCUMENTATION.md`](TECHNICAL_DOCUMENTATION.md) | Component-level technical reference |
+| [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | Phased plan and gates |
+| [`presentation/README.md`](presentation/README.md) | How to run the slide deck |
+| [`use-cases/`](use-cases/) | Use-case catalogue and status |
+
+---
+
+## Architecture (at a glance)
+
+High-level flow (simplified):
 
 ```mermaid
 flowchart LR
-    UI["LWC subscriptionWizard / Flow"] --> SWC["SubscriptionWizardController"]
-    SWC --> CQS["CatalogQueryService"]
-    SWC --> OBS["OfferBuilderService"]
-    SWC --> AS["ActivationService"]
-
-    CQS --> CQR["CatalogQueryRepository"]
-    CQS --> CEF["CatalogEligibilityFilter"]
-    CQS --> PS["PricingService"]
-
-    OBS --> PS
-    OBS --> OQW["OfferQuoteWriter"]
-
-    AS --> AR["ActivationReader"]
-    AS --> AP["ActivationProvisioner"]
-    AS --> AB["ActivationBssClient"]
-    AS --> AW["ActivationWriter"]
-    AS --> ACW["ActivationContractWriter"]
-
-    AB --> BG["BssProvisioningGateway"]
-    BG --> SIM["SimulatedBssProvisioningGateway"]
-
-    ABJ["ActivationBatchJob"] --> AS
+  UI["LWC (wizard / portal)"] --> FACADES["Apex facades\n(CatalogQueryService, OfferBuilderService, ActivationService, ...)"]
+  FACADES --> REPOS["Repositories / evaluators"]
+  FACADES --> GATEWAYS["Gateways\n(BSS, integrations)"]
+  GATEWAYS --> SIM["Simulated / real external systems"]
 ```
 
-### Catalogue and pricing read path
+- **Single catalogue/pricing read path:** `CatalogQueryService` (+ repository + eligibility filter + `PricingService`). UI never computes prices.
+- **Activation:** orchestrated by `ActivationService` with savepoints, idempotency guards, and a replaceable BSS gateway (`SimulatedBssProvisioningGateway` by default).
+- **Portal (Allos):** Experience Cloud LWCs (`portalHome`, `portalSubscriptions`, `portalRequests`, `portalRequestForm`, `portalRequestFeedback`, `portalRequestSuccess`, `portalStartService`, `portalLoginShell`) backed by Apex/Flows per implementation in the repo.
 
-| Component | Responsibility |
-|---|---|
-| `CatalogQueryService` | Public `@AuraEnabled(cacheable=true)` facade. Validates input, maps `Product2` rows to `ProductView`, and delegates pricing/configuration. |
-| `CatalogQueryRepository` | Owns catalogue and eligibility SOQL. Every read uses `WITH USER_MODE`. |
-| `CatalogEligibilityFilter` | Pure fibre speed and activation-date decisions. No SOQL, no DML, no mutation of caller data. |
-| `PricingService` | Authoritative pricing and configuration entry point. |
-| `PricingBatchRepository` | Loads products, pricebook entries, pricing rules, and configuration rules once per batch. |
-| `PricingRuleEvaluator` | Pure pricing-rule evaluation, ordered by priority and developer name. |
-| `ConfigurationRuleEvaluator` | Pure configuration-constraint evaluation for commitment and companion rules. |
-
-### Commerce and activation path
-
-| Component | Responsibility |
-|---|---|
-| `SubscriptionWizardController` | Server-side state boundary for the five-step wizard, account/contact context, resumable state, and `finishAndActivate()`. |
-| `OfferBuilderService` | Quote-creation facade. Consumes `PricingService` output and never performs price arithmetic. |
-| `ActivationService` | Transaction facade: validates, locks orders, orchestrates local provisioning, calls BSS, commits, or rolls back to `Ready`. |
-| `ActivationBatchJob` | Queueable fan-out for activation batches. Splits work into independent 10-order chunks and enforces a 500-order ceiling. |
-| `ActivationReader` | Order locking, SOQL, and per-line context construction. |
-| `ActivationContext` | Pure commitment/product rules and the working activation context. |
-| `ActivationProvisioner` | Creates Assets, Subscriptions, and Engagements for recurring plan lines. |
-| `ActivationBssClient` | BSS request/response boundary and BSS response DML. |
-| `ActivationWriter` | Order lifecycle updates, item numbers, and success/failure audit logs. |
-| `ActivationContractWriter` | Isolated contract binding. Current default is amend; no `ContractLineItem` is created. |
-
-### Governor-limit design
-
-- `getPlans()` and `getDevices()` use bounded batch queries; no SOQL runs inside a product loop.
-- `filterByEligibility()` performs at most one eligibility query and skips it entirely for non-fibre-only lists.
-- `PricingService.priceBulk()` is capped at **200 requests per call**; larger workloads must be chunked by the caller.
-- `ActivationService` caps a synchronous call at **10 orders**. Each order owns a savepoint and roughly seven SOQL/DML statements.
-- `ActivationBatchJob` splits a 200-order batch into 20 queueable jobs and a 500-order batch into 50 jobs.
-- The activation governor test asserts the 10-order budget: **100 SOQL / 150 DML / 10,000 ms**.
-- Batch activation uses one shared correlation ID across all chunks and per-order logs.
+For full diagrams and component detail, see [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`TECHNICAL_DOCUMENTATION.md`](TECHNICAL_DOCUMENTATION.md).
 
 ---
 
-## Pricing Model
+## Project layout (key paths)
 
-The pricing engine follows a transparent, repeatable sequence:
+```text
+force-app/main/default/
+├── classes/          Apex (services, controllers, tests, jobs, …)
+├── flows/            Record/screen/autolaunched flows
+├── lwc/              Lightning Web Components (advisor + portal*)
+├── objects/          Custom objects, fields, metadata types (as in repo)
+├── permissionsets/   Persona permission sets
+├── triggers/
+└── …                 layouts, labels, custom metadata, etc.
 
-1. Resolve the active `PricebookEntry` for the product.
-2. Load active and effective `Pricing_Rule__mdt` records once for the batch.
-3. Apply commitment, segment, product-scope, and companion-scope matching.
-4. Apply bundle adjustments such as the 30% device bundle discount.
-5. Evaluate `Config_Rule__mdt` constraints, including the `NOCOMMIT` device restriction.
-6. Return a `PriceBreakdown` containing:
-   - list price;
-   - adjustment total;
-   - final price;
-   - applied rules;
-   - blocking reasons;
-   - warning reasons.
+presentation/         Interactive HTML deck (open index.html)
+data/                 Seed CSVs / data assets (where present)
+scripts/              Utility scripts (where present)
+docs/                 Additional documentation assets
+```
 
-`OfferBuilderService` consumes this output when creating a Quote and QuoteLineItems; it does not recompute or round prices independently.
+---
 
-### Custom metadata types
+## Deploy (Salesforce CLI)
 
-| Type | Records | Purpose |
-|---|---:|---|
-| `Pricing_Rule__mdt` | 4 | Commitment variants and bundle adjustments |
-| `Config_Rule__mdt` | 1 | Product configuration constraints |
-| `Pricing_Procedure__mdt` | 5 | Ordered five-step pricing procedure |
-| `Engagement_Penalty__mdt` | 6 | Commitment penalty matrix |
-| `External_Api__mdt` | 3 | Governed external endpoint configuration |
+### Prerequisites
+
+- [Salesforce CLI (`sf`)](https://developer.salesforce.com/tools/salesforcecli)
+- Access to a target org (API **68.0** aligned with `sfdx-project.json`)
+
+### Authenticate
+
+```bash
+sf org login web --alias ats-dev --set-default
+```
+
+### Deploy source
+
+```bash
+sf project deploy start --source-dir force-app/main/default --target-org ats-dev --wait 30
+```
+
+### Run Apex tests (example)
+
+```bash
+sf apex run test --target-org ats-dev --test-level RunLocalTests --result-format human --wait 60
+```
+
+Adjust test level/waits to your org and CI needs.
+
+---
+
+## Local quality checks
+
+- **Metadata syntax (CI-style):** the GitHub Action validates XML/JSON under `force-app` on pushes/PRs that touch relevant paths.
+- **Apex:** run tests in an authorized org as above.
+
+---
+
+## Contributing / workflow notes
+
+- Prefer small, focused commits with clear messages.
+- Keep pricing and eligibility decisions **server-side** (Apex/metadata), not in LWCs.
+- If you change `presentation/` data generation, regenerate `presentation/technical-data.js` via the documented process in that folder when applicable.
 
 ---
 
@@ -385,110 +390,38 @@ Products and eligibility records are upserted by external ID, and pricebook entr
 
 ---
 
-## Testing & Quality
+## Testing & quality
 
-Latest verified local org run:
-
-| Suite | Result |
-|---|---|
-| `CatalogQueryServiceTest` | **16/16 passing** |
-| `ActivationServiceTest` | **26/26 passing** |
-| `SubscriptionWizardControllerTest` | **21/21 passing** |
-| `ActivationPermissionSetTest` | **5/5 passing** |
-| `EngagementPenaltyServiceTest` | **4/4 passing** |
-| `LifecycleRequestServiceTest` | **6/6 passing** |
-| `PlanChangeServiceTest` | **3/3 passing** |
-| `CancellationServiceTest` | **5/5 passing** |
-| `CancellationFulfilmentServiceTest` | **7/7 passing** |
-| `SuspensionServiceTest` | **7/7 passing** |
-| `RenewalServiceTest` | **5/5 passing** |
-| `RenewalOutreachServiceTest` | **4/4 passing** |
-| `PortabilityServiceTest` | **7/7 passing** |
-| Full local suite | **216/216 passing** |
-
-The suite covers:
-
-- offer-type validation;
-- active and retired products;
-- commitment filtering;
-- device images;
-- fibre speed caps and no-fibre postcodes;
-- future activation dates;
-- non-fibre and mixed-list pass-through;
-- null and empty inputs;
-- configuration blocking;
-- pricing delegation;
-- bounded query counts;
-- immutable eligibility results;
-- 200-request bulk pricing and the 201-request guard;
-- activation idempotency and double-click safety;
-- BSS failure, rollback, and retry;
-- missing quote lines and missing wizard sessions;
-- the 10-order governor budget;
-- server-computed early-termination fees, expired commitments, default rules, and the 14-day device window;
-- advisor/manager activation CRUD/FLS and user-mode execution;
-- 200-order success across 20 chunks;
-- 500-order fan-out across 50 chunks with isolated failures and shared correlation;
-- cancellation intake, approval, duplicate guard, and 30-day notice;
-- effective-date fulfilment, scheduled batch selection, BSS rollback, and last-line churn;
-- reversible suspension/unfreeze, mixed-action batches, BSS rollback, approval-gated unfreeze, and contract/engagement immutability.
-
-A real-org smoke test also confirms:
-
-- 4 mobile plans, 2 fibre plans, and 3 devices returned;
-- `75001` exposes both fibre speeds; `59000` exposes none;
-- Mobile 20 GB at `COMMIT12` prices at **13.49**;
-- Samsung S22 returns **1** `NOCOMMIT` block and **0** `COMMIT12` blocks.
+- Run the full local suite in a scratch/dev org when ready:
+  ```bash
+  sf apex run test --target-org <alias> --test-level RunLocalTests --result-format human --wait 60
+  ```
+- Focused examples (activation):  
+  `sf apex run test --target-org <alias> --tests ActivationServiceTest --result-format human --wait 30`
+- Historical smoke notes (example values from prior runs) are kept in project docs such as `TECHNICAL_DOCUMENTATION.md` / `docs/` artifacts; treat the repo and your org runs as the source of truth.
 
 ---
 
-## Design Principles
+## Roadmap (snapshot)
 
-| Principle | Implementation |
-|---|---|
-| Single source of truth | `CatalogQueryService` is the only catalogue/pricing read facade |
-| Server-authoritative pricing | Clients never calculate a price |
-| Metadata over hard-coding | Pricing and configuration rules live in custom metadata |
-| Bulk by default | Batch repository loads, pure evaluators, and chunked activation |
-| Governor-limit discipline | Bounded queries, no per-row SOQL, explicit batch caps |
-| Atomic operations | Savepoint-guarded activation, cancellation fulfilment, and suspension state changes with rollback and user-safe errors |
-| Idempotent retries | `NoOp` for activated orders and unique BSS keys |
-| Security by design | User-mode reads, `with sharing`, permission sets |
-| Testable core | Evaluators and activation collaborators are small and independently testable |
-| Auditable outcomes | Every applied rule, blocking reason, failure, and batch chunk is recorded |
-
----
-
-## Roadmap
-
-- [x] Data model, security model, layouts, validation, and seed catalogue
-- [x] Custom Revenue Core pricing engine
-- [x] Catalogue and pricing read facade
-- [x] Fibre eligibility and speed gating
-- [x] Subscription lifecycle, state machine, and integration audit objects
-- [x] Quote builder (`OfferBuilderService`) and five-step subscription wizard
-- [x] E4 activation and wizard hand-off (`UC-COM-03`/`UC-COM-05`)
-- [x] Activation idempotency and 200/500-order bulk proof (`UC-COM-06`)
-- [x] Activation service split into reader, context, provisioner, BSS, writer, and contract collaborators
-- [x] E6 renewal management (`UC-LIF-06`) — outreach, server-side quoting, four decisions, and monthly rollover
-- [ ] E6 remaining lifecycle jobs — equipment swap outstanding
-- [ ] E7 portal — deferred; Experience Cloud licence required
-- [ ] E8 real BSS callout, reconciliation, and named credentials
-- [x] E9 non-admin activation CRUD/FLS hardening
-- [x] CI workflow for metadata validation and test gates (org validation requires the `SFDX_AUTH_URL` repository secret)
+- [x] Core data model, security scaffolding, validation patterns, and seed approach
+- [x] Custom pricing engine and catalogue/eligibility read paths
+- [x] Advisor wizard + quote/activation foundation (iterating)
+- [x] Activation hardening (idempotency patterns, batch considerations) and permission verification work
+- [ ] Lifecycle gaps (e.g. remaining items such as equipment swap) — see `IMPLEMENTATION_PLAN.md`
+- [ ] **E7 (Experience Cloud / Allos portal):** in progress — LWCs and flows exist; finish publishing, user/permission assignment, and end-to-end validation
+- [ ] **E8:** real BSS callouts, reconciliation, named credentials (simulated gateway today)
+- [x] CI: metadata validation + optional org validation tests when `SFDX_AUTH_URL` is set
 
 ---
 
 ## Notes
 
-- The deployable contract is `force-app/main/default`.
-- The project targets Salesforce API **68.0**.
-- CI validates XML/JSON structure on metadata changes. Full org validation and Apex tests run automatically when the `SFDX_AUTH_URL` repository secret is configured; otherwise that job is skipped.
-- Resolved lifecycle decisions: plan changes amend the existing contract, expired commitments roll over monthly, the goodwill waiver threshold equals the approval threshold, and the device penalty-free window is 14 days.
-- The pricing simulation is an intentional substitute for Revenue Cloud Advanced, which is not licensed in the target environment.
-- Contract binding uses the confirmed amend model: reuse or create a `Contract` and activate it after BSS success. No `ContractLineItem` is written because standard `ContractLineItem` belongs to `ServiceContract`, not `Contract`.
-- The real BSS callout is pending the `BSS_Api` Named Credential in E8. `SimulatedBssProvisioningGateway` is the current implementation.
-- Generated artefacts, local scratch files, and org authentication state are excluded from the deployable metadata.
+- Deployable contract: `force-app/main/default` (API **68.0**).
+- CI validates XML/JSON on relevant paths; org deploy/test validation runs only when `SFDX_AUTH_URL` is configured in GitHub Actions.
+- BSS is currently **simulated** (`SimulatedBssProvisioningGateway`); live integration is pending credentials/endpoints.
+- Pricing is implemented via custom metadata + Apex (no Revenue Cloud Advanced licence assumed here).
+- Generated/local artifacts and auth files should stay out of source control (see `.gitignore` / `.forceignore`).
 
 ---
 

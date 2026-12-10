@@ -13,14 +13,15 @@ A presentation-ready UI for the whole SFDX Telecom project. It is a static, depe
 | --- | --- |
 | 01 Executive overview | Clickable metrics with evidence details |
 | 02 Architecture | Clickable five-layer diagram + request-path tracer |
-| 03 Business process | Interactive seven-stage value chain with actors, rules and records |
-| 04 Data model | Relationship diagram with clickable nodes + object map across commercial spine, telecom domain and config |
-| 05 Catalogue & pricing | Illustrative rule simulator (`NOCOMMIT`, bundles, commitments) |
-| 06 Quote → activation | Success / BSS failure / double-click retry player |
-| 07 Lifecycle | Request-type explorer with fees, approvals and status timelines |
-| 08 Allos portal | Clickable Home / Subscriptions / Requests / Submit mock with cross-user guard demo |
-| 09 Integration | Live-flag toggles and audit-event outbox animation |
-| 10 Proof & next | Evidence cards, gated items and a copyable summary |
+| 03 Technical blueprint | Class atlas, Flow/LWC map, trigger fan-out and clickable request paths |
+| 04 Business process | Interactive seven-stage value chain with actors, rules and records |
+| 05 Data model | Relationship diagram with clickable nodes + object map across commercial spine, telecom domain and config |
+| 06 Catalogue & pricing | Illustrative rule simulator (`NOCOMMIT`, bundles, commitments) |
+| 07 Quote → activation | Success / BSS failure / double-click retry player |
+| 08 Lifecycle | Request-type explorer with fees, approvals and status timelines |
+| 09 Allos portal | Clickable Home / Subscriptions / Requests / Submit mock with cross-user guard demo |
+| 10 Integration | Live-flag toggles and audit-event outbox animation |
+| 11 Proof & next | Evidence cards, gated items and a copyable summary |
 
 ## Presenter controls
 

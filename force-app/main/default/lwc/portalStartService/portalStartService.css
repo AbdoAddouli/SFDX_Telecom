@@ -68,9 +68,9 @@
 
 .brand-logo {
     display: block;
-    height: 52px;
+    height: 66px;
     width: auto;
-    max-width: 220px;
+    max-width: 280px;
     object-fit: contain;
 }
 
@@ -732,8 +732,8 @@
     }
 
     .brand-logo {
-        height: 44px;
-        max-width: 180px;
+        height: 54px;
+        max-width: 210px;
     }
 
     .nav {

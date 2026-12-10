@@ -28,6 +28,12 @@
       'Use the Trace a call buttons: catalogue read, activation and lifecycle intake each cross the same five layers but stop at different boundaries.',
       'No Revenue Cloud Advanced licence in the target org — pricing lives in custom metadata evaluated by Apex.'
     ],
+    technical: [
+      'Chapter 03 is generated from force-app/main/default: 192 classes, 13 Flows, 10 LWCs, 8 triggers with direct runtime edges.',
+      'Use the Class atlas to pick any Apex class and see what it calls and what calls it. Test classes are shown but excluded from runtime edges.',
+      'Switch to Flows and LWCs to connect metadata together. Request paths show a click-through trace of public, portal, activation, cancellation, plan change and integration.',
+      'Be clear about what is simulated: BSS gateways are scaffolds unless live flags are turned on with credentials.'
+    ],
     'business-process': [
       'The governing principle is on the slide: no service state changes except through a controlled process.',
       'Walk the value chain: Acquire → Qualify → Quote → Order → Activate → Serve → Retain/Offboard.',
