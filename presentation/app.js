@@ -77,6 +77,12 @@
       'Call out the gated items rather than hiding them: real BSS Named Credential, guest Lead permissions, IDOR/FLS tests.',
       'Close with the principle: nothing goes live until an endpoint, auth and a real consumer exist.'
     ],
+    agent: [
+      'This is a browser-side simulation of the retrieved AiAuthoringBundle, not a live Agentforce session. It uses scripted intent routing and the same guardrails.',
+      'Walk the four supported areas: context, lifecycle, status and intake. Click a subagent on the right to show the router choice, then try a vague question to show the ambiguous fallback.',
+      'The real agent has no actions or knowledge wired, so it cannot read records or start a Flow. Next work is read-only actions plus evaluation tests.',
+      'The equipment-swap answer calls out the E6 gap on purpose: the agent should not pretend the Flow exists end-to-end.'
+    ],
     gaps: [
       'This is the honest open-items list from the repo review, not a sales slide. Filter by Gates, Next or Docs, then expand a card for the closing steps.',
       'The internal Allo Internal Agent is now retrieved into source (AiAuthoringBundle); the remaining agent work is actions, evaluation tests and the portal-facing agent.',
@@ -819,6 +825,433 @@
     applyFilter('all');
   }
 
+  /* ---------- Agentforce lab ---------- */
+  const agentRouteLabels = {
+    router: 'Router',
+    context: 'Customer Context',
+    lifecycle: 'Lifecycle Process',
+    status: 'Status Explanation',
+    intake: 'Intake Navigation',
+    offTopic: 'Off Topic',
+    ambiguous: 'Ambiguous Question'
+  };
+
+  const agentLifecycleCopy = {
+    cancellation: {
+      title: 'Lifecycle · Cancellation',
+      html: `<p><b>Cancellation</b></p><ol><li>Use the <b>Cancellation intake Flow</b>; it creates <code>Customer_Request__c</code> plus a linked Case.</li><li>Capture the reason, requested effective date and notice period.</li><li>Eligibility, notice and any fee are computed server-side by <code>EngagementPenaltyService</code> — I will not quote an amount.</li><li>Fulfilment ends the <code>Subscription__c</code>; check the request and Case for status.</li></ol><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, reason, requested effective date.</p>`
+    },
+    planChange: {
+      title: 'Lifecycle · Plan change',
+      html: `<p><b>Plan change</b></p><ol><li>Use the <b>Plan Change intake Flow</b>; it creates <code>Customer_Request__c</code> plus a linked Case.</li><li>It modifies the active <code>Subscription__c</code>; validation and pricing are server-side.</li><li>Check the <code>Engagement__c</code> and commitment before choosing the effective date.</li></ol><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, target plan, effective date.</p>`
+    },
+    suspension: {
+      title: 'Lifecycle · Suspension',
+      html: `<p><b>Suspension</b></p><ol><li>Use the <b>Suspension intake Flow</b>; it creates <code>Customer_Request__c</code> plus a linked Case.</li><li>The line is temporarily paused; resumption rules and billing adjustments are server-side.</li><li>Confirm whether the commitment clock continues before you promise an outcome.</li></ol><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, reason, requested start date.</p>`
+    },
+    swap: {
+      title: 'Lifecycle · Equipment swap',
+      html: `<p><b>Equipment swap</b></p><ol><li>The governed path replaces the <code>Asset</code> associated with the line and tracks the work through <code>Customer_Request__c</code> plus a linked Case.</li><li>Eligibility, logistics and any fee are governed by the intake Flow.</li></ol><p><b>Have ready:</b> Account ID, Asset ID, replacement device details.</p><p><b>Build note:</b> the deck flags equipment swap as the last E6 gap — the Flow and service are not deployed end-to-end yet. Do not substitute direct edits.</p>`
+    },
+    portability: {
+      title: 'Lifecycle · Portability',
+      html: `<p><b>Portability</b></p><ol><li>Use the <b>Portability intake Flow</b>; it creates <code>Customer_Request__c</code> plus a linked Case.</li><li>Donor-carrier validation and regulatory timelines are handled server-side/externally.</li></ol><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, number to port, donor carrier.</p>`
+    },
+    renewal: {
+      title: 'Lifecycle · Renewal',
+      html: `<p><b>Renewal</b></p><ol><li>Use the <b>Renewal intake Flow</b>; it creates <code>Customer_Request__c</code> plus a linked Case.</li><li>It extends or renegotiates the <code>Engagement__c</code>; terms and eligibility are server-side.</li></ol><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, <code>Engagement__c</code> ID, new term parameters.</p>`
+    },
+    info: {
+      title: 'Lifecycle · Information request',
+      html: `<p><b>Information request</b></p><p>This is the documented exception: a purely informational request may not need a linked Case. If it changes service state, use the governed intake path. Confirm the handling with your process owner and document the interaction.</p>`
+    },
+    newSubscription: {
+      title: 'Lifecycle · New subscription',
+      html: `<p><b>New subscription</b></p><ol><li>Follow <b>quote → order → activation</b> through the New Subscription or Quote intake Flow.</li><li>Activation is atomic and idempotent; BSS remains simulated until the live flag and credential exist.</li></ol><p><b>Have ready:</b> Account ID, desired plan, service address.</p>`
+    }
+  };
+
+  const agentIntakeCopy = {
+    cancellation: {
+      title: 'Intake · Cancellation',
+      html: `<p><b>Cancellation intake Flow</b></p><p>The Flow creates <code>Customer_Request__c</code> plus a linked Case and records the reason, notice and effective date. Fees and eligibility stay server-side.</p><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, reason, requested effective date.</p><p>For portal-originated requests, <code>Channel__c = Portal</code>; the same governed process applies.</p>`
+    },
+    planChange: {
+      title: 'Intake · Plan change',
+      html: `<p><b>Plan Change intake Flow</b></p><p>It creates <code>Customer_Request__c</code> plus a linked Case, validates the target plan and computes pricing server-side.</p><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, target plan, effective date.</p>`
+    },
+    suspension: {
+      title: 'Intake · Suspension',
+      html: `<p><b>Suspension intake Flow</b></p><p>It creates <code>Customer_Request__c</code> plus a linked Case and captures the pause window.</p><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, reason, requested start date.</p>`
+    },
+    swap: {
+      title: 'Intake · Equipment swap',
+      html: `<p><b>Equipment Swap intake Flow</b></p><p>The agent's instruction points here, but this is the remaining E6 gap in the deck: the Flow and service are not deployed end-to-end yet. Use the governed intake once it exists; do not bypass with direct Asset edits.</p><p><b>Have ready:</b> Account ID, Asset ID, replacement device details.</p>`
+    },
+    portability: {
+      title: 'Intake · Portability',
+      html: `<p><b>Portability intake Flow</b></p><p>It creates <code>Customer_Request__c</code> plus a linked Case and captures the number and donor carrier.</p><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, number to port, donor carrier.</p>`
+    },
+    renewal: {
+      title: 'Intake · Renewal',
+      html: `<p><b>Renewal intake Flow</b></p><p>It creates <code>Customer_Request__c</code> plus a linked Case and captures the new term parameters.</p><p><b>Have ready:</b> Account ID, <code>Subscription__c</code> ID, <code>Engagement__c</code> ID, new term parameters.</p>`
+    },
+    info: {
+      title: 'Intake · Information request',
+      html: `<p><b>Information Request path</b></p><p>Use Case creation or the Information Request path; confirm with your process documentation. If the request changes service state, use the governed lifecycle Flow instead.</p>`
+    },
+    newSubscription: {
+      title: 'Intake · New subscription',
+      html: `<p><b>New Subscription or Quote intake Flow</b></p><p>Follow quote → order → activation. Activation is atomic and idempotent.</p><p><b>Have ready:</b> Account ID, desired plan, service address.</p>`
+    }
+  };
+
+  function escapeAgentHtml(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[character]));
+  }
+
+  function agentPairs(raw) {
+    return raw
+      .split(/[\n;]+/)
+      .map((part) => part.trim())
+      .map((part) => {
+        const separator = part.indexOf(':');
+        if (separator < 1) return null;
+        const key = part.slice(0, separator).trim();
+        const value = part.slice(separator + 1).trim();
+        if (!value) return null;
+        return [key, value];
+      })
+      .filter((pair) => pair && !/^summari[sz]e|^sample/i.test(pair[0]))
+      .slice(0, 8);
+  }
+
+  function agentRequestType(text) {
+    if (/\bcancel(?:lation|led|ling|ed|ing|s)?\b|\bunsubscribe\b/.test(text)) return 'cancellation';
+    if (/\bplan change\b|\bchange (?:my |the )?plan\b|\bupgrade\b|\bdowngrade\b/.test(text)) return 'planChange';
+    if (/\bsuspend(?:ed|ing|sion)?\b|\bpause\b/.test(text)) return 'suspension';
+    if (/\bequipment swap\b|\bdevice swap\b|\bswap\b/.test(text)) return 'swap';
+    if (/\bport(?:ability|ing)?\b|\bnumber transfer\b/.test(text)) return 'portability';
+    if (/\brenew(?:al|ing|ed)?\b/.test(text)) return 'renewal';
+    if (/\binformation request\b|\binfo request\b|\bgeneral (?:enquiry|inquiry)\b/.test(text)) return 'info';
+    if (/\bnew subscription\b|\bnew line\b|\badd a line\b|\bnew service\b/.test(text)) return 'newSubscription';
+    return null;
+  }
+
+  function detectAgentRoute(raw) {
+    const text = raw.toLowerCase();
+    if (/\b(weather|joke|news|stock market|football|poem|recipe|movie|music|bitcoin|politics)\b/.test(text)) return 'offTopic';
+    if (/(summar|summary|customer context|paste.*context|interpret.*context)/.test(text)) return 'context';
+    if (/\b(status|pending|ready|failed|activated|submitted|in review|in progress|approved|fulfilled|active|suspended|cancelled|canceled|stuck)\b/.test(text)) return 'status';
+    if (/(which flow|what flow|where do i|where can i|how do i submit|submit a|submit an|intake|have ready|start a request)/.test(text)) return 'intake';
+    if (agentRequestType(text) || /(lifecycle|process|steps|journey|quote to activation)/.test(text)) return 'lifecycle';
+    if (/(what can you|what do you do|who are you|capabilit|how can you help|what are you)/.test(text)) return 'router';
+    if (/(customer|account|subscription|engagement|case|order|asset|line|context)/.test(text)) return 'context';
+    if (/(help|this|something|not sure|can you)/.test(text)) return 'ambiguous';
+    return 'ambiguous';
+  }
+
+  function agentStatusReply(text) {
+    if (/pending activation/.test(text)) {
+      return {
+        title: 'Order · Pending Activation',
+        html: `<p><b>Order · Pending Activation</b></p><p>The order passed local validation and provisioning has been requested. The BSS call is in flight or queued. Check <code>Integration_Log__c</code> with the order's correlation key, and do not re-run activation unless the idempotency key shows no success. If it is stuck, escalate with the order number and log row.</p>`
+      };
+    }
+    if (/\bready\b/.test(text)) {
+      return {
+        title: 'Order · Ready',
+        html: `<p><b>Order · Ready</b></p><p>The order is validated and waiting to be activated. Check the feature flags, the account and the order items, then run the activation action. If it stays Ready, look for a validation blocker or a missing prerequisite.</p>`
+      };
+    }
+    if (/\bfailed\b/.test(text)) {
+      return {
+        title: 'Order · Failed',
+        html: `<p><b>Order · Failed</b></p><p>The activation transaction rolled back, so local DML did not commit. Read <code>Failure_Reason__c</code> and <code>Integration_Log__c</code>, fix the cause, then retry. The activation key makes a safe retry possible.</p>`
+      };
+    }
+    if (/\bactivated\b/.test(text)) {
+      return {
+        title: 'Order · Activated',
+        html: `<p><b>Order · Activated</b></p><p>The service was provisioned and the local Asset/Subscription records were written. Confirm the BSS reference and the linked Asset, then use the lifecycle path for any change. Do not edit the live records directly.</p>`
+      };
+    }
+    if (/\bsubmitted\b/.test(text)) {
+      return {
+        title: 'Request · Submitted',
+        html: `<p><b>Customer_Request__c · Submitted</b></p><p>The request was captured and a linked Case was created (except Info requests). Check the case owner and the next action; fees and eligibility remain server-side.</p>`
+      };
+    }
+    if (/\bin review\b/.test(text)) {
+      return {
+        title: 'Request · In Review',
+        html: `<p><b>Customer_Request__c · In Review</b></p><p>Someone is assessing the request. Check the linked Case for the owner and next action, and confirm whether it is waiting on the customer or on an internal team.</p>`
+      };
+    }
+    if (/\bapproved\b/.test(text)) {
+      return {
+        title: 'Request · Approved',
+        html: `<p><b>Customer_Request__c · Approved</b></p><p>The request is approved for fulfilment. Follow the lifecycle path for that request type; the linked Case carries the audit trail. Do not change the Subscription or Asset directly.</p>`
+      };
+    }
+    if (/\bfulfilled\b/.test(text)) {
+      return {
+        title: 'Request · Fulfilled',
+        html: `<p><b>Customer_Request__c · Fulfilled</b></p><p>The request is complete. Confirm the service record and the linked Case, and use the record history if you need to explain what changed.</p>`
+      };
+    }
+    if (/\bactive\b/.test(text)) {
+      return {
+        title: 'Subscription · Active',
+        html: `<p><b>Subscription__c · Active</b></p><p>The line is in service. For a change, use the governed lifecycle Flow for that request type; do not edit <code>Subscription__c</code> or <code>Engagement__c</code> directly.</p>`
+      };
+    }
+    if (/\bsuspended\b/.test(text)) {
+      return {
+        title: 'Subscription · Suspended',
+        html: `<p><b>Subscription__c · Suspended</b></p><p>The line is temporarily paused. Resumption rules and billing adjustments are server-side; use the suspension/resume path and check the linked request and Case.</p>`
+      };
+    }
+    if (/\bcancelled\b|\bcanceled\b/.test(text)) {
+      return {
+        title: 'Subscription · Cancelled',
+        html: `<p><b>Subscription__c · Cancelled</b></p><p>The line is ended. Final billing and any penalty are server-side and should be in the request breakdown. Use the record history and linked Case for the audit trail.</p>`
+      };
+    }
+    if (/\bin progress\b/.test(text)) {
+      return {
+        title: 'In Progress',
+        html: `<p><b>In Progress</b></p><p>Work is underway. Tell me which object — Order, Request, Case or Subscription — so I can be precise about the next check.</p>`
+      };
+    }
+    return {
+      title: 'Status Explanation',
+      html: `<p><b>Which object and value?</b></p><p>Common values I can explain:</p><ul><li><b>Order:</b> Ready, Pending Activation, Activated, Failed</li><li><b>Customer_Request__c:</b> Submitted, In Review, Approved, Fulfilled</li><li><b>Subscription__c:</b> Active, Suspended, Cancelled</li></ul><p>Reply with the object and value you see.</p>`
+    };
+  }
+
+  function agentLifecycleReply(text) {
+    const type = agentRequestType(text);
+    if (type && agentLifecycleCopy[type]) return agentLifecycleCopy[type];
+    return {
+      title: 'Lifecycle Process',
+      html: `<p><b>Core lifecycle</b></p><p>Quote → order → activation. Request types: plan change, cancellation, suspension, equipment swap, portability, renewal, information request and new subscription.</p><p>Every actionable type creates <code>Customer_Request__c</code> plus a linked Case; Information Request is the documented exception. Ask me about one type for steps and the have-ready list.</p>`
+    };
+  }
+
+  function agentIntakeReply(text) {
+    const type = agentRequestType(text);
+    if (type && agentIntakeCopy[type]) return agentIntakeCopy[type];
+    return {
+      title: 'Intake Navigation',
+      html: `<p><b>Which request type?</b></p><p>I can point you to the governed path for:</p><ul><li>Plan change</li><li>Cancellation</li><li>Suspension</li><li>Equipment swap</li><li>Portability</li><li>Renewal</li><li>Information request</li><li>New subscription</li></ul><p>Tell me the type and I will give you the Flow plus the have-ready checklist.</p>`
+    };
+  }
+
+  function agentContextReply(raw) {
+    const sample = /sample/i.test(raw);
+    const cleaned = raw.replace(/^\s*(?:summari[sz]e|interpret|review|read)\b[^:]*:\s*/i, '');
+    const pairs = agentPairs(cleaned);
+    if (pairs.length >= 2) {
+      const items = pairs.map(([key, value]) => `<li><b>${escapeAgentHtml(key)}:</b> ${escapeAgentHtml(value)}</li>`).join('');
+      const values = pairs.map(([, value]) => value.toLowerCase());
+      const signals = [];
+      if (values.some((value) => /\bactive\b/.test(value))) signals.push('an active line');
+      if (values.some((value) => /\bin review\b/.test(value))) signals.push('a request in review');
+      if (values.some((value) => /\bopen\b/.test(value))) signals.push('an open linked Case');
+      const signalText = signals.length > 1
+        ? `${signals.slice(0, -1).join(', ')} and ${signals[signals.length - 1]}`
+        : signals[0];
+      const read = signals.length
+        ? `The pasted context includes ${signalText}. Confirm the owner and next action on the request/Case before you act.`
+        : 'Scan for open requests, a suspended line, a pending order or a stale case. Tell me which record to interpret next.';
+      return {
+        title: sample ? 'Customer Context · Sample' : 'Customer Context',
+        html: `<p>Here is the structured read of the ${sample ? '<b>sample</b> ' : ''}fields you pasted (not a Salesforce query):</p><ul>${items}</ul><p><b>Read:</b> ${read}</p>${sample ? '<p>In the real agent this would come from a read-only action; here it is scripted from the text above.</p>' : ''}`
+      };
+    }
+    return {
+      title: 'Customer Context',
+      html: `<p>I do not have record access in this preview, so I will only interpret fields you paste in.</p><p>Share the key values:</p><ul><li>Account / Contact</li><li><code>Subscription__c</code> and status</li><li><code>Engagement__c</code> and term</li><li><code>Customer_Request__c</code> / Case and status</li><li>Orders and Assets</li></ul><p>I will not claim to see live data or calculate fees.</p>`
+    };
+  }
+
+  function getAgentReply(raw) {
+    const text = raw.toLowerCase();
+    const route = detectAgentRoute(text);
+    if (route === 'router') {
+      return {
+        route,
+        title: 'Router',
+        html: `<p>I am the ATS Telecom advisor assistant. My lane is:</p><ul><li><b>Customer context</b> — interpret Account, Contact, Subscription, Engagement, Request, Case, Order and Asset fields you paste in.</li><li><b>Lifecycle process</b> — quote to order to activation, and every request type.</li><li><b>Status meaning</b> — what a value means and what to check next.</li><li><b>Intake navigation</b> — the governed Flow and a have-ready checklist.</li></ul><p>I will not quote prices, fees or eligibility, and I will not suggest direct edits to core records. Tell me which customer, line, request or status you are working on.</p>`
+      };
+    }
+    if (route === 'offTopic') {
+      return {
+        route,
+        title: 'Off Topic',
+        html: `<p>That is outside my scope. I am focused on ATS Telecom advisor support: customer context, lifecycle process, status meaning and intake navigation.</p><p>If you tell me which line, request or status you are looking at, I will point you to the governed path.</p>`
+      };
+    }
+    if (route === 'status') {
+      const reply = agentStatusReply(text);
+      return { route, title: reply.title, html: reply.html };
+    }
+    if (route === 'lifecycle') {
+      const reply = agentLifecycleReply(text);
+      return { route, title: reply.title, html: reply.html };
+    }
+    if (route === 'intake') {
+      const reply = agentIntakeReply(text);
+      return { route, title: reply.title, html: reply.html };
+    }
+    if (route === 'context') {
+      const reply = agentContextReply(raw);
+      return { route, title: reply.title, html: reply.html };
+    }
+    return {
+      route: 'ambiguous',
+      title: 'Ambiguous Question',
+      html: `<p>I can help, but I need one detail first: <b>which customer, line or request are you looking at, and what do you want to understand?</b></p><p>Pick one: customer context, a status, a lifecycle process, or the right intake Flow.</p>`
+    };
+  }
+
+  function initAgent() {
+    const chat = $('#agentChat');
+    const form = $('#agentForm');
+    const input = $('#agentInput');
+    const topics = $('#agentTopics');
+    const suggest = $('#agentSuggest');
+    if (!chat || !form || !input || !topics || !suggest) return;
+
+    let busy = false;
+    let runId = 0;
+
+    function scrollChat() {
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function addMessage(kind, content, routeLabel) {
+      const message = document.createElement('div');
+      message.className = `agent-msg ${kind}`;
+      const avatar = document.createElement('span');
+      avatar.className = 'agent-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = kind === 'user' ? 'You' : 'AI';
+      const bubble = document.createElement('div');
+      bubble.className = 'agent-bubble';
+      if (routeLabel) {
+        const label = document.createElement('div');
+        label.className = 'agent-route';
+        label.textContent = routeLabel;
+        bubble.appendChild(label);
+      }
+      const body = document.createElement('div');
+      body.className = 'agent-text';
+      if (kind === 'user') body.textContent = content;
+      else body.innerHTML = content;
+      bubble.appendChild(body);
+      message.appendChild(avatar);
+      message.appendChild(bubble);
+      chat.appendChild(message);
+      scrollChat();
+      return message;
+    }
+
+    function addTyping() {
+      const message = document.createElement('div');
+      message.className = 'agent-msg agent agent-typing-msg';
+      message.innerHTML = '<span class="agent-avatar" aria-hidden="true">AI</span><div class="agent-bubble"><div class="agent-typing"><i></i><i></i><i></i></div></div>';
+      chat.appendChild(message);
+      scrollChat();
+      return message;
+    }
+
+    function highlight(route) {
+      $$('.agent-topic', topics).forEach((button) => {
+        button.classList.toggle('active', button.dataset.agentTopic === route);
+      });
+    }
+
+    function welcome() {
+      chat.innerHTML = '';
+      addMessage('agent', `<p>Hello. I am the <b>Allo Internal Agent</b>, a browser-side preview of the employee agent retrieved from the org.</p><p>I can help with:</p><ul><li><b>Customer context</b> — interpret Account, Subscription, Engagement, Request, Case, Order and Asset fields you paste in.</li><li><b>Lifecycle process</b> — quote to order to activation, and every request type.</li><li><b>Status meaning</b> — what a value means and what to check next.</li><li><b>Intake navigation</b> — the governed Flow and a have-ready checklist.</li></ul><p>I cannot read Salesforce records, calculate fees or start a Flow in this preview. Pick a prompt or type your own question.</p>`, 'System');
+      highlight(null);
+    }
+
+    function reset() {
+      runId++;
+      busy = false;
+      input.value = '';
+      welcome();
+      input.focus();
+    }
+
+    function send(raw) {
+      const text = String(raw || '').trim();
+      if (!text || busy) return;
+      busy = true;
+      input.value = '';
+      addMessage('user', text);
+      const typing = addTyping();
+      const currentRun = ++runId;
+      setTimeout(() => {
+        if (currentRun !== runId) return;
+        typing.remove();
+        const reply = getAgentReply(text);
+        const routeLabel = agentRouteLabels[reply.route] || reply.title;
+        addMessage('agent', reply.html, `Routed to · ${routeLabel}`);
+        highlight(reply.route);
+        busy = false;
+        scrollChat();
+        input.focus();
+      }, 520 + Math.random() * 320);
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      send(input.value);
+    });
+
+    topics.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-agent-topic]');
+      if (button) send(button.dataset.agentSample);
+    });
+
+    suggest.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-prompt]');
+      if (button) send(button.dataset.prompt);
+    });
+
+    $('#agentClear').addEventListener('click', reset);
+
+    $('#agentCopy').addEventListener('click', async () => {
+      const lines = $$('.agent-msg', chat)
+        .filter((message) => !message.classList.contains('agent-typing-msg'))
+        .map((message) => {
+          const body = message.querySelector('.agent-text');
+          const text = body ? body.textContent.replace(/\s+/g, ' ').trim() : '';
+          return `${message.classList.contains('user') ? 'You' : 'Allo Internal Agent'}: ${text}`;
+        })
+        .filter((line) => !line.endsWith(': '));
+      try {
+        await navigator.clipboard.writeText(lines.join('\n\n'));
+        $('#agentCopyStatus').textContent = 'Copied';
+      } catch (error) {
+        $('#agentCopyStatus').textContent = 'Copy unavailable';
+      }
+      setTimeout(() => { $('#agentCopyStatus').textContent = ''; }, 2200);
+    });
+
+    welcome();
+  }
+
   /* ---------- Wiring ---------- */
   function wire() {
     $('#prevBtn').addEventListener('click', () => show(current - 1));
@@ -959,6 +1392,7 @@
     $('#publishEvent').addEventListener('click', publishEvent);
 
     initGaps();
+    initAgent();
 
     $('#copySummary').addEventListener('click', async () => {
       const summary = [
@@ -978,7 +1412,15 @@
     });
   }
 
+  let initialId = '';
+  try {
+    initialId = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  } catch (error) {
+    initialId = '';
+  }
+  const initialIndex = slides.findIndex((slide) => slide.dataset.id === initialId);
+
   buildRail();
   wire();
-  show(0);
+  show(initialIndex >= 0 ? initialIndex : 0);
 })();

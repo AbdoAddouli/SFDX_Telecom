@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATS Telecom — Interactive Solution Walkthrough</title>
-<meta name="description" content="A presentation-ready, interactive walkthrough of the ATS Telecom Salesforce platform: architecture, pricing, activation, lifecycle, portal, integration, proof and an honest, filterable gaps and next-steps backlog.">
+<meta name="description" content="A presentation-ready, interactive walkthrough of the ATS Telecom Salesforce platform: architecture, pricing, activation, lifecycle, portal, integration, Agentforce lab, proof and an honest, filterable gaps and next-steps backlog.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -162,7 +162,7 @@
         <p class="footnote">Portal requests enter the same Serve and Offboard processes as advisor requests — only <code>Channel__c</code> differs. The <code>Info</code> request is the documented exception: it creates no Case.</p>
       </section>
 
-      <!-- 04 DATA MODEL -->
+      <!-- 05 DATA MODEL -->
       <section class="slide" data-id="data-model" data-title="Data model">
         <div class="slide-head">
           <div class="eyebrow">05 · DATA MODEL</div>
@@ -307,7 +307,7 @@
         </div>
       </section>
 
-      <!-- 05 PRICING -->
+      <!-- 06 CATALOGUE & PRICING -->
       <section class="slide" data-id="pricing" data-title="Catalogue and server-side pricing">
         <div class="slide-head">
           <div class="eyebrow">06 · CATALOGUE &amp; PRICING</div>
@@ -343,7 +343,7 @@
         <p class="footnote">Governor limits: <code>priceBulk()</code> caps at 200 requests per call; callers chunk larger workloads. Eligibility runs at most one query per relevant list.</p>
       </section>
 
-      <!-- 06 ACTIVATION -->
+      <!-- 07 COMMERCE & ACTIVATION -->
       <section class="slide" data-id="activation" data-title="Quote to activation">
         <div class="slide-head">
           <div class="eyebrow">07 · COMMERCE &amp; ACTIVATION</div>
@@ -368,7 +368,7 @@
         </div>
       </section>
 
-      <!-- 07 LIFECYCLE -->
+      <!-- 08 LIFECYCLE -->
       <section class="slide" data-id="lifecycle" data-title="Subscription lifecycle">
         <div class="slide-head">
           <div class="eyebrow">08 · LIFECYCLE</div>
@@ -382,7 +382,7 @@
         <p class="footnote">Cancellation uses a scheduled fulfilment batch. Suspension is reversible and does not pause the commitment clock. Fees and breakdowns are stored on the request — never calculated in the UI.</p>
       </section>
 
-      <!-- 08 PORTAL -->
+      <!-- 09 PORTAL -->
       <section class="slide" data-id="portal" data-title="Allos customer portal">
         <div class="slide-head">
           <div class="eyebrow">09 · EXPERIENCE CLOUD PORTAL</div>
@@ -406,7 +406,7 @@
         </div>
       </section>
 
-      <!-- 09 INTEGRATION -->
+      <!-- 10 INTEGRATION -->
       <section class="slide" data-id="integration" data-title="Integration and reliability">
         <div class="slide-head">
           <div class="eyebrow">10 · INTEGRATION</div>
@@ -429,7 +429,7 @@
         </div>
       </section>
 
-      <!-- 10 PROOF -->
+      <!-- 11 PROOF -->
       <section class="slide" data-id="proof" data-title="Proof and roadmap">
         <div class="slide-head">
           <div class="eyebrow">11 · PROOF &amp; GATES</div>
@@ -452,10 +452,80 @@
         <span class="copy-status" id="copyStatus" aria-live="polite"></span>
       </section>
 
-      <!-- 12 GAPS & NEXT STEPS -->
+      <!-- 12 AGENTFORCE LAB -->
+      <section class="slide" data-id="agent" data-title="Agentforce lab">
+        <div class="slide-head">
+          <div class="eyebrow">12 · AGENTFORCE LAB</div>
+          <h1>Talk to the Allo Internal Agent</h1>
+          <p class="lede">A browser-side preview of the employee agent retrieved from the org. It mirrors the router and six subagents, with scripted answers and the same guardrails — no live Agentforce session, no record access, no client-side pricing.</p>
+        </div>
+
+        <div class="agent-layout">
+          <div class="panel agent-console">
+            <div class="agent-console-head">
+              <div class="agent-identity">
+                <span class="agent-avatar lg" aria-hidden="true">AI</span>
+                <div>
+                  <strong>Allo Internal Agent</strong>
+                  <small>AgentforceEmployeeAgent · guidance-only</small>
+                </div>
+              </div>
+              <div class="agent-head-actions">
+                <span class="agent-status"><i></i> Preview</span>
+                <button class="agent-mini-btn" id="agentClear" type="button">Clear</button>
+              </div>
+            </div>
+            <div class="agent-chat" id="agentChat" role="log" aria-live="polite" aria-label="Agent conversation"></div>
+            <div class="agent-suggest" id="agentSuggest" role="group" aria-label="Suggested prompts">
+              <button class="agent-prompt" type="button" data-prompt="Walk me through a cancellation request.">Cancellation path</button>
+              <button class="agent-prompt" type="button" data-prompt="What does Pending Activation mean on an Order?">Pending Activation</button>
+              <button class="agent-prompt" type="button" data-prompt="Which Flow do I use for an equipment swap?">Equipment swap intake</button>
+              <button class="agent-prompt" type="button" data-prompt="Summarize this sample customer: Account: Northwind; Subscription: SUB-1001 Active; Request: REQ-0007 In Review; Case: 00001042 Open.">Sample context</button>
+              <button class="agent-prompt" type="button" data-prompt="What can you help me with?">What can you do?</button>
+            </div>
+            <form class="agent-composer" id="agentForm">
+              <input id="agentInput" type="text" placeholder="Ask about a status, process or intake path…" autocomplete="off" aria-label="Message the agent" />
+              <button class="action-btn" type="submit">Send</button>
+            </form>
+            <div class="agent-footnote">
+              <span>Simulated in-browser · no record access · no fees calculated</span>
+              <button class="agent-link" id="agentCopy" type="button">Copy transcript</button>
+              <span class="copy-status" id="agentCopyStatus" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <aside class="agent-side">
+            <div class="agent-panel">
+              <h3>How it routes</h3>
+              <p class="agent-side-lede">Click a route card to send a sample prompt and watch the router choose.</p>
+              <div class="agent-topics" id="agentTopics" role="group" aria-label="Subagent routes">
+                <button class="agent-topic" data-agent-topic="router" data-agent-sample="What can you help me with?" type="button"><span class="agent-topic-tag">00 · Router</span><b>Intent router</b><small>Picks the best subagent.</small></button>
+                <button class="agent-topic" data-agent-topic="context" data-agent-sample="Summarize this sample customer: Account: Northwind; Subscription: SUB-1001 Active; Request: REQ-0007 In Review; Case: 00001042 Open." type="button"><span class="agent-topic-tag">01 · Context</span><b>Customer context</b><small>Reads fields you paste.</small></button>
+                <button class="agent-topic" data-agent-topic="lifecycle" data-agent-sample="Walk me through a cancellation request." type="button"><span class="agent-topic-tag">02 · Lifecycle</span><b>Process guidance</b><small>Explains each request type.</small></button>
+                <button class="agent-topic" data-agent-topic="status" data-agent-sample="What does Pending Activation mean on an Order?" type="button"><span class="agent-topic-tag">03 · Status</span><b>Status meaning</b><small>What to check next.</small></button>
+                <button class="agent-topic" data-agent-topic="intake" data-agent-sample="Which Flow do I use for an equipment swap?" type="button"><span class="agent-topic-tag">04 · Intake</span><b>Intake navigation</b><small>Flow + have-ready list.</small></button>
+                <button class="agent-topic" data-agent-topic="offTopic" data-agent-sample="What's the weather today?" type="button"><span class="agent-topic-tag">05 · Off topic</span><b>Polite redirect</b><small>Back to advisor support.</small></button>
+                <button class="agent-topic" data-agent-topic="ambiguous" data-agent-sample="Can you help me with this?" type="button"><span class="agent-topic-tag">06 · Ambiguous</span><b>Clarify first</b><small>Asks one focused question.</small></button>
+              </div>
+            </div>
+            <div class="agent-panel">
+              <h3>Guardrails encoded in the agent</h3>
+              <ul class="agent-guards">
+                <li><b>Guidance only</b> — never claims to see live records unless an action returns them.</li>
+                <li><b>No financial logic</b> — prices, fees, penalties and eligibility stay server-side.</li>
+                <li><b>No direct edits</b> — lifecycle changes go through a governed Flow.</li>
+                <li><b>Portal parity</b> — requests with <code>Channel__c = Portal</code> follow the same process.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <p class="footnote">This preview is intentionally honest: the real agent has no actions wired yet, so it cannot read records or start a Flow. The scripted answers model the intended routing and guardrails for evaluation. Source: <code>AiAuthoringBundle</code> · <code>Allo_internal_agent_2</code> · <a href="../docs/AGENTFORCE.md">agent reference</a>.</p>
+      </section>
+
+      <!-- 13 GAPS & NEXT STEPS -->
       <section class="slide" data-id="gaps" data-title="Gaps & next steps">
         <div class="slide-head">
-          <div class="eyebrow">12 · GAPS &amp; NEXT STEPS</div>
+          <div class="eyebrow">13 · GAPS &amp; NEXT STEPS</div>
           <h1>What is still missing — and how to close it</h1>
           <p class="lede">An honest, filterable backlog: the gates that block go-live, the quality work still owed, and the documentation / repo hygiene needed to make this easy to hand over.</p>
         </div>
@@ -694,7 +764,7 @@
 
   <footer class="controls">
     <button id="prevBtn" type="button">← Previous</button>
-    <div class="counter"><span id="slideNow">1</span> / <span id="slideTotal">12</span> <small id="slideName">Executive overview</small></div>
+    <div class="counter"><span id="slideNow">1</span> / <span id="slideTotal">13</span> <small id="slideName">Executive overview</small></div>
     <button id="nextBtn" class="primary" type="button">Next →</button>
     <span class="hint">← → navigate · F present · N notes · T theme</span>
   </footer>

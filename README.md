@@ -33,11 +33,12 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 | **Lifecycle** | Penalty/engagement services, shared intake patterns, plan change / cancellation / suspension / portability flows and services (per repo metadata and docs). |
 | **Experience Cloud — Allos portal** | LWCs under `force-app/main/default/lwc/portal*` (home, subscriptions, requests, request form/feedback/success/start service, login shell). Branding uses **ALLO** logo with CMS label + static resource fallback; **logo sizing refined** across portal screens (deployed to the dev org in this workstream). Inline validation and UX polish applied to request flows. |
 | **Integration & ops** | `Integration_Log__c`, platform events/outbox patterns in codebase, feature flags (`ATS_Feature_Flags__c`), permission sets for personas. |
-| **Documentation & demo** | `ARCHITECTURE.md`, `BUSINESS_PROCESS.md`, `DATA_MODEL.md`, `TECHNICAL_DOCUMENTATION.md`, `IMPLEMENTATION_PLAN.md`, and [`presentation/`](presentation/) (Executive → Technical blueprint → Business process → … → Proof). |
+| **Documentation & demo** | `ARCHITECTURE.md`, `BUSINESS_PROCESS.md`, `DATA_MODEL.md`, `TECHNICAL_DOCUMENTATION.md`, `IMPLEMENTATION_PLAN.md`, and [`presentation/`](presentation/) (Executive → Technical blueprint → Business process → … → Agentforce lab → Gaps). |
 
 ### Recent notable work (changelog-style)
 
 - **Agentforce — Allo Internal Agent**: retrieved the **employee agent** authored in the dev org into `force-app/main/default/aiAuthoringBundles/` (`Allo_internal_agent_1` and `Allo_internal_agent_2`; router + six subagents, guidance-only, no actions wired). See [`docs/AGENTFORCE.md`](docs/AGENTFORCE.md) for the full inventory, org-specific values and re-retrieval steps.
+- **Agentforce lab**: added chapter 12 to the deck — an in-browser, scripted chat preview of the Allo Internal Agent (router + six subagents, sample prompts, guardrails, transcript copy). It is explicitly a **simulation**, not a live Agentforce session; deep-link it at `presentation/index.html#agent`.
 - **Allos portal logo**: made the **ALLO** logo larger and consistent across portal LWCs (home, subscriptions, requests, request form, feedback, success, start service, login shell) with responsive tweaks; deployed to the connected dev org.
 - **Portal request experience**: iterative polish including **inline validation** improvements (per commit history, e.g. *“Polish portal request flow and add inline validation”*).
 - **Interactive presentation**: added a **Technical blueprint** slide with generated metadata view (`presentation/technical-data.js`, `presentation/technical.js`), updated navigation/notes/styles, and wired scripts into `presentation/index.html`.
@@ -88,6 +89,7 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 | [`DATA_MODEL.md`](DATA_MODEL.md) | Data model specification |
 | [`TECHNICAL_DOCUMENTATION.md`](TECHNICAL_DOCUMENTATION.md) | Component-level technical reference |
 | [`docs/AGENTFORCE.md`](docs/AGENTFORCE.md) | Allo Internal Agent: design, retrieved files, org-specific values, re-retrieval |
+| [Agentforce lab](presentation/index.html#agent) | Interactive browser preview of the agent router, six subagents and guardrails |
 | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | Phased plan and gates |
 | [`presentation/README.md`](presentation/README.md) | How to run the slide deck |
 | [`use-cases/`](use-cases/) | Use-case catalogue and status |
@@ -102,7 +104,8 @@ The repo is published as a static site from `main` / root. Direct links:
 
 | Page | Link |
 |---|---|
-| **Interactive walkthrough** (12 chapters, incl. Technical blueprint and Gaps & next steps) | <https://abdoaddouli.github.io/SFDX_Telecom/presentation/> |
+| **Interactive walkthrough** (13 chapters, incl. Technical blueprint, Agentforce lab and Gaps & next steps) | <https://abdoaddouli.github.io/SFDX_Telecom/presentation/> |
+| **Agentforce lab** (deep link) | <https://abdoaddouli.github.io/SFDX_Telecom/presentation/index.html#agent> |
 | **Documentation hub** | <https://abdoaddouli.github.io/SFDX_Telecom/docs/> |
 | **Delivery board** | <https://abdoaddouli.github.io/SFDX_Telecom/docs/board.html> |
 | **Team & RACI** | <https://abdoaddouli.github.io/SFDX_Telecom/docs/team.html> |

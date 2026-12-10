@@ -26,6 +26,18 @@ The **Allo Internal Agent** is an Agentforce **employee agent** built in the `ab
 
 ---
 
+## Interactive preview
+
+The walkthrough deck now includes an **Agentforce lab** (chapter 12) that mirrors this agent's router and six subagents as a browser-side chat:
+
+- Live: <https://abdoaddouli.github.io/SFDX_Telecom/presentation/index.html#agent>
+- Local: open `presentation/index.html#agent`
+- It is a **simulation**: scripted intent routing, sample prompts, subagent cards, guardrails and transcript copy. It does **not** start an Agentforce session, read Salesforce records, call Apex, calculate fees or launch a Flow.
+
+Use it to demo the intended advisor experience while the real agent still has no actions or evaluation tests. The scripted equipment-swap answer deliberately calls out the E6 build gap instead of pretending the Flow exists end-to-end.
+
+---
+
 ## What was retrieved
 
 | Bundle | Org record id | Created | Last modified | Repo path |
@@ -139,6 +151,7 @@ Result: **Passed** — deploy id `0Afbm00000rxeqxCAA`, 5 components validated, 0
 
 ## Related
 
+- [Agentforce lab (browser preview)](../presentation/index.html#agent)
 - [Portal build status](E7-PORTAL-BUILD.md)
 - [Build checkpoint](BUILD-CHECKPOINT.md)
 - [Architecture](../ARCHITECTURE.md)
