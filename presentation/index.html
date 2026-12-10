@@ -668,12 +668,12 @@
               <span class="gap-effort" title="Estimated effort">S</span>
               <h3>Clean the repository root</h3>
             </div>
-            <p class="gap-why">Around seventy <code>deploy_*.json</code>, <code>debug_*.json</code>, <code>full_suite_*.json</code> files, scratch <code>_*.js</code> scripts and wireframe HTML files sit next to the real project files.</p>
+            <p class="gap-why">Around seventy <code>deploy_*.json</code>, <code>debug_*.json</code> and <code>full_suite_*.json</code> files plus scratch <code>_*.js</code> scripts still sit next to the real project files. The portal wireframes have already moved to <code>docs/wireframes/</code>.</p>
             <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
             <div class="gap-fix" hidden>
               <ul>
-                <li>Delete scratch output or move it under <code>docs/archive/</code>.</li>
-                <li>Move wireframe HTML into <code>docs/wireframes/</code>.</li>
+                <li>Delete the scratch output or move it under <code>docs/archive/</code>.</li>
+                <li>Move the remaining <code>_*.js</code> generators next to the assets they build.</li>
                 <li>Extend <code>.gitignore</code> so deploy/test JSON is no longer tracked.</li>
               </ul>
             </div>

@@ -172,7 +172,7 @@
 ### E7 portal restart (2026-11-23)
 
 - Confirmed Experience Cloud site `Allo` active (`0DBbm0000000001EAA`, `/allo`) with guest user `Allo Guest User`; no customer/portal users and no `ats_PortalUser` assignments.
-- Added static wireframes `home.html`, `login.html`, `sign-up.html`, `index.html`, `track-requests.html`, `submit-request.html`, and `assets/allo-logo.svg`; all internal links now resolve.
+- Added static wireframes `docs/wireframes/home.html`, `docs/wireframes/login.html`, `docs/wireframes/sign-up.html`, `docs/wireframes/index.html`, `docs/wireframes/track-requests.html`, `docs/wireframes/submit-request.html`, and `docs/wireframes/assets/allo-logo.svg`; all internal links now resolve.
 - Deployed `Portal_Request_Intake` Screen Flow (`0Afbm00000pNVXBCA4`, active FlowDefinition `300bm00003Sj113AAB`). It gates on `Portal_Requests_Enabled__c`, derives Account/Contact from the logged-in user, sets `Channel = Portal`, and calls `LifecycleRequestService`. No Apex controller is exposed to the portal UI.
 - Updated `ats_PortalUser` (`0Afbm00000pNSFFCA4`) with Apex access to `LifecycleRequestService` and Flow access to `Portal_Request_Intake`; verified via `SetupEntityAccess`. Required fields were not added as permission-set FLS because the platform rejects FLS on required fields.
 - Built four LWC bundles (`portalHome`, `portalSubscriptions`, `portalRequests`, `portalRequestForm`) plus three data-provider Flows (`Portal_Home`, `Portal_My_Subscriptions`, `Portal_Track_Requests`) and converted `Portal_Request_Intake` to the Flow-screen form LWC. All records are filtered server-side by `$User.ContactId`; no portal Apex controller was added; asset details use the LDS `getRecords` wire adapter.

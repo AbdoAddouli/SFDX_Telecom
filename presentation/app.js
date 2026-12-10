@@ -820,9 +820,6 @@
 
   /* ---------- Wiring ---------- */
   function wire() {
-    const docsLink = $('#docsLink');
-    if (docsLink && location.hostname.endsWith('github.io')) docsLink.href = 'docs/index.html';
-
     $('#prevBtn').addEventListener('click', () => show(current - 1));
     $('#nextBtn').addEventListener('click', () => show(current + 1));
     $('#notesBtn').addEventListener('click', () => toggleNotes());

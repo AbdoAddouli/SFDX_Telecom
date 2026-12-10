@@ -2,6 +2,8 @@
 
 A presentation-ready UI for the whole SFDX Telecom project. It is a static, dependency-free slide deck with small interactive labs, so it can be opened from disk, hosted anywhere, or projected in a meeting.
 
+Live: **https://abdoaddouli.github.io/SFDX_Telecom/presentation/index.html** (the site landing page at the repo root links to it, plus the docs hub, board and team pages).
+
 ## Open it
 
 - Double-click `presentation/index.html`, or

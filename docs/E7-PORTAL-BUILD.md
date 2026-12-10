@@ -2,8 +2,9 @@
 
 ## Decision on the HTML wireframes
 
-The current workspace HTML files (`home.html`, `login.html`, `sign-up.html`, `index.html`,
-`track-requests.html`, `submit-request.html`) are treated as the authoritative **design
+The current workspace HTML files (`docs/wireframes/home.html`, `docs/wireframes/login.html`,
+`docs/wireframes/sign-up.html`, `docs/wireframes/index.html`, `docs/wireframes/track-requests.html`,
+`docs/wireframes/submit-request.html`) are treated as the authoritative **design
 reference**. They were not modified during this slice. `login.html` and `sign-up.html` remain
 wireframes only: authentication and registration stay on standard Experience Cloud components.
 

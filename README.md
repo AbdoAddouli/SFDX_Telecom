@@ -42,7 +42,7 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 - **Agentforce (guidance)**: documented options for an **internal** vs **portal** Agentforce agent strategy in project discussions (no org automation in this repo beyond metadata).
 
 - **Gaps & next steps slide**: a filterable backlog (Gates / Next / Docs & hygiene) with expandable closing steps and a **Copy open items** action, so the honest open-items review lives in the deck itself.
-- **GitHub Pages**: added a Pages workflow that publishes the walkthrough at the site root and the docs hub under `/docs/`.
+- **GitHub Pages**: the repo root is now a landing page (walkthrough, docs hub, board, team), with the deck and docs served as static paths; portal wireframes moved to `docs/wireframes/`.
 
 > For a precise history, see `git log` and the `presentation/` folder.
 
@@ -92,16 +92,17 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 
 ## Live site (GitHub Pages)
 
-The interactive deck and the documentation hub are published as one static site by [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+The repo is published as a static site from `main` / root — **https://abdoaddouli.github.io/SFDX_Telecom/**.
 
 | Path | Content |
 |---|---|
-| `/` | Interactive walkthrough ([`presentation/`](presentation/)) — 12 chapters, including the generated **Technical blueprint** and **Gaps & next steps** |
-| `/docs/` | Documentation hub ([`docs/index.html`](docs/index.html)): blueprint, workload board, team and RACI |
+| `/` | Landing page — pick the walkthrough, docs hub, board or team map |
+| `/presentation/` | Interactive walkthrough (12 chapters, incl. the generated **Technical blueprint** and **Gaps & next steps**) |
+| `/docs/` | Documentation hub: blueprint, workload board, team/RACI, plus the original portal wireframes under `/docs/wireframes/` |
 
-**One-time setup:** repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. The next push to `main` publishes `https://<owner>.github.io/SFDX_Telecom/`.
+There is no build step: GitHub Pages serves the committed static files, and every page is plain HTML/CSS/JS. First deploy after enabling Pages can take a minute; hard-refresh if you still see an old page.
 
-Local preview: open `presentation/index.html` or `docs/index.html` directly — there is no build step.
+Local preview: open `index.html`, `presentation/index.html` or `docs/index.html` directly.
 
 ---
 
@@ -140,7 +141,9 @@ force-app/main/default/
 presentation/         Interactive HTML deck (open index.html)
 data/                 Seed CSVs / data assets (where present)
 scripts/              Utility scripts (where present)
-docs/                 Additional documentation assets
+docs/                 Documentation hub (index.html, board.html, team.html)
+docs/wireframes/      Original portal HTML wireframes (design reference)
+index.html            Static GitHub Pages landing page
 ```
 
 ---
