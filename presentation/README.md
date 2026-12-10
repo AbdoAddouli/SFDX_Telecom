@@ -22,6 +22,7 @@ A presentation-ready UI for the whole SFDX Telecom project. It is a static, depe
 | 09 Allos portal | Clickable Home / Subscriptions / Requests / Submit mock with cross-user guard demo |
 | 10 Integration | Live-flag toggles and audit-event outbox animation |
 | 11 Proof & next | Evidence cards, gated items and a copyable summary |
+| 12 Gaps & next steps | Filterable backlog (Gates / Next / Docs & hygiene) with expandable closing steps and a copyable open-items list |
 
 ## Presenter controls
 

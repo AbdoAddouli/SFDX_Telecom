@@ -76,6 +76,12 @@
       'Be transparent: 257/257 is the last recorded full local suite; targeted portal verification was done in the dev org.',
       'Call out the gated items rather than hiding them: real BSS Named Credential, guest Lead permissions, IDOR/FLS tests.',
       'Close with the principle: nothing goes live until an endpoint, auth and a real consumer exist.'
+    ],
+    gaps: [
+      'This is the honest open-items list from the repo review, not a sales slide. Filter by Gates, Next or Docs, then expand a card for the closing steps.',
+      'Six gates block go-live: publish the portal pages, create a portal user, add IDOR/FLS tests, connect real BSS, build equipment swap, and re-run the full suite.',
+      'Docs and hygiene are quick wins: fix the E7 status drift, add DEPLOYMENT/ASSUMPTIONS/LICENSE/CONTRIBUTING/SECURITY, and archive the ~70 root debug JSON files.',
+      'Copy open items pastes only the visible backlog as text so it can go straight into a tracker.'
     ]
   };
 
@@ -754,8 +760,69 @@
     }
   }
 
+  /* ---------- Gaps & next steps ---------- */
+  function initGaps() {
+    const grid = $('#gapGrid');
+    if (!grid) return;
+    const cards = $$('.gap-card', grid);
+    const count = $('#gapCount');
+
+    function applyFilter(filter) {
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.cat === filter;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      count.textContent = `${shown} of ${cards.length} open items`;
+    }
+
+    $('#gapFilters').addEventListener('click', (event) => {
+      const chip = event.target.closest('.chip[data-gap-filter]');
+      if (!chip) return;
+      $$('#gapFilters .chip').forEach((item) => item.classList.toggle('on', item === chip));
+      applyFilter(chip.dataset.gapFilter);
+    });
+
+    grid.addEventListener('click', (event) => {
+      const toggle = event.target.closest('.gap-toggle');
+      if (!toggle) return;
+      const card = toggle.closest('.gap-card');
+      const fix = card.querySelector('.gap-fix');
+      const open = !card.classList.contains('is-open');
+      card.classList.toggle('is-open', open);
+      fix.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.innerHTML = open
+        ? 'Hide steps <span aria-hidden="true">−</span>'
+        : 'How to close <span aria-hidden="true">+</span>';
+    });
+
+    $('#copyGaps').addEventListener('click', async () => {
+      const lines = ['ATS Telecom — open items'];
+      cards.filter((card) => !card.hidden).forEach((card) => {
+        const tag = card.querySelector('.gap-tag').textContent.trim();
+        const title = card.querySelector('h3').textContent.trim();
+        const why = card.querySelector('.gap-why').textContent.trim();
+        lines.push(`- [${tag}] ${title} — ${why}`);
+      });
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        $('#gapCopyStatus').textContent = 'Copied';
+      } catch (error) {
+        $('#gapCopyStatus').textContent = 'Copy unavailable — select manually';
+      }
+      setTimeout(() => { $('#gapCopyStatus').textContent = ''; }, 2200);
+    });
+
+    applyFilter('all');
+  }
+
   /* ---------- Wiring ---------- */
   function wire() {
+    const docsLink = $('#docsLink');
+    if (docsLink && location.hostname.endsWith('github.io')) docsLink.href = 'docs/index.html';
+
     $('#prevBtn').addEventListener('click', () => show(current - 1));
     $('#nextBtn').addEventListener('click', () => show(current + 1));
     $('#notesBtn').addEventListener('click', () => toggleNotes());
@@ -892,6 +959,8 @@
     });
     renderFlags();
     $('#publishEvent').addEventListener('click', publishEvent);
+
+    initGaps();
 
     $('#copySummary').addEventListener('click', async () => {
       const summary = [

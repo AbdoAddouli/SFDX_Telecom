@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATS Telecom — Interactive Solution Walkthrough</title>
-<meta name="description" content="A presentation-ready, interactive walkthrough of the ATS Telecom Salesforce platform: architecture, pricing, activation, lifecycle, portal, integration and proof.">
+<meta name="description" content="A presentation-ready, interactive walkthrough of the ATS Telecom Salesforce platform: architecture, pricing, activation, lifecycle, portal, integration, proof and an honest, filterable gaps and next-steps backlog.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,6 +19,7 @@
     </div>
     <div class="top-actions">
       <span class="env-badge"><i></i> DEV ORG · SANDBOX</span>
+      <a class="icon-btn" id="docsLink" href="../docs/index.html" title="Open the interactive documentation hub">Docs hub</a>
       <button class="icon-btn" id="notesBtn" type="button" title="Toggle presenter notes (N)">Notes</button>
       <button class="icon-btn" id="themeBtn" type="button" title="Toggle theme (T)">Dark</button>
       <button class="icon-btn primary" id="fullBtn" type="button" title="Presentation mode (F)">Present</button>
@@ -164,7 +165,7 @@
       <!-- 04 DATA MODEL -->
       <section class="slide" data-id="data-model" data-title="Data model">
         <div class="slide-head">
-          <div class="eyebrow">04 · DATA MODEL</div>
+          <div class="eyebrow">05 · DATA MODEL</div>
           <h1>Commercial spine + telecom domain + config</h1>
           <p class="lede">Six custom objects, fourteen extended standard objects and two custom metadata types. Use the relationship diagram to see how objects link, or click any object for its fields and relationships.</p>
         </div>
@@ -309,7 +310,7 @@
       <!-- 05 PRICING -->
       <section class="slide" data-id="pricing" data-title="Catalogue and server-side pricing">
         <div class="slide-head">
-          <div class="eyebrow">05 · CATALOGUE &amp; PRICING</div>
+          <div class="eyebrow">06 · CATALOGUE &amp; PRICING</div>
           <h1>Metadata-driven rules, server-computed price</h1>
           <p class="lede"><code>CatalogQueryService</code> is the only read path for advisor and portal callers. Change the inputs and watch which rules fire. Values below are an illustrative preview; production values come from <code>Pricing_Rule__mdt</code>.</p>
         </div>
@@ -345,7 +346,7 @@
       <!-- 06 ACTIVATION -->
       <section class="slide" data-id="activation" data-title="Quote to activation">
         <div class="slide-head">
-          <div class="eyebrow">06 · COMMERCE &amp; ACTIVATION</div>
+          <div class="eyebrow">07 · COMMERCE &amp; ACTIVATION</div>
           <h1>Atomic order activation with a replaceable BSS boundary</h1>
           <p class="lede">The wizard hands off to a server-side transaction. Run the three scenarios to see savepoints, idempotency and the simulated gateway behaviour.</p>
         </div>
@@ -370,7 +371,7 @@
       <!-- 07 LIFECYCLE -->
       <section class="slide" data-id="lifecycle" data-title="Subscription lifecycle">
         <div class="slide-head">
-          <div class="eyebrow">07 · LIFECYCLE</div>
+          <div class="eyebrow">08 · LIFECYCLE</div>
           <h1>Every change is a request, not a direct write</h1>
           <p class="lede">One intake path creates <code>Customer_Request__c</code> and a linked <code>Case</code>, computes fees server-side, applies approval thresholds and routes fulfilment. Pick a scenario.</p>
         </div>
@@ -384,7 +385,7 @@
       <!-- 08 PORTAL -->
       <section class="slide" data-id="portal" data-title="Allos customer portal">
         <div class="slide-head">
-          <div class="eyebrow">08 · EXPERIENCE CLOUD PORTAL</div>
+          <div class="eyebrow">09 · EXPERIENCE CLOUD PORTAL</div>
           <h1>Allos portal: self-service with server-derived identity</h1>
           <p class="lede">Home, My Subscriptions, Track My Requests and Submit a Request are Flow + LWC builds. Contact/Account come from <code>$User.ContactId</code>; the browser never sends them.</p>
         </div>
@@ -408,7 +409,7 @@
       <!-- 09 INTEGRATION -->
       <section class="slide" data-id="integration" data-title="Integration and reliability">
         <div class="slide-head">
-          <div class="eyebrow">09 · INTEGRATION</div>
+          <div class="eyebrow">10 · INTEGRATION</div>
           <h1>Flag-off scaffolds, rollback-safe audit</h1>
           <p class="lede">Real endpoints are not cut over. Toggle a flag to see which gateway is selected. Then publish an audit event to see the outbox path that survives transaction rollback.</p>
         </div>
@@ -431,7 +432,7 @@
       <!-- 10 PROOF -->
       <section class="slide" data-id="proof" data-title="Proof and roadmap">
         <div class="slide-head">
-          <div class="eyebrow">10 · PROOF &amp; NEXT</div>
+          <div class="eyebrow">11 · PROOF &amp; GATES</div>
           <h1>What is proven, what is still gated</h1>
           <p class="lede">Evidence from the org and CI. Be transparent about what is simulated or pending — that is part of the design, not an omission.</p>
         </div>
@@ -451,6 +452,238 @@
         <span class="copy-status" id="copyStatus" aria-live="polite"></span>
       </section>
 
+      <!-- 12 GAPS & NEXT STEPS -->
+      <section class="slide" data-id="gaps" data-title="Gaps & next steps">
+        <div class="slide-head">
+          <div class="eyebrow">12 · GAPS &amp; NEXT STEPS</div>
+          <h1>What is still missing — and how to close it</h1>
+          <p class="lede">An honest, filterable backlog: the gates that block go-live, the quality work still owed, and the documentation / repo hygiene needed to make this easy to hand over.</p>
+        </div>
+
+        <div class="gap-toolbar">
+          <div class="chip-row" id="gapFilters" role="group" aria-label="Filter open items">
+            <button class="chip on" data-gap-filter="all" type="button">All <b>12</b></button>
+            <button class="chip" data-gap-filter="gate" type="button">Gates <b>6</b></button>
+            <button class="chip" data-gap-filter="next" type="button">Next <b>3</b></button>
+            <button class="chip" data-gap-filter="docs" type="button">Docs &amp; hygiene <b>3</b></button>
+          </div>
+          <div class="gap-toolbar-right">
+            <span class="gap-count" id="gapCount" aria-live="polite"></span>
+            <button class="action-btn" id="copyGaps" type="button">Copy open items</button>
+            <span class="copy-status" id="gapCopyStatus" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="gap-grid" id="gapGrid">
+
+          <article class="gap-card" data-cat="gate" data-effort="M">
+            <div class="gap-card-head">
+              <span class="gap-tag gate">Gate</span>
+              <span class="gap-effort" title="Estimated effort">M</span>
+              <h3>Assemble &amp; publish the portal pages</h3>
+            </div>
+            <p class="gap-why">Flows and LWCs are deployed and active, but the Experience Builder pages and navigation were never assembled — so customers cannot reach the components yet.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Create pages <code>home</code>, <code>subscriptions</code>, <code>requests</code>, <code>submit-request</code>.</li>
+                <li>Drop the matching <b>Flow</b> component on each page and keep standard Login / Sign Up on auth pages.</li>
+                <li>Add nav items, publish the <b>Allo</b> site, then re-verify the logo on every page.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="gate" data-effort="S">
+            <div class="gap-card-head">
+              <span class="gap-tag gate">Gate</span>
+              <span class="gap-effort" title="Estimated effort">S</span>
+              <h3>Create a portal user &amp; assign <code>ats_PortalUser</code></h3>
+            </div>
+            <p class="gap-why">No community user exists and the portal permission set is unassigned, so the self-service journey has never run as a real customer.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Get explicit approval, then create one test Experience Cloud user.</li>
+                <li>Link the user to a <b>Contact</b> and assign <code>ats_PortalUser</code>.</li>
+                <li>Run the E7 exit gate: customer cancels → advisor sees it in the 360 view.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="gate" data-effort="M">
+            <div class="gap-card-head">
+              <span class="gap-tag gate">Gate</span>
+              <span class="gap-effort" title="Estimated effort">M</span>
+              <h3>Portal IDOR / FLS regression tests</h3>
+            </div>
+            <p class="gap-why">Identity is derived from <code>$User.ContactId</code>, but there is no automated proof that a customer cannot read another customer's lines or requests.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Add negative Apex/Flow tests for cross-account reads and guest access.</li>
+                <li>Assert field-level read on subscription, request and case data.</li>
+                <li>Record the run id next to the E7 exit-gate evidence.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="gate" data-effort="L">
+            <div class="gap-card-head">
+              <span class="gap-tag gate">Gate</span>
+              <span class="gap-effort" title="Estimated effort">L</span>
+              <h3>Connect the real BSS (E8)</h3>
+            </div>
+            <p class="gap-why">Provisioning still uses <code>SimulatedBssProvisioningGateway</code> and returns <code>SIM-*</code> ids. All four live flags are off; there is no <code>BSS_Api</code> Named Credential or consumer.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Obtain endpoint, auth model and a real consumer (business sign-off).</li>
+                <li>Create the Named Credential + <code>External_Api__mdt</code> records, wire the real gateway.</li>
+                <li>Flip flags one at a time behind failing-endpoint and reconciliation tests.</li>
+                <li>Enable live status reconciliation and the BI/CDC feed.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="gate" data-effort="M">
+            <div class="gap-card-head">
+              <span class="gap-tag gate">Gate</span>
+              <span class="gap-effort" title="Estimated effort">M</span>
+              <h3>Equipment swap (E6 — last lifecycle gap)</h3>
+            </div>
+            <p class="gap-why">Every other lifecycle action has an intake path, service and tests. Equipment swap is the only use case still unimplemented end-to-end.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Define swap rules: eligibility window, fee/penalty and inventory source.</li>
+                <li>Add the service behind <code>LifecycleRequestService</code>, a Flow screen and portal entry.</li>
+                <li>Cover success, fee, expiry and BSS rollback with tests.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="gate" data-effort="S">
+            <div class="gap-card-head">
+              <span class="gap-tag gate">Gate</span>
+              <span class="gap-effort" title="Estimated effort">S</span>
+              <h3>Re-run the full Apex suite after portal work</h3>
+            </div>
+            <p class="gap-why">The last recorded full run (257/257, <code>707bm00001Yovlk</code>) predates the recent portal, LWC and logo changes. Targeted checks passed; the suite has not been re-baselined.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Run <code>sf apex run test --test-level RunLocalTests</code> in the dev org.</li>
+                <li>Record the new run id and pass count in the checkpoint and this deck.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="next" data-effort="S">
+            <div class="gap-card-head">
+              <span class="gap-tag next">Next</span>
+              <span class="gap-effort" title="Estimated effort">S</span>
+              <h3>Close the open business questions</h3>
+            </div>
+            <p class="gap-why">Q1/BQ1 (plan change = amend or new contract) still needs Finance + Sales Ops sign-off. The cancellation approval threshold is a <b>0 placeholder</b> until Finance supplies an amount.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Obtain written decisions and record them in the assumptions log.</li>
+                <li>Set the threshold value and update the affected metadata defaults.</li>
+                <li>Re-run the lifecycle tests that read those values.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="next" data-effort="S">
+            <div class="gap-card-head">
+              <span class="gap-tag next">Next</span>
+              <span class="gap-effort" title="Estimated effort">S</span>
+              <h3>Turn on CI org validation</h3>
+            </div>
+            <p class="gap-why">The GitHub Action validates XML/JSON, but the deploy + <code>RunLocalTests</code> job is skipped because the <code>SFDX_AUTH_URL</code> repository secret is not configured.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Create an auth URL for a CI-only org and store it as <code>SFDX_AUTH_URL</code>.</li>
+                <li>Confirm the org-validation job runs green on a test PR.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="next" data-effort="L">
+            <div class="gap-card-head">
+              <span class="gap-tag next">Next</span>
+              <span class="gap-effort" title="Estimated effort">L</span>
+              <h3>Agentforce: from design to a working agent</h3>
+            </div>
+            <p class="gap-why">The internal "Allo Internal Agent" strategy, topics and prompts were designed in discussion, but no Agentforce metadata, topics, actions or org configuration has been built.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Build the internal agent first (console), then a separate portal agent with its own permissions.</li>
+                <li>Add actions that wrap existing services — never duplicate pricing logic.</li>
+                <li>Test with the advisor persona before exposing anything to customers.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="docs" data-effort="S">
+            <div class="gap-card-head">
+              <span class="gap-tag docs">Docs</span>
+              <span class="gap-effort" title="Estimated effort">S</span>
+              <h3>Fix documentation drift</h3>
+            </div>
+            <p class="gap-why"><code>IMPLEMENTATION_PLAN.md</code> still calls E7 "deferred (licence required)" in two places while the E7 section says it restarted, and several counts/status statements are older than the tree.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Make E7 status consistent (in progress, not deferred).</li>
+                <li>Refresh counts against <code>force-app/main/default</code>.</li>
+                <li>Point every doc at one source of truth for phase status.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="docs" data-effort="S">
+            <div class="gap-card-head">
+              <span class="gap-tag docs">Docs</span>
+              <span class="gap-effort" title="Estimated effort">S</span>
+              <h3>Add missing top-level documents</h3>
+            </div>
+            <p class="gap-why">The repo has strong architecture docs but no <code>DEPLOYMENT.md</code>, <code>ASSUMPTIONS.md</code>, <code>LICENSE</code>, <code>CONTRIBUTING.md</code> or <code>SECURITY.md</code> — the basics a new owner looks for first.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Write <code>DEPLOYMENT.md</code> (auth, deploy, seed, permset, portal publish).</li>
+                <li>Write <code>ASSUMPTIONS.md</code> for the open BQs and resolved decisions.</li>
+                <li>Add a licence and contribution/security notes (or a private-repo note).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="gap-card" data-cat="docs" data-effort="S">
+            <div class="gap-card-head">
+              <span class="gap-tag docs">Hygiene</span>
+              <span class="gap-effort" title="Estimated effort">S</span>
+              <h3>Clean the repository root</h3>
+            </div>
+            <p class="gap-why">Around seventy <code>deploy_*.json</code>, <code>debug_*.json</code>, <code>full_suite_*.json</code> files, scratch <code>_*.js</code> scripts and wireframe HTML files sit next to the real project files.</p>
+            <button class="gap-toggle" type="button" aria-expanded="false">How to close <span aria-hidden="true">+</span></button>
+            <div class="gap-fix" hidden>
+              <ul>
+                <li>Delete scratch output or move it under <code>docs/archive/</code>.</li>
+                <li>Move wireframe HTML into <code>docs/wireframes/</code>.</li>
+                <li>Extend <code>.gitignore</code> so deploy/test JSON is no longer tracked.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="footnote">Filter by category, expand any card for the closing steps, then <b>Copy open items</b> to paste the backlog into a tracker. Nothing here is hidden elsewhere in the deck — this is the single honest list.</p>
+      </section>
+
     </main>
 
     <aside class="notes-panel" id="notesPanel" aria-hidden="true">
@@ -461,7 +694,7 @@
 
   <footer class="controls">
     <button id="prevBtn" type="button">← Previous</button>
-    <div class="counter"><span id="slideNow">1</span> / <span id="slideTotal">11</span> <small id="slideName">Executive overview</small></div>
+    <div class="counter"><span id="slideNow">1</span> / <span id="slideTotal">12</span> <small id="slideName">Executive overview</small></div>
     <button id="nextBtn" class="primary" type="button">Next →</button>
     <span class="hint">← → navigate · F present · N notes · T theme</span>
   </footer>

@@ -503,6 +503,7 @@ footer{
     <div class="search-results" id="searchResults"></div>
   </div>
   <div class="topbar-actions">
+    <a class="tb-btn" id="deckLink" href="../presentation/index.html" title="Open the interactive solution walkthrough">▶ Walkthrough</a>
     <button class="tb-btn" id="themeBtn" title="Toggle dark mode">🌙</button>
     <a class="tb-btn" href="https://github.com/AbdoAddouli/SFDX_Telecom" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
   </div>
@@ -4201,6 +4202,14 @@ function drawChips(host, items, current){
     els.forEach(function(el){ el.style.opacity = ""; el.style.transform = ""; });
     io.disconnect();
   }, 8000);
+})();
+</script>
+<script>
+/* On GitHub Pages the walkthrough is served at the site root, docs at /docs/. */
+(function () {
+  if (!location.hostname.endsWith('github.io')) return;
+  var link = document.getElementById('deckLink');
+  if (link) link.href = '../index.html';
 })();
 </script>
 </body>
