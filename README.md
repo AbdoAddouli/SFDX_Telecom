@@ -7,6 +7,7 @@
 Deployable Salesforce metadata for a telecom operator’s catalogue, server-side pricing, fibre eligibility, advisor journey, activation, lifecycle flows, and an Experience Cloud **Allos portal** — built to be server-authoritative, auditable, and bulk-safe.
 
 [![Salesforce API](https://img.shields.io/badge/Salesforce%20API-68.0-00A1E0?logo=salesforce&logoColor=white)](https://developer.salesforce.com/)
+[![Live site](https://img.shields.io/badge/live%20site-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white)](https://abdoaddouli.github.io/SFDX_Telecom/)
 [![Source](https://img.shields.io/badge/source-force--app%2Fmain%2Fdefault-1798c1)](force-app/main/default)
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![Metadata](https://img.shields.io/badge/metadata-deployable-blueviolet)](force-app/main/default)
@@ -92,15 +93,21 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 
 ## Live site (GitHub Pages)
 
-The repo is published as a static site from `main` / root — **https://abdoaddouli.github.io/SFDX_Telecom/**.
+**🌐 Start here: <https://abdoaddouli.github.io/SFDX_Telecom/>**
 
-| Path | Content |
+The repo is published as a static site from `main` / root. Direct links:
+
+| Page | Link |
 |---|---|
-| `/` | Landing page — pick the walkthrough, docs hub, board or team map |
-| `/presentation/` | Interactive walkthrough (12 chapters, incl. the generated **Technical blueprint** and **Gaps & next steps**) |
-| `/docs/` | Documentation hub: blueprint, workload board, team/RACI, plus the original portal wireframes under `/docs/wireframes/` |
+| **Interactive walkthrough** (12 chapters, incl. Technical blueprint and Gaps & next steps) | <https://abdoaddouli.github.io/SFDX_Telecom/presentation/> |
+| **Documentation hub** | <https://abdoaddouli.github.io/SFDX_Telecom/docs/> |
+| **Delivery board** | <https://abdoaddouli.github.io/SFDX_Telecom/docs/board.html> |
+| **Team & RACI** | <https://abdoaddouli.github.io/SFDX_Telecom/docs/team.html> |
+| **Portal wireframes** | <https://abdoaddouli.github.io/SFDX_Telecom/docs/wireframes/home.html> |
 
 There is no build step: GitHub Pages serves the committed static files, and every page is plain HTML/CSS/JS. First deploy after enabling Pages can take a minute; hard-refresh if you still see an old page.
+
+Deck controls: **← / →** or **Space** to navigate, **N** presenter notes, **T** light/dark theme, **F** fullscreen.
 
 Local preview: open `index.html`, `presentation/index.html` or `docs/index.html` directly.
 
