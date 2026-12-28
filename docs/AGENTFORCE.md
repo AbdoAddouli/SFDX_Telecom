@@ -1,11 +1,25 @@
 # Agentforce — Allo Internal Agent
 
-The **Allo Internal Agent** is an Agentforce **employee agent** built in the `abdo@telecom.com` dev org and retrieved into this repository on **2026-12-10**. It is a guidance-and-navigation assistant for ATS Telecom advisors: it explains customer context, lifecycle processes and statuses, and points advisors to governed intake Flows. It does **not** read records, calculate prices/fees/eligibility, or write data unless an action is explicitly wired (none are yet).
+The **Allo Internal Agent** is an Agentforce **employee agent** built in the `abdo@telecom.com` dev org and retrieved into this repository on **2026-12-10**. It is a guidance-and-navigation assistant for ALLO advisors: it explains customer context, lifecycle processes and statuses, and points advisors to governed intake Flows. It does **not** read records, calculate prices/fees/eligibility, or write data unless an action is explicitly wired (none are yet).
 
 > **Source of truth:** `force-app/main/default/aiAuthoringBundles/`
 > **Org:** `https://orgfarm-b39f661169-dev-ed.develop.my.salesforce.com` (`00Dbm000014hQqrEAE`)
 
 ---
+
+## ALLO Portal Agent (customer-facing)
+
+The **ALLO Portal Agent** is a separate Agentforce Service Agent embedded in the ALLO Experience Cloud portal for logged-in customers (English primary, French allowed). It covers fibre eligibility guidance, products/plans, portal navigation and request lifecycle — using the portal's real navigation (Home, My Subscriptions, Track My Requests, Submit a Request).
+
+**Verified read-only actions (live):**
+
+| Action | What it does | Verification |
+|---|---|---|
+| Get My Subscription | Returns plan, status, monthly amount and renewal date | Customer must provide their line number; no match → refused |
+| Get My Request Status | Returns request type, status and fee for a `REQ-xxxx` reference | Line number must match the request; wrong number → "Verification failed", no details disclosed |
+
+Guardrails: no record creation/updates, no price/fee calculation, no definitive eligibility confirmation. Human escalation routes to the Allo Portal Support queue (advisor presence/acceptance still to be completed in the org). Channel User Verification is not yet enabled — enable it before adding any personalised write actions.
+
 
 ## At a glance
 

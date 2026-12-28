@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATS Telecom — Interactive Blueprint</title>
-<meta name="description" content="Navigate the ATS Telecom Salesforce platform: an interactive solution walkthrough, the technical documentation hub, the delivery board and the team map.">
+<title>ALLO — Interactive Blueprint</title>
+<meta name="description" content="Navigate ALLO, the Salesforce telecom platform: an interactive solution walkthrough, the technical documentation hub, the delivery board and the team map.">
 <style>
   :root{
     --navy:#032d60; --navy-2:#014486; --navy-3:#0b5cab;
@@ -80,6 +80,14 @@
     padding:9px 15px; font-size:13px; font-weight:600; box-shadow:0 4px 14px rgba(3,45,96,.06);
   }
   .link-chip:hover{border-color:var(--orange); color:var(--navy)}
+  .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:30px}
+  .demo{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .demo h3{margin:0 0 6px;font-size:16px}.demo p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+  .demo a{font-weight:800;color:var(--navy-3);text-decoration:none;font-size:13px}
+  .quick{background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px;margin-bottom:30px;box-shadow:var(--shadow)}
+  .quick h2{margin:0 0 8px;font-size:20px}.quick p{color:rgba(255,255,255,.82);font-size:14px}
+  .quick pre{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.6}
+  .proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.proof span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
   footer{border-top:1px solid var(--line); margin-top:30px; padding:22px 0 34px; color:var(--muted); font-size:12.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
   footer a{color:var(--navy-3); text-decoration:none}
   footer a:hover{text-decoration:underline}
@@ -95,9 +103,9 @@
 <header class="hero">
   <div class="wrap">
     <div class="topbar">
-      <a class="brand" href="index.html" aria-label="ATS Telecom home">
+      <a class="brand" href="index.html" aria-label="ALLO home">
         <span class="mark">A</span>
-        <span class="brand-text"><strong>ALLO</strong><small>ATS Telecom · Interactive Blueprint</small></span>
+        <span class="brand-text"><strong>ALLO</strong><small>SFDX Telecom · Interactive Blueprint</small></span>
       </a>
       <a class="ghost-btn" href="https://github.com/AbdoAddouli/SFDX_Telecom" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
@@ -105,7 +113,7 @@
     <div class="hero-body">
       <div class="eyebrow">Salesforce · Telecom platform</div>
       <h1>Explore the platform,<br>from catalogue to customer.</h1>
-      <p class="lede">Server-authoritative pricing, guided selling, atomic activation, subscription lifecycle and the Allos customer portal — documented, interactive and deployable.</p>
+      <p class="lede">Server-authoritative pricing, guided selling, atomic activation, subscription lifecycle and the ALLO customer portal, with an Agentforce portal agent that answers verified subscription and request-status questions — documented, interactive and deployable.</p>
       <div class="stats">
         <span class="stat"><b>13</b>walkthrough chapters</span>
         <span class="stat"><b>192</b>Apex classes</span>
@@ -117,6 +125,26 @@
 </header>
 
 <main class="wrap">
+  <div class="section-head">
+    <div><h2>Watch ALLO in action</h2><p>Three short demos — business story, inside the org, and the customer portal with its agent.</p></div>
+  </div>
+  <div class="demo-grid">
+    <div class="demo"><h3>▶ Client Demo</h3><p>The end-to-end customer story: eligibility, pricing, guided selling, activation and lifecycle.</p><a href="https://abdoaddouli.github.io/portfolio/videos/ALLO-Client-Scenario-Final.mp4" target="_blank" rel="noopener">Watch the Client Demo →</a></div>
+    <div class="demo"><h3>▶ Technical Demo</h3><p>Inside the org: catalogue, pricing, quote, order, subscription and how the data connects.</p><a href="https://abdoaddouli.github.io/portfolio/videos/ALLO-CTO-Org-Demonstration.mp4" target="_blank" rel="noopener">Watch the Technical Demo →</a></div>
+    <div class="demo"><h3>▶ Portal Demo</h3><p>Customer portal navigation, self-service requests and the ALLO Portal Agent answering verified questions.</p><a href="https://abdoaddouli.github.io/portfolio/videos/ALLO-Portal-Navigation-Demo.mp4" target="_blank" rel="noopener">Watch the Portal Demo →</a></div>
+  </div>
+
+  <section class="quick" aria-label="Quick start">
+    <h2>Quick start — deploy it yourself</h2>
+    <p>Deployable Salesforce metadata (API 68.0) from <code>force-app/main/default</code>. Pricing runs on custom metadata + Apex, so no Revenue Cloud Advanced licence is assumed. The BSS gateway is simulated today; the portal agent&rsquo;s verified actions are read-only.</p>
+    <pre>git clone https://github.com/AbdoAddouli/SFDX_Telecom.git
+cd SFDX_Telecom
+sf org login web --alias allo-dev --set-default
+sf project deploy start --source-dir force-app/main/default --target-org allo-dev --wait 30
+sf apex run test --target-org allo-dev --test-level RunLocalTests --result-format human --wait 60</pre>
+    <div class="proof"><span>192 Apex classes</span><span>30 test classes</span><span>13 Flows</span><span>80 use cases</span><span>CI: GitHub Actions</span><span>Portal agent: verified read-only actions</span></div>
+  </section>
+
   <div class="section-head">
     <div>
       <h2>Start here</h2>
@@ -166,7 +194,7 @@
   </div>
 
   <footer>
-    <span>ATS Telecom · Salesforce API 68.0 · published with GitHub Pages</span>
+    <span>ALLO (SFDX Telecom) · Salesforce API 68.0 · published with GitHub Pages</span>
     <span><a href="https://github.com/AbdoAddouli/SFDX_Telecom" target="_blank" rel="noopener">Source on GitHub</a></span>
   </footer>
 </main>

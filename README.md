@@ -1,10 +1,10 @@
 <div align="center">
 
-# SFDX Telecom
+# ALLO — SFDX Telecom
 
 ### Salesforce Revenue, Catalogue, Subscription & Activation Platform
 
-Deployable Salesforce metadata for a telecom operator’s catalogue, server-side pricing, fibre eligibility, advisor journey, activation, lifecycle flows, and an Experience Cloud **Allos portal** — built to be server-authoritative, auditable, and bulk-safe.
+Deployable Salesforce metadata for a telecom operator’s catalogue, server-side pricing, fibre eligibility, advisor journey, activation, lifecycle flows, and an Experience Cloud **ALLO portal** — built to be server-authoritative, auditable, and bulk-safe.
 
 [![Salesforce API](https://img.shields.io/badge/Salesforce%20API-68.0-00A1E0?logo=salesforce&logoColor=white)](https://developer.salesforce.com/)
 [![Live site](https://img.shields.io/badge/live%20site-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white)](https://abdoaddouli.github.io/SFDX_Telecom/)
@@ -16,9 +16,33 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 
 ---
 
+## Watch ALLO in action
+
+| Demo | What it shows |
+|---|---|
+| [▶ Client Demo](https://abdoaddouli.github.io/portfolio/videos/ALLO-Client-Scenario-Final.mp4) | End-to-end customer story: eligibility, pricing, guided selling, activation, lifecycle |
+| [▶ Technical Demo](https://abdoaddouli.github.io/portfolio/videos/ALLO-CTO-Org-Demonstration.mp4) | Inside the org: catalogue, pricing, quote → order → subscription, data connections |
+| [▶ Portal Demo](https://abdoaddouli.github.io/portfolio/videos/ALLO-Portal-Navigation-Demo.mp4) | Customer portal navigation, self-service requests and the ALLO Portal Agent |
+
+## Quick start
+
+```bash
+git clone https://github.com/AbdoAddouli/SFDX_Telecom.git
+cd SFDX_Telecom
+sf org login web --alias allo-dev --set-default
+sf project deploy start --source-dir force-app/main/default --target-org allo-dev --wait 30
+sf apex run test --target-org allo-dev --test-level RunLocalTests --result-format human --wait 60
+```
+
+Deploy proof in this repo: API **68.0** metadata in `force-app/main/default`, **192 Apex classes / 30 test classes / 13 Flows**, GitHub Actions CI validating metadata XML/JSON (org validation when `SFDX_AUTH_URL` is configured), and the seed scripts under `scripts/`. Honest limits: the BSS gateway is **simulated** today, and agent actions are **read-only**.
+
+**Agents:** the **ALLO Portal Agent** (Experience Cloud, English + French) answers guidance questions and, after line-number verification, read-only verified actions — *Get My Subscription* and *Get My Request Status* (a wrong line number is refused with no details disclosed). The **Allo Internal Agent** remains guidance-only for advisors. See [`docs/AGENTFORCE.md`](docs/AGENTFORCE.md).
+
+---
+
 ## What this repo is
 
-**SFDX Telecom** is a working Salesforce (SFDX) implementation for a telecom operator: catalogue and pricing without a Revenue Cloud Advanced licence (custom metadata + Apex), guided selling, atomic quote-to-activation, subscription lifecycle tooling, integration boundaries, and a customer self-service **Experience Cloud portal (Allos)**. An interactive **HTML presentation** under [`presentation/`](presentation/) documents the solution (including a **Technical blueprint** generated from repo metadata).
+**SFDX Telecom** is a working Salesforce (SFDX) implementation for a telecom operator: catalogue and pricing without a Revenue Cloud Advanced licence (custom metadata + Apex), guided selling, atomic quote-to-activation, subscription lifecycle tooling, integration boundaries, and a customer self-service **Experience Cloud portal (ALLO)**. An interactive **HTML presentation** under [`presentation/`](presentation/) documents the solution (including a **Technical blueprint** generated from repo metadata).
 
 ---
 
@@ -31,7 +55,7 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 | **Advisor journey** | Five-step subscription wizard (LWC + Apex controller/state) with resumable state and quote/activation hand-off. |
 | **Commerce → activation** | `OfferBuilderService` for quotes; `ActivationService` (savepoint-guarded) with idempotency, BSS gateway boundary (`SimulatedBssProvisioningGateway` today), batch orchestration patterns. |
 | **Lifecycle** | Penalty/engagement services, shared intake patterns, plan change / cancellation / suspension / portability flows and services (per repo metadata and docs). |
-| **Experience Cloud — Allos portal** | LWCs under `force-app/main/default/lwc/portal*` (home, subscriptions, requests, request form/feedback/success/start service, login shell). Branding uses **ALLO** logo with CMS label + static resource fallback; **logo sizing refined** across portal screens (deployed to the dev org in this workstream). Inline validation and UX polish applied to request flows. |
+| **Experience Cloud — ALLO portal** | LWCs under `force-app/main/default/lwc/portal*` (home, subscriptions, requests, request form/feedback/success/start service, login shell). Branding uses **ALLO** logo with CMS label + static resource fallback; **logo sizing refined** across portal screens (deployed to the dev org in this workstream). Inline validation and UX polish applied to request flows. |
 | **Integration & ops** | `Integration_Log__c`, platform events/outbox patterns in codebase, feature flags (`ATS_Feature_Flags__c`), permission sets for personas. |
 | **Documentation & demo** | `ARCHITECTURE.md`, `BUSINESS_PROCESS.md`, `DATA_MODEL.md`, `TECHNICAL_DOCUMENTATION.md`, `IMPLEMENTATION_PLAN.md`, and [`presentation/`](presentation/) (Executive → Technical blueprint → Business process → … → Agentforce lab → Gaps). |
 
@@ -39,7 +63,7 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 
 - **Agentforce — Allo Internal Agent**: retrieved the **employee agent** authored in the dev org into `force-app/main/default/aiAuthoringBundles/` (`Allo_internal_agent_1` and `Allo_internal_agent_2`; router + six subagents, guidance-only, no actions wired). See [`docs/AGENTFORCE.md`](docs/AGENTFORCE.md) for the full inventory, org-specific values and re-retrieval steps.
 - **Agentforce lab**: added chapter 12 to the deck — an in-browser, scripted chat preview of the Allo Internal Agent (router + six subagents, sample prompts, guardrails, transcript copy). It is explicitly a **simulation**, not a live Agentforce session; deep-link it at `presentation/index.html#agent`.
-- **Allos portal logo**: made the **ALLO** logo larger and consistent across portal LWCs (home, subscriptions, requests, request form, feedback, success, start service, login shell) with responsive tweaks; deployed to the connected dev org.
+- **ALLO portal logo**: made the **ALLO** logo larger and consistent across portal LWCs (home, subscriptions, requests, request form, feedback, success, start service, login shell) with responsive tweaks; deployed to the connected dev org.
 - **Portal request experience**: iterative polish including **inline validation** improvements (per commit history, e.g. *“Polish portal request flow and add inline validation”*).
 - **Interactive presentation**: added a **Technical blueprint** slide with generated metadata view (`presentation/technical-data.js`, `presentation/technical.js`), updated navigation/notes/styles, and wired scripts into `presentation/index.html`.
 
@@ -58,8 +82,8 @@ Deployable Salesforce metadata for a telecom operator’s catalogue, server-side
 | Pricing engine, catalogue facade, eligibility | Implemented in Apex/metadata patterns as designed |
 | Advisor wizard + quote/activation path | Implemented; continue hardening per `IMPLEMENTATION_PLAN.md` |
 | Lifecycle (cancellation, suspension, portability, renewals, etc.) | In progress across epics; see `IMPLEMENTATION_PLAN.md` and `use-cases/` |
-| Experience Cloud portal (Allos) | Active development: key LWCs and flows present; publish/assignment/test hardening ongoing |
-| Agentforce (internal agent) | **Allo Internal Agent** retrieved into source (`AiAuthoringBundle`); guidance-only, no actions/evaluations yet, generated agent permission sets excluded from deploy |
+| Experience Cloud portal (ALLO) | Active development: key LWCs and flows present; publish/assignment/test hardening ongoing |
+| Agentforce | **ALLO Portal Agent** live in the portal with verified read-only actions (subscription + request status, line-number check, wrong number refused); **Allo Internal Agent** retrieved into source (`AiAuthoringBundle`), guidance-only for advisors |
 | Real BSS callouts / reconciliation | Partial — simulated gateway today; real integration pending credentials/endpoints |
 | CI | GitHub Actions: metadata XML/JSON validation; optional org validation when `SFDX_AUTH_URL` secret is configured |
 
@@ -133,7 +157,7 @@ flowchart LR
 
 - **Single catalogue/pricing read path:** `CatalogQueryService` (+ repository + eligibility filter + `PricingService`). UI never computes prices.
 - **Activation:** orchestrated by `ActivationService` with savepoints, idempotency guards, and a replaceable BSS gateway (`SimulatedBssProvisioningGateway` by default).
-- **Portal (Allos):** Experience Cloud LWCs (`portalHome`, `portalSubscriptions`, `portalRequests`, `portalRequestForm`, `portalRequestFeedback`, `portalRequestSuccess`, `portalStartService`, `portalLoginShell`) backed by Apex/Flows per implementation in the repo.
+- **Portal (ALLO):** Experience Cloud LWCs (`portalHome`, `portalSubscriptions`, `portalRequests`, `portalRequestForm`, `portalRequestFeedback`, `portalRequestSuccess`, `portalStartService`, `portalLoginShell`) backed by Apex/Flows per implementation in the repo.
 
 For full diagrams and component detail, see [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`TECHNICAL_DOCUMENTATION.md`](TECHNICAL_DOCUMENTATION.md).
 
@@ -172,19 +196,19 @@ index.html            Static GitHub Pages landing page
 ### Authenticate
 
 ```bash
-sf org login web --alias ats-dev --set-default
+sf org login web --alias allo-dev --set-default
 ```
 
 ### Deploy source
 
 ```bash
-sf project deploy start --source-dir force-app/main/default --target-org ats-dev --wait 30
+sf project deploy start --source-dir force-app/main/default --target-org allo-dev --wait 30
 ```
 
 ### Run Apex tests (example)
 
 ```bash
-sf apex run test --target-org ats-dev --test-level RunLocalTests --result-format human --wait 60
+sf apex run test --target-org allo-dev --test-level RunLocalTests --result-format human --wait 60
 ```
 
 Adjust test level/waits to your org and CI needs.
@@ -369,7 +393,7 @@ Key controls:
 ### Authenticate
 
 ```bash
-sf org login web --alias ats-dev --set-default
+sf org login web --alias allo-dev --set-default
 ```
 
 ### Deploy the metadata
@@ -377,7 +401,7 @@ sf org login web --alias ats-dev --set-default
 ```bash
 sf project deploy start \
   --source-dir force-app/main/default \
-  --target-org ats-dev \
+  --target-org allo-dev \
   --wait 30
 ```
 
@@ -387,7 +411,7 @@ sf project deploy start \
 
 ```bash
 sf apex run test \
-  --target-org ats-dev \
+  --target-org allo-dev \
   --test-level RunLocalTests \
   --result-format human \
   --wait 60
@@ -397,7 +421,7 @@ Focused activation suite:
 
 ```bash
 sf apex run test \
-  --target-org ats-dev \
+  --target-org allo-dev \
   --tests ActivationServiceTest \
   --result-format human \
   --wait 30
@@ -408,7 +432,7 @@ The 200-order and 500-order activation execution tests add several minutes to th
 ### Assign a persona
 
 ```bash
-sf org assign permset --name ats_Admin --target-org ats-dev
+sf org assign permset --name ats_Admin --target-org allo-dev
 ```
 
 Repeat for the persona sets required by the target org.
@@ -418,7 +442,7 @@ Repeat for the persona sets required by the target org.
 The repository includes idempotent seed CSVs under `data/seed/`:
 
 ```powershell
-pwsh ./scripts/seed-catalogue.ps1 -TargetOrg ats-dev
+pwsh ./scripts/seed-catalogue.ps1 -TargetOrg allo-dev
 ```
 
 Products and eligibility records are upserted by external ID, and pricebook entries are matched by pricebook and product.
@@ -444,7 +468,7 @@ Products and eligibility records are upserted by external ID, and pricebook entr
 - [x] Advisor wizard + quote/activation foundation (iterating)
 - [x] Activation hardening (idempotency patterns, batch considerations) and permission verification work
 - [ ] Lifecycle gaps (e.g. remaining items such as equipment swap) — see `IMPLEMENTATION_PLAN.md`
-- [ ] **E7 (Experience Cloud / Allos portal):** in progress — LWCs and flows exist; finish publishing, user/permission assignment, and end-to-end validation
+- [ ] **E7 (Experience Cloud / ALLO portal):** in progress — LWCs and flows exist; finish publishing, user/permission assignment, and end-to-end validation
 - [ ] **E8:** real BSS callouts, reconciliation, named credentials (simulated gateway today)
 - [x] CI: metadata validation + optional org validation tests when `SFDX_AUTH_URL` is set
 
